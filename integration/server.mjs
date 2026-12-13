@@ -207,6 +207,20 @@ async function handleSso(req, res, url, device, sessionId) {
 async function handle(req, res) {
   const url = new URL(req.url, origin);
   const method = req.method;
+  if (url.pathname === '/healthz') {
+    if (!['GET', 'HEAD'].includes(method)) return failure(res, 405, 'METHOD_NOT_ALLOWED', 'Method not allowed.');
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+    if (method === 'HEAD') return res.end();
+    return res.end(JSON.stringify({ status: 'ok', service: 'folksart-fe-bff' }));
+  }
+  if (url.pathname === '/readyz') {
+    if (!['GET', 'HEAD'].includes(method)) return failure(res, 405, 'METHOD_NOT_ALLOWED', 'Method not allowed.');
+    const index = await stat(resolve(webRoot, 'index.html')).catch(() => null);
+    const ready = Boolean(index?.isFile());
+    res.writeHead(ready ? 200 : 503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+    if (method === 'HEAD') return res.end();
+    return res.end(JSON.stringify({ status: ready ? 'ready' : 'not_ready', service: 'folksart-fe-bff' }));
+  }
   if (!url.pathname.startsWith('/bff/')) {
     if (!['GET', 'HEAD'].includes(method)) return failure(res, 405, 'METHOD_NOT_ALLOWED', 'Method not allowed.');
     if (dev && url.pathname === '/flutter_service_worker.js') {

@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: folksart-fe-config
+  namespace: folksart-fe
+  labels:
+    app.kubernetes.io/name: folksart-fe
+    app.kubernetes.io/component: web-bff
+data:
+  NODE_ENV: "production"
+  HOST: "0.0.0.0"
+  PORT: "8767"
+  FOLKSART_WEB_ROOT: "/app/build/web"
+  # Upstream internal cluster mengarah ke APISIX Gateway di namespace folksart-be
+  IAM_API_ORIGIN: "http://folksart-apisix.folksart-be.svc.cluster.local:80"
+  # Wajib HTTPS pada lingkungan non-localhost sesuai validasi integration/server.mjs
+  FOLKSART_ORIGIN: "https://app.REPLACE_WITH_DOMAIN"
+  # Opsional: isi alias provider IdP default perusahaan bila memakai satu SSO workforce default
+  IAM_OIDC_PROVIDER: ""

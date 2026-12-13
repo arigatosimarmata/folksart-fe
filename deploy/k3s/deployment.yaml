@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: folksart-fe-web
+  namespace: folksart-fe
+  labels:
+    app.kubernetes.io/name: folksart-fe
+    app.kubernetes.io/component: web-bff
+spec:
+  # BFF saat ini memakai session store in-memory pada proses Node; pertahankan replicas: 1
+  # hingga shared session store (mis. Redis) diaktifkan sebelum horizontal scaling.
+  replicas: 1
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: folksart-fe
+      app.kubernetes.io/component: web-bff
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: folksart-fe
+        app.kubernetes.io/component: web-bff
+    spec:
+      terminationGracePeriodSeconds: 20
+      imagePullSecrets:
+        - name: ghcr-pull-secret
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: web-bff
+          image: ghcr.io/arigatosimarmata/folksart-fe@sha256:REPLACE_WITH_RELEASE_DIGEST
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8767
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: folksart-fe-config
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 4
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3

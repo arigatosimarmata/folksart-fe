@@ -1,0 +1,27 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: folksart-fe-web
+  namespace: folksart-fe
+  labels:
+    app.kubernetes.io/name: folksart-fe
+    app.kubernetes.io/component: web-bff
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  ingressClassName: REPLACE_WITH_INGRESS_CLASS
+  tls:
+    - hosts:
+        - app.REPLACE_WITH_DOMAIN
+      secretName: folksart-fe-tls
+  rules:
+    - host: app.REPLACE_WITH_DOMAIN
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: folksart-fe-web
+                port:
+                  number: 80
