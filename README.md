@@ -31,3 +31,10 @@ flutter analyze
 flutter test
 node --test integration/server.test.mjs
 ```
+
+## Container, GHCR, K3s, & Garage S3
+
+- Container build & CI/CD GHCR: [`Dockerfile`](./Dockerfile) dan [`.github/workflows/frontend-ghcr.yml`](./.github/workflows/frontend-ghcr.yml).
+- Deployment K3s (namespace terpisah `folksart-fe` menuju APISIX di `folksart-be`): [`deploy/k3s/README.md`](./deploy/k3s/README.md).
+- Kolaborasi agen lintas-tim via Garage S3 (`folksart-fe` & `folksart-be`): [`docs/garage-s3-collab.md`](./docs/garage-s3-collab.md) dan [`scripts/garage-sync.sh`](./scripts/garage-sync.sh).
+

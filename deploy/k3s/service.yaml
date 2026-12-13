@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: folksart-fe-web
+  namespace: folksart-fe
+  labels:
+    app.kubernetes.io/name: folksart-fe
+    app.kubernetes.io/component: web-bff
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: folksart-fe
+    app.kubernetes.io/component: web-bff
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP

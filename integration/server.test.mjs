@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -45,8 +48,12 @@ test('BFF keeps SSO browser-bound and honors the KYC upload limit', async t => {
   });
   const upstreamPort = await listen(upstream);
   t.after(() => upstream.close());
+  const webRoot = mkdtempSync(join(tmpdir(), 'folksart-web-'));
+  writeFileSync(join(webRoot, 'index.html'), '<!doctype html><html><body>ok</body></html>');
+  t.after(() => rmSync(webRoot, { recursive: true, force: true }));
   const child = spawn(process.execPath, [fileURLToPath(new URL('./server.mjs', import.meta.url))], {
     env: { ...process.env, PORT: String(port), FOLKSART_ORIGIN: origin,
+      FOLKSART_WEB_ROOT: webRoot,
       IAM_API_ORIGIN: `http://127.0.0.1:${upstreamPort}` },
     stdio: 'ignore',
   });
@@ -62,6 +69,12 @@ test('BFF keeps SSO browser-bound and honors the KYC upload limit', async t => {
     }
   }
   const cookies = result => result.headers.getSetCookie().map(value => value.split(';')[0]).join('; ');
+  const healthz = await request('/healthz');
+  assert.equal(healthz.status, 200);
+  assert.deepEqual(await healthz.json(), { status: 'ok', service: 'folksart-fe-bff' });
+  const readyz = await request('/readyz');
+  assert.equal(readyz.status, 200);
+  assert.deepEqual(await readyz.json(), { status: 'ready', service: 'folksart-fe-bff' });
   const start = await request('/bff/sso/start?tenant=example&provider=company');
   assert.equal(start.status, 303);
   const oidcPath = '/bff/sso/callback?state=oidc-state&code=fixture';

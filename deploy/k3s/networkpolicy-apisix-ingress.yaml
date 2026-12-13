@@ -1,0 +1,29 @@
+# NetworkPolicy aditif di namespace folksart-be agar Pod BFF dari namespace folksart-fe
+# diizinkan mengakses gateway APISIX (svc/folksart-apisix).
+#
+# PENTING: Sebelum kubectl apply, verifikasi label & containerPort pod APISIX aktual di server:
+#   kubectl -n folksart-be get pods,svc --show-labels | grep -i apisix
+# Lalu sesuaikan matchLabels dan port bila nama label / targetPort berbeda.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-folksart-fe-to-apisix
+  namespace: folksart-be
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: folksart-apisix
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: folksart-fe
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: folksart-fe
+              app.kubernetes.io/component: web-bff
+      ports:
+        - protocol: TCP
+          port: 9080
