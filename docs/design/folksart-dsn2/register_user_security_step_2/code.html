@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Registration Step 2 - Security</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {},
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {},
+                    fontFamily: {
+                        "headline": ["Public Sans", "sans-serif"],
+                        "display": ["Public Sans", "sans-serif"],
+                        "body": ["Public Sans", "sans-serif"],
+                        "label": ["Public Sans", "sans-serif"]
+                    },
+                    fontSize: {}
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen font-body text-gray-900 antialiased flex flex-col">
+<!-- Suppressed Main Nav as this is a transactional onboarding screen -->
+<main class="flex-grow flex items-center justify-center p-4 sm:p-8">
+<div class="max-w-4xl w-full bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col md:flex-row">
+<!-- Left Side: Hero Image / Branding -->
+<div class="md:w-5/12 bg-gray-900 relative hidden md:block">
+<img alt="Security abstract" class="absolute inset-0 w-full h-full object-cover opacity-80" data-alt="A modern, abstract representation of digital security featuring interlocking geometric shapes in a sleek, dark environment. The scene is illuminated by subtle, glowing blue and white neon accents, symbolizing technology, trust, and advanced access control within a light, professional IAM aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIgVYKzm7xX4dPmSx2vQJFAsJBokY0x0DQ0YA0cXT7PyT63zeV3LLzVvF4TaZWAvrtPqyr5RLe6aPoBRC0JQ7mPeTKD9j7ca6G2VYn4hQaj1z7B5j7N8jQ2qqs-UkyVuEBnAFTfVhgzFpfeuy8hRR3A040kR9LQPmK1tQv7jlN2EdEc_-hTX8wfob5hpNzBPOl3--WgGm7ds5cQrJ0psR6OsG4CdZG4WEknI8QjwoPCIt74nzMbRbn-WRW6WljNNTVvpYm5r84mBU">
+<div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8">
+<h2 class="text-white text-2xl font-headline font-bold mb-2 tracking-tight">Folksart IAM</h2>
+<p class="text-gray-300 font-body text-sm leading-relaxed">Secure your identity foundation. We implement industry-leading protocols to protect your enterprise access.</p>
+</div>
+</div>
+<!-- Right Side: Form Content -->
+<div class="md:w-7/12 p-8 sm:p-12 flex flex-col justify-center">
+<!-- Stepper -->
+<div class="mb-8">
+<div class="flex items-center justify-between relative">
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-full h-0.5 bg-gray-200 -z-10"></div>
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-1/2 h-0.5 bg-blue-600 -z-10 transition-all duration-500"></div>
+<!-- Step 1 (Completed) -->
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-semibold text-sm border-2 border-white ring-2 ring-gray-100 shadow-sm">
+<span class="material-symbols-outlined" style="font-size: 16px; font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="text-xs font-label text-gray-500 mt-2 font-medium">Profile</span>
+</div>
+<!-- Step 2 (Active) -->
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-semibold text-sm border-2 border-white ring-4 ring-blue-100 shadow-md transition-all duration-300">
+                                2
+                            </div>
+<span class="text-xs font-label text-blue-700 mt-2 font-bold tracking-wide">Security</span>
+</div>
+<!-- Step 3 (Pending) -->
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center font-semibold text-sm border-2 border-white ring-2 ring-gray-50 shadow-sm">
+                                3
+                            </div>
+<span class="text-xs font-label text-gray-400 mt-2 font-medium">Verify</span>
+</div>
+</div>
+</div>
+<!-- Header -->
+<div class="mb-8">
+<h1 class="text-3xl font-headline font-bold text-gray-900 tracking-tight mb-2">Setup Credentials</h1>
+<p class="text-gray-500 font-body text-sm">Create a strong password to secure your Folksart IAM account.</p>
+</div>
+<!-- Form -->
+<form class="space-y-6">
+<div class="space-y-4">
+<div>
+<label class="block text-sm font-label font-medium text-gray-700 mb-1" for="password">New Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" style="font-size: 20px;">lock</span>
+<input class="w-full pl-10 pr-10 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition-colors shadow-sm font-body text-sm text-gray-900" id="password" placeholder="••••••••" type="password">
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors" type="button">
+<span class="material-symbols-outlined" style="font-size: 20px;">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Password Strength Indicator -->
+<div class="space-y-2">
+<div class="flex gap-1 h-1.5 w-full">
+<div class="w-1/4 bg-blue-600 rounded-full"></div>
+<div class="w-1/4 bg-blue-600 rounded-full"></div>
+<div class="w-1/4 bg-gray-200 rounded-full"></div>
+<div class="w-1/4 bg-gray-200 rounded-full"></div>
+</div>
+<p class="text-xs font-label text-gray-500 font-medium">Password strength: <span class="text-yellow-600">Fair</span></p>
+<ul class="text-xs text-gray-500 font-body space-y-1 mt-2">
+<li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-green-500" style="font-size: 14px;">check_circle</span> At least 8 characters</li>
+<li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-green-500" style="font-size: 14px;">check_circle</span> One uppercase letter</li>
+<li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-gray-300" style="font-size: 14px;">radio_button_unchecked</span> One number</li>
+<li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-gray-300" style="font-size: 14px;">radio_button_unchecked</span> One special character</li>
+</ul>
+</div>
+<div>
+<label class="block text-sm font-label font-medium text-gray-700 mb-1" for="confirm-password">Confirm Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" style="font-size: 20px;">lock_reset</span>
+<input class="w-full pl-10 pr-10 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition-colors shadow-sm font-body text-sm text-gray-900" id="confirm-password" placeholder="••••••••" type="password">
+</div>
+</div>
+</div>
+<!-- MFA Toggle Section -->
+<div class="pt-4 border-t border-gray-100">
+<div class="flex items-start gap-4 p-4 bg-blue-50/50 rounded-xl border border-blue-100">
+<div class="mt-0.5">
+<span class="material-symbols-outlined text-blue-600" style="font-size: 24px;">shield_locked</span>
+</div>
+<div class="flex-grow">
+<h4 class="text-sm font-headline font-semibold text-gray-900 mb-1">Enable Two-Factor Authentication</h4>
+<p class="text-xs font-body text-gray-600 mb-3">Add an extra layer of security. We highly recommend turning this on.</p>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value="">
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+<span class="ml-3 text-sm font-medium text-gray-700 font-label">Set up via Authenticator App</span>
+</label>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="pt-6 flex items-center justify-between gap-4">
+<button class="px-6 py-2.5 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-200 transition-all font-label" type="button">
+                            Back
+                        </button>
+<button class="flex-grow px-6 py-2.5 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-600 transition-all font-label shadow-sm flex items-center justify-center gap-2" type="submit">
+                            Continue <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+</main>
+</body></html>

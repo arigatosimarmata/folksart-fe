@@ -1,0 +1,340 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Folksart IAM - Notification Center</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#38485d",
+                        "surface": "#f9f9ff",
+                        "outline-variant": "#c3c6d7",
+                        "surface-container-highest": "#dce2f7",
+                        "on-tertiary-container": "#eff0f1",
+                        "primary-fixed": "#dbe1ff",
+                        "error": "#ba1a1a",
+                        "on-surface": "#141b2b",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-tertiary-fixed": "#191c1d",
+                        "inverse-primary": "#b4c5ff",
+                        "tertiary-fixed-dim": "#c5c7c8",
+                        "secondary": "#505f76",
+                        "inverse-on-surface": "#edf0ff",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#525556",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "on-background": "#141b2b",
+                        "on-primary-fixed": "#00174b",
+                        "background": "#f9f9ff",
+                        "tertiary-fixed": "#e1e3e4",
+                        "on-secondary-container": "#54647a",
+                        "surface-variant": "#dce2f7",
+                        "on-surface-variant": "#434655",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#0053db",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#d0e1fb",
+                        "surface-dim": "#d3daef",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#737686",
+                        "surface-container": "#e9edff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#eeefff",
+                        "primary": "#004ac6",
+                        "inverse-surface": "#293040",
+                        "primary-container": "#2563eb",
+                        "surface-container-low": "#f1f3ff",
+                        "on-tertiary-fixed-variant": "#454748",
+                        "surface-container-high": "#e1e8fd",
+                        "on-secondary-fixed": "#0b1c30",
+                        "tertiary-container": "#6b6d6e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "xl": "80px",
+                        "gutter": "24px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "margin": "32px",
+                        "xs": "4px",
+                        "lg": "48px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["30px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-xl": ["36px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<div class="flex min-h-screen w-full max-w-[1440px] mx-auto">
+<!-- Semantic Shell: SideNavBar -->
+<aside class="h-screen w-64 border-r sticky left-0 top-0 border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 font-['Inter'] antialiased text-sm flex flex-col p-4 space-y-2 hidden md:flex z-40 shrink-0">
+<!-- Header -->
+<div class="flex items-center space-x-3 px-2 pt-1 pb-2 mb-4">
+  <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-sm shrink-0">
+    <span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+  </div>
+  <div class="flex flex-col min-w-0">
+    <span class="text-base font-bold text-gray-900 dark:text-white tracking-tight leading-tight truncate">Folksart Admin</span>
+    <span class="text-xs text-gray-400 font-normal leading-normal truncate">Enterprise Governance</span>
+  </div>
+</div>
+<!-- Primary Navigation -->
+<nav class="flex-1 space-y-1">
+  <a class="text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear flex items-center gap-3 px-4 py-3" href="#">
+    <span class="material-symbols-outlined text-lg">dashboard</span>
+    <span class="">Dashboard</span>
+  </a>
+  <a class="text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear flex items-center justify-between px-4 py-3" href="#">
+    <div class="flex items-center gap-3">
+      <span class="material-symbols-outlined text-lg">group</span>
+      <span class="">Identities</span>
+    </div>
+    <span class="text-xs bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 px-2 py-0.5 rounded-full font-medium">248</span>
+  </a>
+  <a class="text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear flex items-center gap-3 px-4 py-3" href="#">
+    <span class="material-symbols-outlined text-lg">lock_person</span>
+    <span class="">Access Control</span>
+  </a>
+  <a class="bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 font-semibold rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear flex items-center gap-3 px-4 py-3" href="#">
+    <span class="material-symbols-outlined text-lg fill-icon">history_edu</span>
+    <span class="">Audit Logs</span>
+  </a>
+  <a class="text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear flex items-center gap-3 px-4 py-3" href="#">
+    <span class="material-symbols-outlined text-lg">shield</span>
+    <span class="">Security Settings</span>
+  </a>
+  <a class="text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear flex items-center gap-3 px-4 py-3" href="#">
+    <span class="material-symbols-outlined text-lg">key</span>
+    <span class="">API Keys</span>
+  </a>
+</nav>
+<!-- CTA & Footer -->
+<div class="mt-auto pt-4 space-y-4 border-t border-gray-100 dark:border-gray-800">
+  <div class="rounded-xl border border-blue-100 bg-blue-50/50 p-4 mb-4">
+    <div class="flex items-center space-x-2 text-blue-700 font-semibold text-sm mb-1">
+      <span class="material-symbols-outlined text-base text-blue-600">rocket_launch</span>
+      <span class="">Pro Enterprise Tier</span>
+    </div>
+    <p class="text-xs text-slate-500 leading-relaxed mb-3">Multi-region IAM clustering &amp; 90–day retention enabled.</p>
+    <button class="w-full py-2 px-3 bg-white border border-blue-200 hover:border-blue-300 text-blue-700 font-medium text-xs rounded-lg shadow-sm transition hover:bg-blue-50/50">Manage Subscription</button>
+  </div>
+  <div class="space-y-1">
+    <a class="text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear flex items-center gap-3 px-4 py-2" href="#">
+      <span class="material-symbols-outlined text-lg">help</span>
+      <span class="">Help Center &amp; Docs</span>
+    </a>
+    <a class="text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear flex items-center gap-3 px-4 py-2" href="#">
+      <span class="material-symbols-outlined text-lg">logout</span>
+      <span class="">Log Out</span>
+    </a>
+  </div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 min-w-0 overflow-y-auto bg-background p-md md:p-xl">
+<!-- Page Header & Controls -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-lg">
+<div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface mb-xs tracking-tight">Notification Center</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Review system alerts, security events, and compliance updates.</p>
+</div>
+<div class="flex items-center gap-sm">
+<!-- Segmented Control Filter -->
+<div class="bg-surface-variant p-1 rounded-lg flex items-center">
+<button class="px-4 py-1.5 rounded-md bg-surface shadow-[0px_2px_4px_rgba(17,24,39,0.05)] font-label-md text-label-md text-on-surface transition-all">All</button>
+<button class="px-4 py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all">Security</button>
+<button class="px-4 py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all">KYC</button>
+<button class="px-4 py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all">System</button>
+</div>
+<button aria-label="Settings" class="p-2 text-on-surface-variant hover:text-primary transition-colors rounded-lg hover:bg-surface-container">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<!-- Priority Bento Grid -->
+<section class="mb-xl">
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Action Required</h3>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- High Priority Card 1: Security -->
+<div class="bg-error-container rounded-xl p-md shadow-[0px_4px_20px_rgba(17,24,39,0.05)] border border-error/20 flex flex-col justify-between group relative overflow-hidden">
+<div class="absolute -right-12 -top-12 w-40 h-40 bg-error/10 rounded-full blur-2xl group-hover:bg-error/20 transition-all duration-500"></div>
+<div class="flex items-start gap-md relative z-10">
+<div class="w-12 h-12 rounded-full bg-error text-on-error flex items-center justify-center shrink-0 shadow-[0px_4px_10px_rgba(186,26,26,0.2)]">
+<span class="material-symbols-outlined fill-icon" data-icon="gpp_maybe">gpp_maybe</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label-sm text-label-sm text-on-error-container bg-error/10 px-2 py-0.5 rounded text-[10px]">High Priority</span>
+<span class="font-label-sm text-label-sm text-on-error-container/70 font-normal">Just now</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-error-container mb-2 text-[20px]">Suspicious Login Attempt Blocked</h4>
+<p class="font-body-md text-body-md text-on-error-container/80 text-sm">Multiple failed login attempts detected for user <strong>alex.chen@acmecorp.com</strong> from an unrecognized IP address (192.168.1.45).</p>
+</div>
+</div>
+<div class="mt-md pt-md border-t border-error/10 flex items-center justify-end gap-sm relative z-10">
+<button class="px-4 py-2 rounded-lg font-label-md text-label-md text-on-error-container hover:bg-error/10 transition-colors">Dismiss</button>
+<button class="px-4 py-2 rounded-lg font-label-md text-label-md bg-error text-on-error hover:bg-error/90 transition-colors shadow-sm">Review IP Logs</button>
+</div>
+</div>
+<!-- High Priority Card 2: KYC -->
+<div class="bg-surface-container-highest rounded-xl p-md shadow-[0px_4px_20px_rgba(17,24,39,0.05)] border border-outline-variant/30 flex flex-col justify-between group relative overflow-hidden">
+<div class="absolute -right-12 -bottom-12 w-48 h-48 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-all duration-500"></div>
+<div class="flex items-start gap-md relative z-10">
+<div class="w-12 h-12 rounded-full bg-surface text-primary flex items-center justify-center shrink-0 shadow-sm border border-outline-variant/20">
+<span class="material-symbols-outlined fill-icon" data-icon="badge">badge</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label-sm text-label-sm text-primary-fixed-variant bg-primary/10 px-2 py-0.5 rounded text-[10px]">KYC Update</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-normal">2 hours ago</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-2 text-[20px]">Document Verification Failed</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Identity document submitted by <strong>Global Tech LLC</strong> is blurry and cannot be processed by the automated system.</p>
+</div>
+</div>
+<div class="mt-md pt-md border-t border-outline-variant/20 flex items-center justify-end gap-sm relative z-10">
+<button class="px-4 py-2 rounded-lg font-label-md text-label-md text-on-surface hover:bg-surface-variant transition-colors">Remind User</button>
+<button class="px-4 py-2 rounded-lg font-label-md text-label-md bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm">Manual Review</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Timeline Stream -->
+<section>
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Today</h3>
+<button class="font-label-md text-label-md text-primary hover:text-primary-container transition-colors">Mark all as read</button>
+</div>
+<div class="space-y-sm relative before:absolute before:inset-y-0 before:left-[23px] before:w-px before:bg-outline-variant/30">
+<!-- Unread Item: System -->
+<div class="relative bg-surface-container-low rounded-lg p-md shadow-[0px_4px_20px_rgba(17,24,39,0.05)] border border-primary/20 hover:border-primary/40 transition-colors ml-lg group cursor-pointer">
+<!-- Unread Indicator Dot -->
+<div class="absolute -left-[30px] top-6 w-3 h-3 rounded-full bg-primary ring-4 ring-background z-10"></div>
+<div class="flex items-start gap-md">
+<div class="w-10 h-10 rounded-full bg-surface text-on-surface-variant flex items-center justify-center shrink-0 border border-outline-variant/30 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="deployed_code">deployed_code</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-label-md text-label-md text-on-surface font-semibold text-base">API Key Rotated Automatically</h4>
+<span class="font-label-sm text-label-sm text-primary font-medium">10:45 AM</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">System automatically rotated the production API key for <strong>Payment Gateway Integration</strong> as per the 90-day security policy.</p>
+</div>
+</div>
+</div>
+<!-- Read Item: Security -->
+<div class="relative bg-surface rounded-lg p-md border border-transparent hover:border-outline-variant/30 hover:bg-surface-container-lowest transition-colors ml-lg group cursor-pointer">
+<!-- Read Indicator Dot (Hollow) -->
+<div class="absolute -left-[30px] top-6 w-3 h-3 rounded-full bg-surface border-2 border-outline-variant ring-4 ring-background z-10"></div>
+<div class="flex items-start gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0 border border-outline-variant/10">
+<span class="material-symbols-outlined" data-icon="shield_locked">shield_locked</span>
+</div>
+<div class="flex-1 opacity-80 group-hover:opacity-100 transition-opacity">
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-label-md text-label-md text-on-surface font-medium text-base">Password Policy Updated</h4>
+<span class="font-label-sm text-label-sm text-outline font-normal">08:12 AM</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Administrator <strong>Sarah Jenkins</strong> updated the global password policy to require minimum 14 characters and MFA enforcement.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between mb-md mt-lg">
+<h3 class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Yesterday</h3>
+</div>
+<div class="space-y-sm relative before:absolute before:inset-y-0 before:left-[23px] before:w-px before:bg-outline-variant/30">
+<!-- Read Item: KYC -->
+<div class="relative bg-surface rounded-lg p-md border border-transparent hover:border-outline-variant/30 hover:bg-surface-container-lowest transition-colors ml-lg group cursor-pointer">
+<div class="absolute -left-[30px] top-6 w-3 h-3 rounded-full bg-surface border-2 border-outline-variant ring-4 ring-background z-10"></div>
+<div class="flex items-start gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0 border border-outline-variant/10">
+<span class="material-symbols-outlined" data-icon="how_to_reg">how_to_reg</span>
+</div>
+<div class="flex-1 opacity-80 group-hover:opacity-100 transition-opacity">
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-label-md text-label-md text-on-surface font-medium text-base">KYC Approved: Nexus Corp</h4>
+<span class="font-label-sm text-label-sm text-outline font-normal">Yesterday, 4:30 PM</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Automated compliance checks completed successfully for new enterprise onboarding. Account status upgraded to Active.</p>
+</div>
+</div>
+</div>
+<!-- Read Item: System -->
+<div class="relative bg-surface rounded-lg p-md border border-transparent hover:border-outline-variant/30 hover:bg-surface-container-lowest transition-colors ml-lg group cursor-pointer">
+<div class="absolute -left-[30px] top-6 w-3 h-3 rounded-full bg-surface border-2 border-outline-variant ring-4 ring-background z-10"></div>
+<div class="flex items-start gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0 border border-outline-variant/10">
+<span class="material-symbols-outlined" data-icon="cloud_sync">cloud_sync</span>
+</div>
+<div class="flex-1 opacity-80 group-hover:opacity-100 transition-opacity">
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-label-md text-label-md text-on-surface font-medium text-base">Identity Sync Completed</h4>
+<span class="font-label-sm text-label-sm text-outline font-normal">Yesterday, 2:00 AM</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Nightly synchronization with external Azure AD directory completed. 42 records updated, 3 new users provisioned.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+
+
+
+
+
+
+</body></html>

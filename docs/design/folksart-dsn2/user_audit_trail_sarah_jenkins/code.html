@@ -1,0 +1,913 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Folksart IAM - User Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#38485d",
+                        "surface": "#f9f9ff",
+                        "outline-variant": "#c3c6d7",
+                        "surface-container-highest": "#dce2f7",
+                        "on-tertiary-container": "#eff0f1",
+                        "primary-fixed": "#dbe1ff",
+                        "error": "#ba1a1a",
+                        "on-surface": "#141b2b",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-tertiary-fixed": "#191c1d",
+                        "inverse-primary": "#b4c5ff",
+                        "tertiary-fixed-dim": "#c5c7c8",
+                        "secondary": "#505f76",
+                        "inverse-on-surface": "#edf0ff",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#525556",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "on-background": "#141b2b",
+                        "on-primary-fixed": "#00174b",
+                        "background": "#f9f9ff",
+                        "tertiary-fixed": "#e1e3e4",
+                        "on-secondary-container": "#54647a",
+                        "surface-variant": "#dce2f7",
+                        "on-surface-variant": "#434655",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#0053db",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#d0e1fb",
+                        "surface-dim": "#d3daef",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#737686",
+                        "surface-container": "#e9edff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#eeefff",
+                        "primary": "#004ac6",
+                        "inverse-surface": "#293040",
+                        "primary-container": "#2563eb",
+                        "surface-container-low": "#f1f3ff",
+                        "on-tertiary-fixed-variant": "#454748",
+                        "surface-container-high": "#e1e8fd",
+                        "on-secondary-fixed": "#0b1c30",
+                        "tertiary-container": "#6b6d6e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "xl": "80px",
+                        "gutter": "24px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "margin": "32px",
+                        "xs": "4px",
+                        "lg": "48px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["30px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-xl": ["36px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<meta content="web_dashboard" name="shell-type"></head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased flex min-h-screen">
+<!-- SideNavBar (from JSON) -->
+<aside class="hidden md:flex flex-col p-4 space-y-2 h-screen w-64 border-r sticky left-0 top-0 bg-white dark:bg-gray-900 border-gray-100 dark:border-gray-800 text-blue-600 dark:text-blue-400 font-['Inter'] antialiased text-sm">
+<!-- Header -->
+<div class="flex items-center space-x-3 px-2 pt-1 pb-2">
+<div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[22px]">admin_panel_settings</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-base font-bold text-gray-900 tracking-tight leading-tight truncate">Folksart Admin</span>
+<span class="text-xs text-gray-400 font-normal leading-normal">Enterprise Governance</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 space-y-1"><a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="">Identities</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+<span class="material-symbols-outlined">lock_person</span>
+<span class="">Access Control</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 font-semibold rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+<span class="material-symbols-outlined text-blue-600 dark:text-blue-400" style="font-variation-settings: 'FILL' 1;">history_edu</span>
+<span class="">Audit Logs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+<span class="material-symbols-outlined">shield</span>
+<span class="">Security Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+<span class="material-symbols-outlined">key</span>
+<span class="">API Keys</span>
+</a></nav>
+<!-- CTA & Footer -->
+<div class="mt-auto space-y-4 pt-4 border-t border-gray-100 dark:border-gray-800"><div class="bg-blue-50/60 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800/60 rounded-xl p-3.5 space-y-2.5">
+  <div class="flex items-center gap-2 text-blue-600 dark:text-blue-400">
+    <span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+    <span class="text-xs font-semibold text-gray-900 dark:text-white">Pro Enterprise Tier</span>
+  </div>
+  <p class="text-[11px] text-gray-500 dark:text-gray-400 leading-relaxed">
+    Multi-region IAM clustering &amp; 90-day retention enabled.
+  </p>
+  <button class="w-full py-1.5 px-3 bg-white dark:bg-gray-800 border border-blue-200 dark:border-blue-700/60 hover:bg-blue-50/50 text-blue-600 dark:text-blue-300 rounded-lg text-xs font-medium text-center shadow-sm transition-colors">
+    Manage Subscription
+  </button>
+</div>
+<div class="space-y-1 pt-1">
+  <a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+    <span class="material-symbols-outlined text-[18px]">help</span>
+    <span class="">Help Center &amp; Docs</span>
+  </a>
+  <a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+    <span class="material-symbols-outlined text-[18px]">logout</span>
+    <span class="">Log Out</span>
+  </a>
+</div></div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 min-w-0 bg-background"><div class="flex flex-col w-full">
+<!-- Sub-Header / Breadcrumbs & Context Control Bar -->
+<div class="px-6 py-4 bg-surface-container-lowest shadow-sm flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-2 text-sm text-secondary">
+<a class="hover:text-primary transition-colors flex items-center gap-1 font-medium" href="#">
+<span class="material-symbols-outlined text-[18px]">group</span>
+        Identities Directory
+      </a>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<a class="hover:text-primary transition-colors font-medium flex items-center gap-1.5" href="#">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        Sarah Jenkins (usr-admin-01)
+      </a>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<span class="text-on-surface font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[18px]">history_edu</span>
+        Audit Trail &amp; Activity Logs
+      </span>
+</div>
+<div class="flex items-center gap-3">
+<a class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium bg-surface hover:bg-surface-container text-on-surface transition-colors shadow-sm" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        Back to User Details
+      </a>
+<div class="h-4 w-px bg-outline-variant"></div>
+<div class="inline-flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-lg text-xs font-semibold text-secondary">
+<span class="material-symbols-outlined text-emerald-600 text-[16px]">verified</span>
+<span class="">SHA-256 Ledger: <strong class="text-on-surface font-mono">Sync Valid</strong></span>
+</div>
+</div>
+</div>
+<div class="p-6 md:p-8 space-y-8 max-w-[1600px] w-full mx-auto">
+<!-- Top Identity Context Card & Action Ribbon -->
+<div class="relative bg-surface-container-lowest rounded-xl p-6 shadow-sm overflow-hidden">
+<div class="absolute -right-16 -top-16 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
+<!-- Identity Summary Left -->
+<div class="flex items-start sm:items-center gap-4">
+<div class="relative">
+<img class="w-16 h-16 rounded-xl object-cover shadow-sm bg-surface-container" data-alt="Portrait photo of Sarah Jenkins, an enterprise security administrator with confident expression, neutral modern office lighting, crisp professional attire, high fidelity studio quality" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVDUnSqEQaTxKkXhwfB5nMRKbfIdLJwTq5_XUCAoLSUUMbhw9jdJ8YhqMAQHzX-3i32XVGe3jj5F0_4M07FIEZTmrbjgr12D8A-amHjE9i07U6i884DtG4k-8DAwiEW2oNSuln7pXcVuffsmLe5I4W6xXgaWcShMYwQtSKXUNAvzuvyeuEJpGWQcjvC52jMBy84bYqedzTpawYh0ZdXgJQkRVDC_jShFyLKTiAeCE89Wp8_c5jvNda">
+<span class="absolute -bottom-1 -right-1 p-1 bg-emerald-500 text-white rounded-full flex items-center justify-center ring-2 ring-white">
+<span class="material-symbols-outlined text-[12px]">check</span>
+</span>
+</div>
+<div class="space-y-1">
+<div class="flex flex-wrap items-center gap-2">
+<h1 class="text-xl font-bold text-on-surface">Sarah Jenkins</h1>
+<span class="px-2 py-0.5 rounded text-xs font-mono font-medium bg-surface-container text-secondary">usr-admin-01</span>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700">Super Admin</span>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">Active</span>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700">Internal</span>
+</div>
+<p class="text-sm text-secondary font-mono flex items-center gap-3 flex-wrap">
+<span class="">sarah.jenkins@folksart.io</span>
+<span class="text-outline-variant">•</span>
+<span class="">Federation: <span class="text-on-surface font-sans font-medium">Google Workspace SSO</span></span>
+<span class="text-outline-variant">•</span>
+<span class="">Hardware MFA: <span class="text-on-surface font-sans font-medium">FIDO2 YubiKey 5C</span></span>
+</p>
+</div>
+</div>
+<!-- Scope & Export Tools -->
+<div class="flex flex-wrap items-center gap-3 w-full lg:w-auto justify-end">
+<div class="flex items-center bg-surface-container-low p-1 rounded-lg">
+<button class="px-3 py-1.5 text-xs font-medium rounded-md bg-white text-primary shadow-sm">Last 30 Days</button>
+<button class="px-3 py-1.5 text-xs font-medium rounded-md text-secondary hover:text-on-surface transition-colors">Last 7 Days</button>
+<button class="px-3 py-1.5 text-xs font-medium rounded-md text-secondary hover:text-on-surface transition-colors">Custom Range</button>
+</div>
+<div class="dropdown relative inline-block">
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold bg-primary text-on-primary hover:bg-on-primary-fixed-variant transition-colors shadow-sm" id="exportBtn">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+              Export Immutable Log
+              <span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 4 KPI Metrics & Compliance Ledger Banner -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold uppercase tracking-wider text-secondary">Total Auth Events</span>
+<div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">login</span>
+</div>
+</div>
+<div class="mt-4 flex items-baseline gap-2">
+<span class="text-3xl font-bold text-on-surface font-mono">184</span>
+<span class="text-xs font-medium text-emerald-600 flex items-center">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +12%
+          </span>
+</div>
+<p class="text-xs text-secondary mt-1">Continuous zero-trust authorization checks</p>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold uppercase tracking-wider text-secondary">Privilege Changes</span>
+<div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+</div>
+</div>
+<div class="mt-4 flex items-baseline gap-2">
+<span class="text-3xl font-bold text-on-surface font-mono">6</span>
+<span class="text-xs font-medium text-blue-600">Elevated Scopes</span>
+</div>
+<p class="text-xs text-secondary mt-1">Tenant policy &amp; role grants applied</p>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold uppercase tracking-wider text-secondary">Device Revocations</span>
+<div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">phonelink_erase</span>
+</div>
+</div>
+<div class="mt-4 flex items-baseline gap-2">
+<span class="text-3xl font-bold text-on-surface font-mono">2</span>
+<span class="text-xs font-medium text-amber-700">Redis Invalidation</span>
+</div>
+<p class="text-xs text-secondary mt-1">Manual admin session purges enacted</p>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold uppercase tracking-wider text-secondary">Failed MFA / Anomalies</span>
+<div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+</div>
+<div class="mt-4 flex items-baseline gap-2">
+<span class="text-3xl font-bold text-emerald-600 font-mono">0</span>
+<span class="text-xs font-medium text-emerald-700">100% Verified Pass</span>
+</div>
+<p class="text-xs text-secondary mt-1">No geo-drift or brute force alerts flagged</p>
+</div>
+</div>
+<!-- Cryptographic Proof Header Card -->
+<div class="bg-gradient-to-r from-blue-900 to-indigo-950 text-white rounded-xl p-5 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-white/10 backdrop-blur flex items-center justify-center text-primary-fixed">
+<span class="material-symbols-outlined text-[24px]">lock</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-semibold text-sm">Cryptographic Ledger Integrity Proof</h3>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold tracking-wide uppercase bg-emerald-500/20 text-emerald-300">WORM Compliant</span>
+</div>
+<p class="text-xs text-blue-200 mt-0.5 font-mono">
+            Merkle Root: <span class="text-white">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</span>
+</p>
+</div>
+</div>
+<div class="flex items-center gap-3 w-full md:w-auto justify-end">
+<div class="text-right">
+<div class="text-[11px] text-blue-200">Redis Invalidation Key Active</div>
+<div class="text-xs font-mono font-semibold text-white">sess:usr-admin-01:token_v3</div>
+</div>
+<button class="px-3 py-1.5 rounded bg-white/10 hover:bg-white/20 text-xs font-medium transition-colors">
+          Verify Proof
+        </button>
+</div>
+</div>
+<!-- Search & Filter Ribbon -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm space-y-4">
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+<!-- Search Field -->
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-outline text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface text-on-surface text-sm rounded-lg border-0 focus:ring-2 focus:ring-primary placeholder-secondary/60" id="auditSearch" placeholder="Filter by Action, IP Address (e.g. 182.253.40.118), Actor, or Event ID..." type="text">
+</div>
+<!-- Filter Dropdowns & Controls -->
+<div class="flex flex-wrap items-center gap-2">
+<!-- Category -->
+<select class="bg-surface text-on-surface text-xs font-medium py-2 px-3 rounded-lg border-0 focus:ring-2 focus:ring-primary">
+<option value="all">Category: All Events</option>
+<option value="auth">Authentication &amp; SSO</option>
+<option value="session">Session Lifecycle</option>
+<option value="rbac">RBAC &amp; Permissions</option>
+<option value="profile">Profile &amp; Credentials</option>
+<option value="security">MFA &amp; Security Keys</option>
+</select>
+<!-- Status -->
+<select class="bg-surface text-on-surface text-xs font-medium py-2 px-3 rounded-lg border-0 focus:ring-2 focus:ring-primary">
+<option value="all">Status: Any Status</option>
+<option value="success">Success</option>
+<option value="warning">Warning</option>
+<option value="revoked">Revoked</option>
+<option value="elevated">Elevated</option>
+</select>
+<!-- Actor -->
+<select class="bg-surface text-on-surface text-xs font-medium py-2 px-3 rounded-lg border-0 focus:ring-2 focus:ring-primary">
+<option value="all">Actor: Any Origin</option>
+<option value="self">Subject (Self)</option>
+<option value="sysadmin">System Admin</option>
+<option value="cron">Automated Daemon</option>
+</select>
+<!-- Live Tail Toggle -->
+<button class="inline-flex items-center gap-2 px-3 py-2 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-lg text-xs font-semibold transition-colors" id="liveTailToggle">
+<span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+            Live Tail: ON
+          </button>
+</div>
+</div>
+</div>
+<!-- Main Data & Inspector Split Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+<!-- Audit Logs Table / Timeline List (Span 8) -->
+<div class="xl:col-span-8 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="px-6 py-4 flex items-center justify-between bg-surface-container-low">
+<div class="flex items-center gap-3">
+<h2 class="text-sm font-bold uppercase tracking-wider text-on-surface">Audit Event Timeline</h2>
+<span class="px-2 py-0.5 rounded text-xs font-medium bg-surface text-secondary">Showing 6 Latest Events</span>
+</div>
+<span class="text-xs text-secondary font-mono">UTC Clock: 2024-01-15T09:44:00Z</span>
+</div>
+<div class="divide-y divide-surface-container">
+<!-- Event 1: Session Revoked -->
+<div class="p-5 hover:bg-surface-container-low/50 transition-colors group cursor-pointer event-row" onclick="inspectEvent('evt_99812a')">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-start gap-3.5">
+<div class="w-9 h-9 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">phonelink_erase</span>
+</div>
+<div class="space-y-1">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-bold text-on-surface text-sm">Session Revoked</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-50 text-rose-700 uppercase tracking-wide">REVOKED</span>
+<span class="text-xs text-secondary font-mono">evt_99812a</span>
+</div>
+<p class="text-xs text-on-surface-variant">
+                    Sysadmin initiated active session revocation for <span class="font-semibold text-on-surface">iPhone 15 Pro</span> (dev-ip15-uuid-882).
+                  </p>
+<div class="flex flex-wrap items-center gap-3 text-xs text-secondary pt-1 font-mono">
+<span class="flex items-center gap-1 text-on-surface-variant font-sans">
+<span class="material-symbols-outlined text-[14px]">person</span> Sysadmin (usr-ops-99)
+                    </span>
+<span class="">•</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">public</span> 182.253.40.118 (Jakarta, ID)
+                    </span>
+<span class="">•</span>
+<span class="">Chrome macOS Sonoma</span>
+</div>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="text-xs font-mono font-medium text-on-surface">09:42:18 UTC</div>
+<div class="text-[11px] text-secondary">2 mins ago</div>
+<button class="mt-2 text-xs text-primary font-semibold hover:underline inline-flex items-center gap-0.5">
+                  View Diff <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Event 2: Role Grant Elevated -->
+<div class="p-5 hover:bg-surface-container-low/50 transition-colors group cursor-pointer event-row" onclick="inspectEvent('evt_99812b')">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-start gap-3.5">
+<div class="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">military_tech</span>
+</div>
+<div class="space-y-1">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-bold text-on-surface text-sm">Role Grant Elevated</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-blue-700 uppercase tracking-wide">ELEVATED</span>
+<span class="text-xs text-secondary font-mono">evt_99812b</span>
+</div>
+<p class="text-xs text-on-surface-variant">
+                    Added scope <code class="px-1.5 py-0.5 bg-surface text-primary rounded font-mono text-xs">tenants:merchant:manage</code> via IAM Central Console.
+                  </p>
+<div class="flex flex-wrap items-center gap-3 text-xs text-secondary pt-1 font-mono">
+<span class="flex items-center gap-1 text-on-surface-variant font-sans">
+<span class="material-symbols-outlined text-[14px]">badge</span> Actor: usr-admin-01
+                    </span>
+<span class="">•</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">public</span> 103.28.14.90 (Singapore, SG)
+                    </span>
+<span class="">•</span>
+<span class="">API Console</span>
+</div>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="text-xs font-mono font-medium text-on-surface">09:15:02 UTC</div>
+<div class="text-[11px] text-secondary">29 mins ago</div>
+<button class="mt-2 text-xs text-primary font-semibold hover:underline inline-flex items-center gap-0.5">
+                  View Diff <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Event 3: MFA Challenge Passed -->
+<div class="p-5 hover:bg-surface-container-low/50 transition-colors group cursor-pointer event-row" onclick="inspectEvent('evt_99812c')">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-start gap-3.5">
+<div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">security_update_good</span>
+</div>
+<div class="space-y-1">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-bold text-on-surface text-sm">MFA Challenge Passed</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-700 uppercase tracking-wide">SUCCESS</span>
+<span class="text-xs text-secondary font-mono">evt_99812c</span>
+</div>
+<p class="text-xs text-on-surface-variant">
+                    FIDO2 WebAuthn hardware token verified (<span class="font-semibold text-on-surface">YubiKey 5C NFC</span>). Attestation signature matched.
+                  </p>
+<div class="flex flex-wrap items-center gap-3 text-xs text-secondary pt-1 font-mono">
+<span class="flex items-center gap-1 text-on-surface-variant font-sans">
+<span class="material-symbols-outlined text-[14px]">account_circle</span> Self (Sarah Jenkins)
+                    </span>
+<span class="">•</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">public</span> 182.253.40.118 (Jakarta, ID)
+                    </span>
+<span class="">•</span>
+<span class="">Safari iOS 17.2</span>
+</div>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="text-xs font-mono font-medium text-on-surface">08:50:44 UTC</div>
+<div class="text-[11px] text-secondary">54 mins ago</div>
+<button class="mt-2 text-xs text-primary font-semibold hover:underline inline-flex items-center gap-0.5">
+                  View Diff <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Event 4: Password Hash Rotated -->
+<div class="p-5 hover:bg-surface-container-low/50 transition-colors group cursor-pointer event-row" onclick="inspectEvent('evt_99812d')">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-start gap-3.5">
+<div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">key_off</span>
+</div>
+<div class="space-y-1">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-bold text-on-surface text-sm">Password Hash Rotated</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-50 text-amber-700 uppercase tracking-wide">WARNING</span>
+<span class="text-xs text-secondary font-mono">evt_99812d</span>
+</div>
+<p class="text-xs text-on-surface-variant">
+                    Manual credentials update. Triggered Redis multi-device session re-validation and security email notification.
+                  </p>
+<div class="flex flex-wrap items-center gap-3 text-xs text-secondary pt-1 font-mono">
+<span class="flex items-center gap-1 text-on-surface-variant font-sans">
+<span class="material-symbols-outlined text-[14px]">account_circle</span> Self (Sarah Jenkins)
+                    </span>
+<span class="">•</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">public</span> 182.253.40.118 (Jakarta, ID)
+                    </span>
+<span class="">•</span>
+<span class="">Chrome macOS Sonoma</span>
+</div>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="text-xs font-mono font-medium text-on-surface">Yesterday, 18:20 UTC</div>
+<div class="text-[11px] text-secondary">15 hrs ago</div>
+<button class="mt-2 text-xs text-primary font-semibold hover:underline inline-flex items-center gap-0.5">
+                  View Diff <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Event 5: KYC Status Verified -->
+<div class="p-5 hover:bg-surface-container-low/50 transition-colors group cursor-pointer event-row" onclick="inspectEvent('evt_99812e')">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-start gap-3.5">
+<div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+</div>
+<div class="space-y-1">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-bold text-on-surface text-sm">KYC Document Status Verified</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-700 uppercase tracking-wide">SUCCESS</span>
+<span class="text-xs text-secondary font-mono">evt_99812e</span>
+</div>
+<p class="text-xs text-on-surface-variant">
+                    Level 3 Government ID Match approved by Compliance Officer #412. OCR confidence score 99.4%.
+                  </p>
+<div class="flex flex-wrap items-center gap-3 text-xs text-secondary pt-1 font-mono">
+<span class="flex items-center gap-1 text-on-surface-variant font-sans">
+<span class="material-symbols-outlined text-[14px]">verified</span> Compliance Officer #412
+                    </span>
+<span class="">•</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">public</span> 124.81.99.14 (Jakarta, ID)
+                    </span>
+<span class="">•</span>
+<span class="">Admin Backoffice</span>
+</div>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="text-xs font-mono font-medium text-on-surface">Jan 13, 11:04 UTC</div>
+<div class="text-[11px] text-secondary">2 days ago</div>
+<button class="mt-2 text-xs text-primary font-semibold hover:underline inline-flex items-center gap-0.5">
+                  View Diff <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Event 6: Opaque Token Issued -->
+<div class="p-5 hover:bg-surface-container-low/50 transition-colors group cursor-pointer event-row" onclick="inspectEvent('evt_99812f')">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-start gap-3.5">
+<div class="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">token</span>
+</div>
+<div class="space-y-1">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-bold text-on-surface text-sm">Opaque Token Issued</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-700 uppercase tracking-wide">SUCCESS</span>
+<span class="text-xs text-secondary font-mono">evt_99812f</span>
+</div>
+<p class="text-xs text-on-surface-variant">
+                    Successful login via Google Workspace SSO federation. Device slots active: 2 of 5.
+                  </p>
+<div class="flex flex-wrap items-center gap-3 text-xs text-secondary pt-1 font-mono">
+<span class="flex items-center gap-1 text-on-surface-variant font-sans">
+<span class="material-symbols-outlined text-[14px]">hub</span> IdP: Google SSO
+                    </span>
+<span class="">•</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">public</span> 182.253.40.118 (Jakarta, ID)
+                    </span>
+<span class="">•</span>
+<span class="">Safari 17.2</span>
+</div>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="text-xs font-mono font-medium text-on-surface">Jan 12, 08:00 UTC</div>
+<div class="text-[11px] text-secondary">3 days ago</div>
+<button class="mt-2 text-xs text-primary font-semibold hover:underline inline-flex items-center gap-0.5">
+                  View Diff <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination Bar -->
+<div class="px-6 py-3.5 bg-surface-container-low flex items-center justify-between">
+<p class="text-xs text-secondary">
+            Showing <strong class="text-on-surface">1 - 6</strong> of <strong class="text-on-surface">184</strong> total events
+          </p>
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1 text-xs rounded bg-surface hover:bg-surface-container text-secondary transition-colors disabled:opacity-50" disabled="">Previous</button>
+<button class="px-2.5 py-1 text-xs rounded bg-primary text-on-primary font-bold">1</button>
+<button class="px-2.5 py-1 text-xs rounded bg-surface hover:bg-surface-container text-secondary transition-colors">2</button>
+<button class="px-2.5 py-1 text-xs rounded bg-surface hover:bg-surface-container text-secondary transition-colors">3</button>
+<button class="px-2.5 py-1 text-xs rounded bg-surface hover:bg-surface-container text-secondary transition-colors">Next</button>
+</div>
+</div>
+</div>
+<!-- Right Column: Event Payload Inspector Panel (Span 4) -->
+<div class="xl:col-span-4 space-y-6">
+<!-- Live Inspector Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-5 space-y-4 sticky top-6">
+<div class="flex items-center justify-between pb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">terminal</span>
+<h3 class="font-bold text-sm text-on-surface">Event Payload Inspector</h3>
+</div>
+<button class="text-xs text-secondary hover:text-primary transition-colors flex items-center gap-1 font-mono" id="copyJsonBtn">
+<span class="material-symbols-outlined text-[14px]">content_copy</span> Copy
+            </button>
+</div>
+<!-- Payload Envelope Details -->
+<div class="space-y-3">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"><div class="p-2.5 rounded-lg bg-surface-container-low min-w-0"><span class="text-secondary block text-[10px] uppercase font-bold tracking-wider mb-0.5">Event ID</span><span class="font-mono font-bold text-primary truncate block text-xs" id="inspectId">evt_99812a</span></div><div class="p-2.5 rounded-lg bg-surface-container-low min-w-0 flex flex-col justify-between"><span class="text-secondary block text-[10px] uppercase font-bold tracking-wider mb-0.5">Action Type</span><span class="font-mono font-bold text-rose-600 text-[11px] uppercase tracking-wider truncate block" id="inspectAction">AUTH_SESSION_REVOKE</span></div></div>
+<!-- JSON Preformatted viewer -->
+<div class="rounded-lg bg-gray-900 text-gray-100 p-3.5 text-xs font-mono overflow-x-auto shadow-inner">
+<pre class="leading-relaxed text-[11px]" id="jsonPreview"><code class="text-emerald-400">{
+  <span class="text-blue-300">"event_id"</span>: <span class="text-amber-300">"evt_99812a"</span>,
+  <span class="text-blue-300">"user_id"</span>: <span class="text-amber-300">"usr-admin-01"</span>,
+  <span class="text-blue-300">"action"</span>: <span class="text-amber-300">"AUTH_SESSION_REVOKE"</span>,
+  <span class="text-blue-300">"actor"</span>: {
+    <span class="text-blue-300">"id"</span>: <span class="text-amber-300">"usr-ops-99"</span>,
+    <span class="text-blue-300">"role"</span>: <span class="text-amber-300">"SYS_ADMIN"</span>
+  },
+  <span class="text-blue-300">"ip_address"</span>: <span class="text-amber-300">"182.253.40.118"</span>,
+  <span class="text-blue-300">"geo"</span>: <span class="text-amber-300">"Jakarta, ID"</span>,
+  <span class="text-blue-300">"timestamp"</span>: <span class="text-amber-300">"2024-01-15T09:42:18Z"</span>,
+  <span class="text-blue-300">"metadata"</span>: {
+    <span class="text-blue-300">"device_model"</span>: <span class="text-amber-300">"iPhone 15 Pro"</span>,
+    <span class="text-blue-300">"device_uuid"</span>: <span class="text-amber-300">"dev-ip15-uuid-882"</span>,
+    <span class="text-blue-300">"revocation_reason"</span>: <span class="text-amber-300">"Admin Security Inspection"</span>,
+    <span class="text-blue-300">"redis_purged"</span>: <span class="text-purple-300">true</span>
+  }
+}</code></pre>
+</div>
+<!-- Client Metadata Card -->
+<div class="p-3 bg-surface-container-low rounded-lg space-y-2 text-xs">
+<div class="flex items-center justify-between text-secondary">
+<span class="font-medium">Client TLS Version:</span>
+<span class="font-mono text-on-surface">TLS 1.3 / ChaCha20</span>
+</div>
+<div class="flex items-center justify-between text-secondary">
+<span class="font-medium">X-Device-Id:</span>
+<span class="font-mono text-on-surface truncate max-w-[140px]">dev-ip15-uuid-882</span>
+</div>
+<div class="flex items-center justify-between text-secondary">
+<span class="font-medium">Risk Score:</span>
+<span class="font-mono text-emerald-600 font-bold">0.02 (Low Risk)</span>
+</div>
+</div>
+<!-- Action CTA -->
+<button class="w-full py-2 px-3 bg-surface hover:bg-surface-container text-on-surface rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px]">file_open</span>
+              View Full Raw Envelope Stream
+            </button>
+</div>
+</div>
+<!-- Geo & Device Risk Assessment Visual -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-5 space-y-3">
+<h3 class="font-bold text-xs uppercase tracking-wider text-secondary">Geo-IP &amp; Device Topology</h3>
+<div class="w-full h-36 bg-cover bg-center rounded-lg relative overflow-hidden flex items-end p-3 shadow-inner" data-location="Jakarta, Indonesia" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCMc7Mivf5_Po_k83K6qe3GQNlr4sp9whgKIW4B5102LkeKPhZvWG_0ai4HC3eeafYXdFFTjSmgPIDuG8Lh72vK3dgt5TjTp1uvndzC6y2eiMfgAvA0MBOOj0wBGGl8UXeQvgflScc3dHgF3NRCt4Mz9CHJf0CKU-fBRdTQPOspcl6OVFw4WrHdifwqXLn-xfiX80Hoys7imN1sjMADsOXtZlK1eQDG8HidGdLlPUN2BgP_Pysjoo4Z')">
+<div class="bg-surface-container-lowest/90 backdrop-blur px-2.5 py-1.5 rounded text-xs font-medium text-on-surface shadow-sm flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Primary Location: Jakarta, ID (AS17974)
+            </div>
+</div>
+<div class="flex items-center justify-between text-xs pt-1 text-secondary">
+<span class="">ASN Origin: <strong>PT Telekomunikasi Selular</strong></span>
+<span class="text-emerald-600 font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Whitelisted
+            </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Event Inspector Interactive State
+  const eventPayloads = {
+    'evt_99812a': {
+      id: 'evt_99812a',
+      action: 'AUTH_SESSION_REVOKE',
+      color: 'text-rose-600',
+      json: `{
+  "event_id": "evt_99812a",
+  "user_id": "usr-admin-01",
+  "action": "AUTH_SESSION_REVOKE",
+  "actor": {
+    "id": "usr-ops-99",
+    "role": "SYS_ADMIN"
+  },
+  "ip_address": "182.253.40.118",
+  "geo": "Jakarta, ID",
+  "timestamp": "2024-01-15T09:42:18Z",
+  "metadata": {
+    "device_model": "iPhone 15 Pro",
+    "device_uuid": "dev-ip15-uuid-882",
+    "revocation_reason": "Admin Security Inspection",
+    "redis_purged": true
+  }
+}`
+    },
+    'evt_99812b': {
+      id: 'evt_99812b',
+      action: 'RBAC_SCOPE_ELEVATE',
+      color: 'text-blue-600',
+      json: `{
+  "event_id": "evt_99812b",
+  "user_id": "usr-admin-01",
+  "action": "RBAC_SCOPE_ELEVATE",
+  "actor": {
+    "id": "usr-admin-01",
+    "role": "SUPER_ADMIN"
+  },
+  "ip_address": "103.28.14.90",
+  "geo": "Singapore, SG",
+  "timestamp": "2024-01-15T09:15:02Z",
+  "metadata": {
+    "scope_added": "tenants:merchant:manage",
+    "ticket_reference": "SEC-8891",
+    "expires_at": "2024-02-15T09:15:00Z"
+  }
+}`
+    },
+    'evt_99812c': {
+      id: 'evt_99812c',
+      action: 'MFA_FIDO2_VERIFY',
+      color: 'text-emerald-600',
+      json: `{
+  "event_id": "evt_99812c",
+  "user_id": "usr-admin-01",
+  "action": "MFA_FIDO2_VERIFY",
+  "actor": {
+    "id": "usr-admin-01",
+    "role": "SUBJECT_SELF"
+  },
+  "ip_address": "182.253.40.118",
+  "geo": "Jakarta, ID",
+  "timestamp": "2024-01-15T08:50:44Z",
+  "metadata": {
+    "authenticator_type": "YubiKey 5C NFC",
+    "credential_id": "cred-fido2-991823",
+    "attestation_status": "VALID",
+    "user_presence": true
+  }
+}`
+    },
+    'evt_99812d': {
+      id: 'evt_99812d',
+      action: 'CREDENTIAL_HASH_ROTATE',
+      color: 'text-amber-600',
+      json: `{
+  "event_id": "evt_99812d",
+  "user_id": "usr-admin-01",
+  "action": "CREDENTIAL_HASH_ROTATE",
+  "actor": {
+    "id": "usr-admin-01",
+    "role": "SUBJECT_SELF"
+  },
+  "ip_address": "182.253.40.118",
+  "geo": "Jakarta, ID",
+  "timestamp": "2024-01-14T18:20:11Z",
+  "metadata": {
+    "algorithm": "Argon2id",
+    "multi_factor_confirmed": true,
+    "redis_sessions_revalidated": 4
+  }
+}`
+    },
+    'evt_99812e': {
+      id: 'evt_99812e',
+      action: 'KYC_LEVEL3_APPROVE',
+      color: 'text-emerald-600',
+      json: `{
+  "event_id": "evt_99812e",
+  "user_id": "usr-admin-01",
+  "action": "KYC_LEVEL3_APPROVE",
+  "actor": {
+    "id": "usr-officer-412",
+    "role": "COMPLIANCE_LEAD"
+  },
+  "ip_address": "124.81.99.14",
+  "geo": "Jakarta, ID",
+  "timestamp": "2024-01-13T11:04:30Z",
+  "metadata": {
+    "document_type": "PASSPORT_NATIONAL",
+    "ocr_confidence": 0.994,
+    "regulatory_tier": "TIER_3_ENTERPRISE"
+  }
+}`
+    },
+    'evt_99812f': {
+      id: 'evt_99812f',
+      action: 'OIDC_OPAQUE_ISSUE',
+      color: 'text-blue-600',
+      json: `{
+  "event_id": "evt_99812f",
+  "user_id": "usr-admin-01",
+  "action": "OIDC_OPAQUE_ISSUE",
+  "actor": {
+    "id": "idp-google-fed",
+    "role": "IDP_FEDERATION"
+  },
+  "ip_address": "182.253.40.118",
+  "geo": "Jakarta, ID",
+  "timestamp": "2024-01-12T08:00:22Z",
+  "metadata": {
+    "issuer": "accounts.google.com",
+    "device_quota_used": "2/5",
+    "token_ttl_seconds": 28800
+  }
+}`
+    }
+  };
+
+  function inspectEvent(eventId) {
+    const data = eventPayloads[eventId];
+    if (!data) return;
+
+    document.getElementById('inspectId').textContent = data.id;
+    const actionEl = document.getElementById('inspectAction');
+    actionEl.textContent = data.action;
+    actionEl.className = 'font-mono font-semibold ' + data.color;
+    document.getElementById('jsonPreview').innerHTML = '<code>' + data.json + '</code>';
+  }
+
+  // Copy helper
+  const copyBtn = document.getElementById('copyJsonBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      const code = document.getElementById('jsonPreview').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const orig = copyBtn.innerHTML;
+        copyBtn.innerHTML = '<span class="material-symbols-outlined text-[14px]">done</span> Copied!';
+        setTimeout(() => copyBtn.innerHTML = orig, 1800);
+      });
+    });
+  }
+
+  // Live Tail Toggle micro-interaction
+  const liveTailBtn = document.getElementById('liveTailToggle');
+  let isLive = true;
+  if (liveTailBtn) {
+    liveTailBtn.addEventListener('click', () => {
+      isLive = !isLive;
+      if (isLive) {
+        liveTailBtn.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span> Live Tail: ON';
+        liveTailBtn.className = 'inline-flex items-center gap-2 px-3 py-2 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-lg text-xs font-semibold transition-colors';
+      } else {
+        liveTailBtn.innerHTML = '<span class="w-2 h-2 rounded-full bg-gray-400"></span> Live Tail: PAUSED';
+        liveTailBtn.className = 'inline-flex items-center gap-2 px-3 py-2 bg-surface text-secondary hover:bg-surface-container rounded-lg text-xs font-semibold transition-colors';
+      }
+    });
+  }
+
+  // Real-time quick search filter on table rows
+  const searchInput = document.getElementById('auditSearch');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase();
+      const rows = document.querySelectorAll('.event-row');
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(term) ? '' : 'none';
+      });
+    });
+  }
+</script></main>
+
+
+
+
+
+
+</body></html>

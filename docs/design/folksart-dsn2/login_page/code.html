@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Folksart - Sign In</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#38485d",
+                    "surface": "#f9f9ff",
+                    "outline-variant": "#c3c6d7",
+                    "surface-container-highest": "#dce2f7",
+                    "on-tertiary-container": "#eff0f1",
+                    "primary-fixed": "#dbe1ff",
+                    "error": "#ba1a1a",
+                    "on-surface": "#141b2b",
+                    "secondary-fixed": "#d3e4fe",
+                    "on-tertiary-fixed": "#191c1d",
+                    "inverse-primary": "#b4c5ff",
+                    "tertiary-fixed-dim": "#c5c7c8",
+                    "secondary": "#505f76",
+                    "inverse-on-surface": "#edf0ff",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#525556",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f9f9ff",
+                    "on-background": "#141b2b",
+                    "on-primary-fixed": "#00174b",
+                    "background": "#f9f9ff",
+                    "tertiary-fixed": "#e1e3e4",
+                    "on-secondary-container": "#54647a",
+                    "surface-variant": "#dce2f7",
+                    "on-surface-variant": "#434655",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#0053db",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-error-container": "#93000a",
+                    "secondary-container": "#d0e1fb",
+                    "surface-dim": "#d3daef",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#737686",
+                    "surface-container": "#e9edff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "on-error": "#ffffff",
+                    "on-primary-container": "#eeefff",
+                    "primary": "#004ac6",
+                    "inverse-surface": "#293040",
+                    "primary-container": "#2563eb",
+                    "surface-container-low": "#f1f3ff",
+                    "on-tertiary-fixed-variant": "#454748",
+                    "surface-container-high": "#e1e8fd",
+                    "on-secondary-fixed": "#0b1c30",
+                    "tertiary-container": "#6b6d6e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "xl": "80px",
+                    "gutter": "24px",
+                    "sm": "12px",
+                    "md": "24px",
+                    "margin": "32px",
+                    "xs": "4px",
+                    "lg": "48px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg": ["30px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-xl": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface min-h-screen flex items-center justify-center p-md sm:p-lg antialiased">
+<!-- Main Container -->
+<main class="w-full max-w-[440px] flex flex-col gap-lg">
+<!-- Brand / Header -->
+<div class="flex flex-col items-center text-center gap-xs">
+<div class="flex items-center gap-2 mb-sm">
+<span class="material-symbols-outlined text-[32px] text-primary" style="font-variation-settings: 'FILL' 1;">shield_lock</span>
+<span class="font-headline-xl text-headline-xl tracking-tight text-on-surface">Folksart</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Sign in to your account</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Enter your credentials to access the IAM portal.</p>
+</div>
+<!-- Login Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(17,24,39,0.05)] p-md sm:p-margin flex flex-col gap-margin border border-outline-variant/30">
+<!-- Device Limit Warning (Inline) -->
+<div class="bg-error-container/50 border border-error-container rounded-lg p-sm flex items-start gap-sm">
+<span class="material-symbols-outlined text-on-error-container mt-0.5">warning</span>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-error-container">Device Limit Warning</span>
+<span class="font-body-md text-body-md text-on-error-container/80 text-[14px] leading-snug">You have reached your active session limit. Logging in will terminate your oldest session automatically.</span>
+</div>
+</div>
+<!-- Form -->
+<form action="#" class="flex flex-col gap-md" method="POST">
+<!-- Identifier Input -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface" for="identifier">Email / No. HP / Username</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-sm flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline text-[20px]">person</span>
+</div>
+<input class="block w-full pl-[40px] pr-sm h-[44px] bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface font-body-md text-body-md focus:ring-1 focus:ring-primary focus:border-primary placeholder-outline/60 transition-colors" id="identifier" name="identifier" placeholder="Enter your identifier" required="" type="text">
+</div>
+</div>
+<!-- Password Input -->
+<div class="flex flex-col gap-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface" for="password">Password</label>
+<a class="font-label-sm text-label-sm text-primary hover:text-primary-container transition-colors" href="#">Forgot password?</a>
+</div>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-sm flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline text-[20px]">lock</span>
+</div>
+<input class="block w-full pl-[40px] pr-[40px] h-[44px] bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface font-body-md text-body-md focus:ring-1 focus:ring-primary focus:border-primary placeholder-outline/60 transition-colors" id="password" name="password" placeholder="••••••••" required="" type="password">
+<button class="absolute inset-y-0 right-0 pr-sm flex items-center text-outline hover:text-on-surface transition-colors focus:outline-none" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Action -->
+<button class="mt-xs w-full h-[44px] flex items-center justify-center gap-xs bg-primary-container hover:bg-primary text-on-primary-container hover:text-on-primary font-label-md text-label-md rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-container" type="submit">
+                    Sign In
+                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</form>
+<!-- Divider -->
+<div class="relative flex items-center">
+<div class="flex-grow border-t border-outline-variant/50"></div>
+<span class="flex-shrink-0 mx-sm text-outline font-label-sm text-label-sm uppercase tracking-wider">Or continue with</span>
+<div class="flex-grow border-t border-outline-variant/50"></div>
+</div>
+<!-- SSO Options -->
+<div class="flex flex-col gap-sm">
+<button class="w-full h-[44px] flex items-center justify-center gap-sm bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-on-surface font-label-md text-label-md rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-outline-variant" type="button">
+<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+                    Google
+                </button>
+<button class="w-full h-[44px] flex items-center justify-center gap-sm bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-on-surface font-label-md text-label-md rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-outline-variant" type="button">
+<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M16.365 7.143c-.022-2.64 2.155-3.921 2.253-3.978-1.226-1.794-3.13-2.046-3.82-2.072-1.63-.165-3.186 1.01-4.016 1.01-.83 0-2.115-.985-3.48-.958-1.774.027-3.411 1.03-4.331 2.628-1.854 3.21-.474 7.973 1.336 10.59.888 1.282 1.933 2.716 3.328 2.662 1.341-.054 1.848-.868 3.474-.868 1.626 0 2.08.868 3.5.84 1.447-.027 2.367-1.309 3.251-2.58.948-1.385 1.339-2.727 1.365-2.796-.03-.014-2.62-1.006-2.64-3.935a4.043 4.043 0 0 1 .116-.948M14.61 4.298c.732-.885 1.226-2.112 1.092-3.339-1.055.042-2.338.702-3.097 1.614-.68.784-1.272 2.036-1.111 3.238 1.183.092 2.386-.628 3.116-1.513"></path>
+</svg>
+                    Apple
+                </button>
+</div>
+</div>
+<!-- Footer Links -->
+<div class="text-center font-body-md text-body-md text-on-surface-variant flex flex-col gap-xs">
+<p>Don't have an account? <a class="text-primary font-medium hover:underline" href="#">Contact Administrator</a></p>
+<div class="flex items-center justify-center gap-sm mt-sm">
+<a class="font-label-sm text-label-sm text-outline hover:text-on-surface transition-colors" href="#">Privacy Policy</a>
+<span class="text-outline-variant">•</span>
+<a class="font-label-sm text-label-sm text-outline hover:text-on-surface transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</main>
+</body></html>

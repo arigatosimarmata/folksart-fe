@@ -1,0 +1,409 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Folksart IAM - Role Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#38485d",
+                        "surface": "#f9f9ff",
+                        "outline-variant": "#c3c6d7",
+                        "surface-container-highest": "#dce2f7",
+                        "on-tertiary-container": "#eff0f1",
+                        "primary-fixed": "#dbe1ff",
+                        "error": "#ba1a1a",
+                        "on-surface": "#141b2b",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-tertiary-fixed": "#191c1d",
+                        "inverse-primary": "#b4c5ff",
+                        "tertiary-fixed-dim": "#c5c7c8",
+                        "secondary": "#505f76",
+                        "inverse-on-surface": "#edf0ff",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#525556",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "on-background": "#141b2b",
+                        "on-primary-fixed": "#00174b",
+                        "background": "#f9f9ff",
+                        "tertiary-fixed": "#e1e3e4",
+                        "on-secondary-container": "#54647a",
+                        "surface-variant": "#dce2f7",
+                        "on-surface-variant": "#434655",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#0053db",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#d0e1fb",
+                        "surface-dim": "#d3daef",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#737686",
+                        "surface-container": "#e9edff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#eeefff",
+                        "primary": "#004ac6",
+                        "inverse-surface": "#293040",
+                        "primary-container": "#2563eb",
+                        "surface-container-low": "#f1f3ff",
+                        "on-tertiary-fixed-variant": "#454748",
+                        "surface-container-high": "#e1e8fd",
+                        "on-secondary-fixed": "#0b1c30",
+                        "tertiary-container": "#6b6d6e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "xl": "80px",
+                        "gutter": "24px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "margin": "32px",
+                        "xs": "4px",
+                        "lg": "48px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["30px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-xl": ["36px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for matrix table */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f3ff; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c3c6d7; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #737686; 
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container flex min-h-screen">
+<!-- Shared Component: SideNavBar -->
+<aside class="bg-white dark:bg-gray-900 font-['Inter'] antialiased text-sm h-screen w-64 border-r sticky left-0 top-0 border-gray-100 dark:border-gray-800 flex flex-col p-4 space-y-2 z-40"><!-- Header -->
+<div class="flex items-center space-x-3 px-3 py-3">
+  <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-sm shadow-blue-500/20 shrink-0">
+    <span class="material-symbols-outlined text-[22px]">admin_panel_settings</span>
+  </div>
+  <div class="flex flex-col justify-center min-w-0">
+    <span class="text-base font-bold text-gray-900 tracking-tight leading-tight truncate">Folksart Admin</span>
+    <span class="text-xs text-gray-400 font-normal leading-normal">Enterprise Governance</span>
+  </div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 space-y-1 mt-2">
+  <a class="flex items-center px-4 py-3 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+    <span class="material-symbols-outlined mr-3 text-lg" data-icon="dashboard">dashboard</span>
+    <span class="font-label-md text-label-md">Dashboard</span>
+  </a>
+  <a class="flex items-center justify-between px-4 py-3 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+    <div class="flex items-center">
+      <span class="material-symbols-outlined mr-3 text-lg" data-icon="group">group</span>
+      <span class="font-label-md text-label-md">Identities</span>
+    </div>
+    <span class="px-2 py-0.5 text-xs font-medium rounded-full bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400">248</span>
+  </a>
+  <!-- Active Tab -->
+  <a class="flex items-center px-4 py-3 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 font-semibold rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+    <span class="material-symbols-outlined mr-3 text-lg text-blue-600 dark:text-blue-400 icon-fill" data-icon="lock_person">lock_person</span>
+    <span class="font-label-md text-label-md">Access Control</span>
+  </a>
+  <a class="flex items-center px-4 py-3 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+    <span class="material-symbols-outlined mr-3 text-lg" data-icon="history_edu">history_edu</span>
+    <span class="font-label-md text-label-md">Audit Logs</span>
+  </a>
+  <a class="flex items-center px-4 py-3 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+    <span class="material-symbols-outlined mr-3 text-lg" data-icon="shield">shield</span>
+    <span class="font-label-md text-label-md">Security Settings</span>
+  </a>
+  <a class="flex items-center px-4 py-3 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+    <span class="material-symbols-outlined mr-3 text-lg" data-icon="key">key</span>
+    <span class="font-label-md text-label-md">API Keys</span>
+  </a>
+</nav>
+<!-- CTA & Footer -->
+<div class="mt-auto space-y-4 pt-4 border-t border-gray-100 dark:border-gray-800">
+  <div class="p-3.5 bg-blue-50/50 dark:bg-blue-950/20 border border-blue-100 dark:border-blue-900/40 rounded-xl">
+    <div class="flex items-center space-x-2 text-primary font-semibold text-xs text-gray-900 dark:text-white">
+      <span class="material-symbols-outlined text-primary text-[18px]">rocket_launch</span>
+      <span class="">Pro Enterprise Tier</span>
+    </div>
+    <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1 leading-snug">Multi-region IAM clustering &amp; 90–day retention enabled.</p>
+    <button class="w-full mt-2.5 py-1.5 px-3 bg-white dark:bg-gray-800 border border-blue-200 dark:border-blue-800/60 hover:bg-blue-50/50 text-primary dark:text-blue-300 rounded-lg text-xs font-medium text-center transition-colors">
+      Manage Subscription
+    </button>
+  </div>
+  <div class="space-y-1 pt-1">
+    <a class="flex items-center px-2 py-2 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white rounded-lg transition-colors duration-150" href="#">
+      <span class="material-symbols-outlined mr-3 text-lg text-gray-400">help</span>
+      <span class="text-xs font-medium">Help Center &amp; Docs</span>
+    </a>
+    <a class="flex items-center px-2 py-2 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white rounded-lg transition-colors duration-150" href="#">
+      <span class="material-symbols-outlined mr-3 text-lg text-gray-400">logout</span>
+      <span class="text-xs font-medium">Log Out</span>
+    </a>
+  </div>
+</div></aside>
+<!-- Main Canvas -->
+<main class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+<!-- Top Toolbar / Context Header -->
+<header class="px-xl py-lg flex items-start justify-between border-b border-surface-container bg-surface-lowest backdrop-blur-sm sticky top-0 z-30">
+<div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Role Management</h2>
+<p class="text-on-surface-variant font-body-lg text-body-lg mt-2 max-w-2xl">Define hierarchical access levels and assign specific permissions across the Folksart ecosystem. Changes take effect immediately upon saving.</p>
+</div>
+<div class="flex items-center space-x-md">
+<button class="px-6 py-3 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container-low font-label-md text-label-md transition-all duration-200 flex items-center bg-surface-container-lowest shadow-[0px_4px_20px_rgba(17,24,39,0.02)]">
+<span class="material-symbols-outlined mr-2 text-[20px]" data-icon="file_download">file_download</span>
+                    Export Matrix
+                </button>
+<button class="px-6 py-3 rounded-lg bg-primary text-on-primary hover:bg-on-primary-fixed-variant font-label-md text-label-md transition-all duration-200 flex items-center shadow-[0px_4px_20px_rgba(37,99,235,0.15)]">
+<span class="material-symbols-outlined mr-2 text-[20px]" data-icon="add">add</span>
+                    Create Custom Role
+                </button>
+</div>
+</header>
+<!-- Content Area -->
+<div class="p-xl space-y-xl max-w-[1440px] mx-auto w-full">
+<!-- Section: User Tiers Cards (Bento-style layout) -->
+<section>
+<div class="mb-md flex items-center justify-between">
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Active Role Tiers</h3>
+<span class="bg-surface-container-high text-on-surface-variant px-3 py-1 rounded-full font-label-sm text-label-sm">3 Standard Roles Active</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Super Admin Card -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0px_4px_20px_rgba(17,24,39,0.05)] border border-transparent hover:border-primary-fixed-dim transition-all duration-300 flex flex-col relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-container/10 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+<div class="flex justify-between items-start mb-lg relative z-10">
+<div class="w-12 h-12 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined icon-fill text-[24px]" data-icon="shield_person">shield_person</span>
+</div>
+<span class="bg-primary-fixed text-on-primary-fixed px-2.5 py-1 rounded-md font-label-sm text-label-sm">System Default</span>
+</div>
+<div class="relative z-10">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-2">Super Admin</h4>
+<p class="text-on-surface-variant font-body-md text-body-md mb-lg">Unrestricted access to all Folksart modules, billing, and organizational security policies.</p>
+</div>
+<div class="mt-auto pt-md border-t border-surface-container-high flex justify-between items-center relative z-10">
+<div class="flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined mr-2 text-[18px]" data-icon="group">group</span>
+<span class="font-label-md text-label-md">12 Assigned</span>
+</div>
+<button class="text-primary hover:text-on-primary-fixed-variant font-label-md text-label-md flex items-center">
+                                Edit <span class="material-symbols-outlined ml-1 text-[16px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Merchant Admin Card -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0px_4px_20px_rgba(17,24,39,0.05)] border border-transparent hover:border-secondary-fixed-dim transition-all duration-300 flex flex-col relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary-container/20 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+<div class="flex justify-between items-start mb-lg relative z-10">
+<div class="w-12 h-12 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined icon-fill text-[24px]" data-icon="storefront">storefront</span>
+</div>
+<span class="bg-surface-container-high text-on-surface-variant px-2.5 py-1 rounded-md font-label-sm text-label-sm">Configurable</span>
+</div>
+<div class="relative z-10">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-2">Merchant Admin</h4>
+<p class="text-on-surface-variant font-body-md text-body-md mb-lg">Full control over store operations, inventory management, and basic employee roles.</p>
+</div>
+<div class="mt-auto pt-md border-t border-surface-container-high flex justify-between items-center relative z-10">
+<div class="flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined mr-2 text-[18px]" data-icon="group">group</span>
+<span class="font-label-md text-label-md">845 Assigned</span>
+</div>
+<button class="text-primary hover:text-on-primary-fixed-variant font-label-md text-label-md flex items-center">
+                                Edit <span class="material-symbols-outlined ml-1 text-[16px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Retail Customer Card -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0px_4px_20px_rgba(17,24,39,0.05)] border border-transparent hover:border-tertiary-fixed-dim transition-all duration-300 flex flex-col relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-surface-container-highest/40 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+<div class="flex justify-between items-start mb-lg relative z-10">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined icon-fill text-[24px]" data-icon="person">person</span>
+</div>
+<span class="bg-primary-fixed text-on-primary-fixed px-2.5 py-1 rounded-md font-label-sm text-label-sm">System Default</span>
+</div>
+<div class="relative z-10">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-2">Retail Customer</h4>
+<p class="text-on-surface-variant font-body-md text-body-md mb-lg">End-user access limited to personal profile, order history, and support tickets.</p>
+</div>
+<div class="mt-auto pt-md border-t border-surface-container-high flex justify-between items-center relative z-10">
+<div class="flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined mr-2 text-[18px]" data-icon="group">group</span>
+<span class="font-label-md text-label-md">124k+ Assigned</span>
+</div>
+<button class="text-outline hover:text-on-surface font-label-md text-label-md flex items-center cursor-not-allowed opacity-50" title="System roles cannot be edited directly">
+                                Locked <span class="material-symbols-outlined ml-1 text-[16px]" data-icon="lock">lock</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Permission Matrix -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(17,24,39,0.05)] overflow-hidden">
+<div class="p-md border-b border-surface-container flex items-center justify-between bg-white">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Permission Matrix</h3>
+<p class="text-on-surface-variant font-body-md text-body-md mt-1">Detailed breakdown of access rights per role tier.</p>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary bg-surface-container-lowest w-64 transition-all" placeholder="Search permissions..." type="text">
+</div>
+</div>
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse min-w-[800px]">
+<thead>
+<tr class="bg-surface-container-low border-b border-surface-container">
+<th class="py-4 px-md font-label-md text-label-md text-on-surface-variant w-2/5">Feature Category &amp; Permission</th>
+<th class="py-4 px-md font-label-md text-label-md text-on-surface text-center">Super Admin</th>
+<th class="py-4 px-md font-label-md text-label-md text-on-surface text-center">Merchant Admin</th>
+<th class="py-4 px-md font-label-md text-label-md text-on-surface text-center">Retail Customer</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface">
+<!-- Category: Identity & Access -->
+<tr class="bg-surface-bright border-b border-surface-container/50">
+<td class="py-3 px-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider bg-surface" colspan="4">
+                                    Identity &amp; Access
+                                </td>
+</tr>
+<tr class="border-b border-surface-container hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-md pl-xl relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline-variant text-[20px]" data-icon="manage_accounts">manage_accounts</span>
+                                    Create &amp; Manage User Roles
+                                </td>
+<td class="py-4 px-md text-center"><span class="material-symbols-outlined text-primary text-[24px]" data-icon="check_circle">check_circle</span></td>
+<td class="py-4 px-md text-center"><span class="material-symbols-outlined text-outline-variant text-[24px]" data-icon="remove">remove</span></td>
+<td class="py-4 px-md text-center"><span class="material-symbols-outlined text-outline-variant text-[24px]" data-icon="remove">remove</span></td>
+</tr>
+<tr class="border-b border-surface-container hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-md pl-xl relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline-variant text-[20px]" data-icon="badge">badge</span>
+                                    Assign Permissions to Staff
+                                </td>
+<td class="py-4 px-md text-center"><span class="material-symbols-outlined text-primary text-[24px]" data-icon="check_circle">check_circle</span></td>
+<td class="py-4 px-md text-center"><span class="material-symbols-outlined text-primary text-[24px]" data-icon="check_circle">check_circle</span></td>
+<td class="py-4 px-md text-center"><span class="material-symbols-outlined text-outline-variant text-[24px]" data-icon="remove">remove</span></td>
+</tr>
+<!-- Category: Store Operations -->
+<tr class="bg-surface-bright border-b border-surface-container/50">
+<td class="py-3 px-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider bg-surface mt-4" colspan="4">
+                                    Store Operations
+                                </td>
+</tr>
+<tr class="border-b border-surface-container hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-md pl-xl relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline-variant text-[20px]" data-icon="inventory_2">inventory_2</span>
+                                    Manage Global Inventory Catalogs
+                                </td>
+<td class="py-4 px-md text-center"><span class="material-symbols-outlined text-primary text-[24px]" data-icon="check_circle">check_circle</span></td>
+<td class="py-4 px-md text-center"><span class="material-symbols-outlined text-outline-variant text-[24px]" data-icon="remove">remove</span></td>
+<td class="py-4 px-md text-center"><span class="material-symbols-outlined text-outline-variant text-[24px]" data-icon="remove">remove</span></td>
+</tr>
+<tr class="border-b border-surface-container hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-md pl-xl relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline-variant text-[20px]" data-icon="local_mall">local_mall</span>
+                                    Process Orders &amp; Refunds
+                                </td>
+<td class="py-4 px-md text-center"><span class="material-symbols-outlined text-primary text-[24px]" data-icon="check_circle">check_circle</span></td>
+<td class="py-4 px-md text-center"><span class="material-symbols-outlined text-primary text-[24px]" data-icon="check_circle">check_circle</span></td>
+<td class="py-4 px-md text-center"><span class="material-symbols-outlined text-outline-variant text-[24px]" data-icon="remove">remove</span></td>
+</tr>
+<tr class="border-b border-surface-container hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-md pl-xl relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline-variant text-[20px]" data-icon="receipt_long">receipt_long</span>
+                                    View Personal Order History
+                                </td>
+<td class="py-4 px-md text-center"><span class="material-symbols-outlined text-primary text-[24px]" data-icon="check_circle">check_circle</span></td>
+<td class="py-4 px-md text-center"><span class="material-symbols-outlined text-primary text-[24px]" data-icon="check_circle">check_circle</span></td>
+<td class="py-4 px-md text-center"><span class="material-symbols-outlined text-primary text-[24px]" data-icon="check_circle">check_circle</span></td>
+</tr>
+<!-- Category: System Configuration -->
+<tr class="bg-surface-bright border-b border-surface-container/50">
+<td class="py-3 px-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider bg-surface mt-4" colspan="4">
+                                    System Configuration
+                                </td>
+</tr>
+<tr class="border-b border-surface-container hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-md pl-xl relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline-variant text-[20px]" data-icon="settings_applications">settings_applications</span>
+                                    Configure Global Security Policies
+                                </td>
+<td class="py-4 px-md text-center"><span class="material-symbols-outlined text-primary text-[24px]" data-icon="check_circle">check_circle</span></td>
+<td class="py-4 px-md text-center"><span class="material-symbols-outlined text-outline-variant text-[24px]" data-icon="remove">remove</span></td>
+<td class="py-4 px-md text-center"><span class="material-symbols-outlined text-outline-variant text-[24px]" data-icon="remove">remove</span></td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-md pl-xl relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline-variant text-[20px]" data-icon="payments">payments</span>
+                                    Manage Platform Billing
+                                </td>
+<td class="py-4 px-md text-center"><span class="material-symbols-outlined text-primary text-[24px]" data-icon="check_circle">check_circle</span></td>
+<td class="py-4 px-md text-center"><span class="material-symbols-outlined text-outline-variant text-[24px]" data-icon="remove">remove</span></td>
+<td class="py-4 px-md text-center"><span class="material-symbols-outlined text-outline-variant text-[24px]" data-icon="remove">remove</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+
+
+
+
+
+
+</body></html>

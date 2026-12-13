@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Folksart IAM - Registration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#38485d",
+                        "surface": "#f9f9ff",
+                        "outline-variant": "#c3c6d7",
+                        "surface-container-highest": "#dce2f7",
+                        "on-tertiary-container": "#eff0f1",
+                        "primary-fixed": "#dbe1ff",
+                        "error": "#ba1a1a",
+                        "on-surface": "#141b2b",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-tertiary-fixed": "#191c1d",
+                        "inverse-primary": "#b4c5ff",
+                        "tertiary-fixed-dim": "#c5c7c8",
+                        "secondary": "#505f76",
+                        "inverse-on-surface": "#edf0ff",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#525556",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "on-background": "#141b2b",
+                        "on-primary-fixed": "#00174b",
+                        "background": "#f9f9ff",
+                        "tertiary-fixed": "#e1e3e4",
+                        "on-secondary-container": "#54647a",
+                        "surface-variant": "#dce2f7",
+                        "on-surface-variant": "#434655",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#0053db",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#d0e1fb",
+                        "surface-dim": "#d3daef",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#737686",
+                        "surface-container": "#e9edff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#eeefff",
+                        "primary": "#004ac6",
+                        "inverse-surface": "#293040",
+                        "primary-container": "#2563eb",
+                        "surface-container-low": "#f1f3ff",
+                        "on-tertiary-fixed-variant": "#454748",
+                        "surface-container-high": "#e1e8fd",
+                        "on-secondary-fixed": "#0b1c30",
+                        "tertiary-container": "#6b6d6e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "xl": "80px",
+                        "gutter": "24px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "margin": "32px",
+                        "xs": "4px",
+                        "lg": "48px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["30px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-xl": ["36px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen flex items-center justify-center p-md">
+<!-- Registration Canvas: Suppressing global nav for transactional focus -->
+<main class="w-full max-w-[600px] flex flex-col gap-lg">
+<!-- Brand Anchor -->
+<div class="flex justify-center items-center gap-sm text-primary">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">shield_lock</span>
+<span class="font-headline-lg text-headline-lg tracking-tight">Folksart IAM</span>
+</div>
+<!-- Registration Card (Level 1 Elevation) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(17,24,39,0.05)] p-lg flex flex-col gap-lg relative overflow-hidden">
+<!-- Subtle top accent -->
+<div class="absolute top-0 left-0 w-full h-1 bg-primary-container"></div>
+<!-- Progress Indicator -->
+<div class="relative w-full px-md mt-sm">
+<!-- Track Background -->
+<div class="absolute top-4 left-0 w-full h-0.5 bg-surface-container-high -z-10"></div>
+<!-- Active Track (Step 1 -> Step 2) -->
+<div class="absolute top-4 left-0 w-0 h-0.5 bg-primary-container -z-10 transition-all duration-300"></div>
+<div class="flex justify-between items-start w-full z-10">
+<!-- Step 1: Active -->
+<div class="flex flex-col items-center gap-xs bg-surface-container-lowest px-2">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label-md text-label-md shadow-sm">
+                            1
+                        </div>
+<span class="font-label-sm text-label-sm text-primary-container">Basic Info</span>
+</div>
+<!-- Step 2: Inactive -->
+<div class="flex flex-col items-center gap-xs bg-surface-container-lowest px-2">
+<div class="w-8 h-8 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant flex items-center justify-center font-label-md text-label-md">
+                            2
+                        </div>
+<span class="font-label-sm text-label-sm text-outline">Security</span>
+</div>
+<!-- Step 3: Inactive -->
+<div class="flex flex-col items-center gap-xs bg-surface-container-lowest px-2">
+<div class="w-8 h-8 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant flex items-center justify-center font-label-md text-label-md">
+                            3
+                        </div>
+<span class="font-label-sm text-label-sm text-outline">Profile</span>
+</div>
+</div>
+</div>
+<hr class="border-t border-surface-container-highest my-sm">
+<!-- Step Content -->
+<div class="flex flex-col gap-md">
+<div class="text-center mb-sm">
+<h1 class="font-headline-md text-headline-md text-on-surface mb-xs">Create your account</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Enter your basic details to begin setting up your identity profile.</p>
+</div>
+<form class="flex flex-col gap-md">
+<!-- Input Group: Email -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface" for="email">Work Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">mail</span>
+<input class="w-full h-[44px] pl-[40px] pr-sm rounded-DEFAULT border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md text-body-md placeholder:text-outline outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="email" placeholder="name@company.com" type="email">
+</div>
+</div>
+<!-- Input Group: Username -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface" for="username">Username</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">person</span>
+<input class="w-full h-[44px] pl-[40px] pr-sm rounded-DEFAULT border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md text-body-md placeholder:text-outline outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="username" placeholder="Choose a unique username" type="text">
+</div>
+</div>
+<!-- Input Group: Phone -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface" for="phone">Phone Number (Optional)</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">call</span>
+<input class="w-full h-[44px] pl-[40px] pr-sm rounded-DEFAULT border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md text-body-md placeholder:text-outline outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="phone" placeholder="+1 (555) 000-0000" type="tel">
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant font-normal mt-1">Used for multi-factor authentication recovery.</p>
+</div>
+<!-- Actions -->
+<div class="mt-sm flex flex-col gap-sm">
+<button class="w-full h-[44px] bg-primary-container text-on-primary-container rounded-lg font-label-md text-label-md flex items-center justify-center gap-xs hover:bg-primary transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-primary-container outline-none" type="button">
+                            Continue to Security
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Meta Links -->
+<div class="text-center">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Already have an account? 
+                <a class="text-primary-container font-medium hover:underline focus:outline-none focus:underline" href="#">Sign In</a>
+</p>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,643 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Folksart IAM - User Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#38485d",
+                        "surface": "#f9f9ff",
+                        "outline-variant": "#c3c6d7",
+                        "surface-container-highest": "#dce2f7",
+                        "on-tertiary-container": "#eff0f1",
+                        "primary-fixed": "#dbe1ff",
+                        "error": "#ba1a1a",
+                        "on-surface": "#141b2b",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-tertiary-fixed": "#191c1d",
+                        "inverse-primary": "#b4c5ff",
+                        "tertiary-fixed-dim": "#c5c7c8",
+                        "secondary": "#505f76",
+                        "inverse-on-surface": "#edf0ff",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#525556",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "on-background": "#141b2b",
+                        "on-primary-fixed": "#00174b",
+                        "background": "#f9f9ff",
+                        "tertiary-fixed": "#e1e3e4",
+                        "on-secondary-container": "#54647a",
+                        "surface-variant": "#dce2f7",
+                        "on-surface-variant": "#434655",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#0053db",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#d0e1fb",
+                        "surface-dim": "#d3daef",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#737686",
+                        "surface-container": "#e9edff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#eeefff",
+                        "primary": "#004ac6",
+                        "inverse-surface": "#293040",
+                        "primary-container": "#2563eb",
+                        "surface-container-low": "#f1f3ff",
+                        "on-tertiary-fixed-variant": "#454748",
+                        "surface-container-high": "#e1e8fd",
+                        "on-secondary-fixed": "#0b1c30",
+                        "tertiary-container": "#6b6d6e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "xl": "80px",
+                        "gutter": "24px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "margin": "32px",
+                        "xs": "4px",
+                        "lg": "48px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["30px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-xl": ["36px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<meta content="web_dashboard" name="shell-type"></head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased flex min-h-screen">
+<!-- SideNavBar (from JSON) -->
+<aside class="hidden md:flex flex-col p-4 space-y-2 h-screen w-64 border-r sticky left-0 top-0 bg-white dark:bg-gray-900 border-gray-100 dark:border-gray-800 text-blue-600 dark:text-blue-400 font-['Inter'] antialiased text-sm">
+<!-- Header -->
+<div class="flex items-center space-x-3 px-2 pt-1 pb-2">
+  <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-sm shadow-blue-500/20 shrink-0">
+    <span class="material-symbols-outlined text-[22px]">admin_panel_settings</span>
+  </div>
+  <div class="flex flex-col min-w-0">
+    <span class="text-base font-bold text-gray-900 tracking-tight leading-tight truncate">Folksart Admin</span>
+    <span class="text-xs text-gray-400 font-normal leading-normal">Enterprise Governance</span>
+  </div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 space-y-1"><a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+  <span class="material-symbols-outlined">dashboard</span>
+  <span class="">Dashboard</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 font-semibold rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+  <div class="flex items-center gap-3">
+    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+    <span class="">Identities</span>
+  </div>
+  <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-700 dark:bg-blue-800/40 dark:text-blue-300">248</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+  <span class="material-symbols-outlined">lock_person</span>
+  <span class="">Access Control</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+  <span class="material-symbols-outlined">history_edu</span>
+  <span class="">Audit Logs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+  <span class="material-symbols-outlined">shield</span>
+  <span class="">Security Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+  <span class="material-symbols-outlined">key</span>
+  <span class="">API Keys</span>
+</a></nav>
+<!-- CTA & Footer -->
+<div class="mt-auto space-y-4 pt-4 border-t border-gray-100 dark:border-gray-800"><!-- Pro Enterprise Tier Card -->
+<div class="p-3.5 rounded-xl bg-blue-50/50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800/40 space-y-2">
+  <div class="flex items-center gap-2 text-gray-900 dark:text-white">
+    <span class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-[20px]">rocket_launch</span>
+    <span class="font-semibold text-xs tracking-tight">Pro Enterprise Tier</span>
+  </div>
+  <p class="text-[11px] text-gray-500 dark:text-gray-400 leading-snug">
+    Multi-region IAM clustering &amp; 90-day retention enabled.
+  </p>
+  <button class="w-full mt-1 py-1.5 px-3 bg-white dark:bg-gray-800 border border-blue-200 dark:border-blue-700/60 hover:bg-gray-50 dark:hover:bg-gray-750 text-blue-600 dark:text-blue-300 rounded-lg text-xs font-semibold shadow-xs transition-colors">
+    Manage Subscription
+  </button>
+</div>
+<!-- Footer links -->
+<div class="space-y-1 pt-1">
+  <a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+    <span class="material-symbols-outlined text-[20px]">help</span>
+    <span class="text-xs font-medium">Help Center &amp; Docs</span>
+  </a>
+  <a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+    <span class="material-symbols-outlined text-[20px]">logout</span>
+    <span class="text-xs font-medium">Log Out</span>
+  </a>
+</div></div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 min-w-0 bg-background"><div class="flex flex-col w-full">
+<!-- Subtle Ambient Glow -->
+<div class="relative w-full overflow-hidden">
+<div class="absolute -top-32 -right-20 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute top-64 left-1/3 w-80 h-80 bg-secondary-container/30 rounded-full blur-2xl pointer-events-none"></div>
+<div class="p-6 md:p-8 space-y-6 max-w-7xl mx-auto w-full">
+<!-- Breadcrumbs & Meta Bar -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs md:text-sm font-label-md text-secondary">
+<a class="hover:text-primary transition-colors duration-150 flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[18px]">group</span>
+<span class="">Identities Directory</span>
+</a>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface-variant font-medium">Sarah Jenkins</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-surface-container text-secondary">usr-admin-01</span>
+<span class="text-outline-variant">/</span>
+<span class="text-primary font-semibold">Overview</span>
+</nav>
+<!-- Main Profile Banner / Header Card -->
+<div class="relative bg-surface-container-lowest rounded-xl shadow-sm p-6 md:p-8 overflow-hidden">
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-6">
+<!-- Profile Identity Details -->
+<div class="flex flex-col sm:flex-row items-start sm:items-center gap-5 min-w-0">
+<div class="relative shrink-0">
+<img class="w-20 h-20 md:w-24 md:h-24 rounded-xl object-cover shadow-md" data-alt="Professional corporate headshot portrait of Sarah Jenkins, a female system administrator in her mid-30s with confident expression, sleek office background with clean lighting, high-end enterprise portrait photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7Ra7JeplcaTwhIenXZa_ZLlvXBAI9wIikLydS8SJC38hfSwMyRsJVh0vkP5UsFIvAGr0W2v_CoOIAri-16R-DFGUpV8evzU-E8q6oQDaA9PH27gEYNnm6X-denh8XQsDcvbUUHYcoH1Zfn2Rsy5eGlzS5f66qJQhaFI74ag-jAOYpdZ-nW9hRGJIPtl7NfAMPMboNWMWkZ0YCmxEBw4IKrWnRJ9KnySyl-W74mYtN5v8PAahMNv0E">
+<span class="absolute -bottom-1 -right-1 w-5 h-5 bg-emerald-500 rounded-full ring-4 ring-white flex items-center justify-center text-white text-[10px]" title="Online - Identity Active">
+<span class="material-symbols-outlined text-[13px] font-bold">check</span>
+</span>
+</div>
+<div class="space-y-1.5 min-w-0">
+<div class="flex flex-wrap items-center gap-2.5">
+<h1 class="text-2xl md:text-3xl font-bold tracking-tight text-on-surface">Sarah Jenkins</h1>
+<!-- Status Pills -->
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  Active
+                </span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-primary-fixed text-on-primary-fixed">
+                  INTERNAL
+                </span>
+<span class="text-xs font-mono px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant select-all">
+                  usr-admin-01
+                </span>
+</div>
+<div class="flex flex-wrap items-center gap-y-1 gap-x-4 text-xs md:text-sm text-secondary">
+<div class="flex flex-wrap items-center gap-1.5"><span class="font-mono text-xs bg-surface-container-highest px-2 py-0.5 rounded text-on-surface whitespace-nowrap">global</span><span class="font-mono text-xs bg-surface-container-highest px-2 py-0.5 rounded text-on-surface whitespace-nowrap">arthapay-app</span></div>
+<div class="flex flex-wrap items-center gap-1.5"><span class="font-mono text-xs bg-surface-container-highest px-2 py-0.5 rounded text-on-surface whitespace-nowrap">global</span><span class="font-mono text-xs bg-surface-container-highest px-2 py-0.5 rounded text-on-surface whitespace-nowrap">arthapay-app</span></div>
+<div class="flex flex-wrap items-center gap-1.5"><span class="font-mono text-xs bg-surface-container-highest px-2 py-0.5 rounded text-on-surface whitespace-nowrap">global</span><span class="font-mono text-xs bg-surface-container-highest px-2 py-0.5 rounded text-on-surface whitespace-nowrap">arthapay-app</span></div>
+</div>
+</div>
+</div>
+<!-- Quick Actions Button Group -->
+<div class="flex flex-wrap items-center gap-2.5 shrink-0 self-start xl:self-center">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-on-primary font-semibold text-sm rounded-lg hover:bg-primary-container shadow-sm hover:shadow transition-all duration-150">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+<span class="">Edit User</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-surface-container text-on-surface-variant font-medium text-sm rounded-lg hover:bg-surface-container-high transition-colors duration-150">
+<span class="material-symbols-outlined text-[18px]">lock_reset</span>
+<span class="">Reset Password</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-surface-container text-on-surface-variant font-medium text-sm rounded-lg hover:bg-surface-container-high transition-colors duration-150">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span class="">Audit Trail</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-error-container text-on-error-container font-semibold text-sm rounded-lg hover:bg-red-200 transition-colors duration-150" title="Deactivate user session &amp; tokens">
+<span class="material-symbols-outlined text-[18px]">person_off</span>
+<span class="">Deactivate</span>
+</button>
+</div>
+</div>
+<!-- Metric micro-ribbon -->
+<div class="mt-6 pt-5 grid grid-cols-2 sm:grid-cols-4 gap-4 bg-surface-container-low p-4 rounded-lg">
+<div>
+<p class="text-[11px] font-semibold text-secondary uppercase tracking-wider">Access Scope</p>
+<p class="text-sm font-semibold text-on-surface mt-0.5">Global Enterprise (Tier 0)</p>
+</div>
+<div>
+<p class="text-[11px] font-semibold text-secondary uppercase tracking-wider">Auth Method</p>
+<p class="text-sm font-semibold text-on-surface mt-0.5 flex items-center gap-1">
+<span class="">Local + Google SSO</span>
+</p>
+</div>
+<div>
+<p class="text-[11px] font-semibold text-secondary uppercase tracking-wider">Session Limit</p>
+<p class="text-sm font-semibold text-primary mt-0.5">2 / 5 Concurrent Active</p>
+</div>
+<div>
+<p class="text-[11px] font-semibold text-secondary uppercase tracking-wider">KYC Compliance</p>
+<p class="text-sm font-semibold text-emerald-700 mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-emerald-600">verified_user</span>
+<span class="">Approved (ID Validated)</span>
+</p>
+</div>
+</div>
+</div>
+<!-- Bento Grid Content (3-column composition) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Column 1: Personal & Contact Information (4 cols) -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-6 space-y-5">
+<div class="flex items-center justify-between pb-2">
+<div class="flex items-center gap-2.5">
+<span class="p-2 rounded-lg bg-surface-container text-primary">
+<span class="material-symbols-outlined text-[20px]">badge</span>
+</span>
+<div>
+<h2 class="font-semibold text-base text-on-surface">Personal Information</h2>
+<p class="text-xs text-secondary">Verified identity record</p>
+</div>
+</div>
+<span class="text-[11px] font-mono text-outline uppercase tracking-wider">SEC-ID</span>
+</div>
+<div class="space-y-4 text-sm">
+<div class="bg-surface-container-low p-3.5 rounded-lg space-y-1">
+<span class="text-xs font-medium text-secondary">Full Legal Name</span>
+<p class="font-semibold text-on-surface">Sarah Amelia Jenkins</p>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-container-low p-3 rounded-lg space-y-1">
+<span class="text-xs font-medium text-secondary">Username</span>
+<p class="font-mono text-xs font-semibold text-on-surface">sjenkins.admin</p>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg space-y-1">
+<span class="text-xs font-medium text-secondary">Date of Birth</span>
+<p class="text-xs font-medium text-on-surface">14 Apr 1989</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-3.5 rounded-lg space-y-2">
+<span class="text-xs font-medium text-secondary">Work Contact</span>
+<div class="flex items-center justify-between text-xs font-medium">
+<span class="text-secondary">Primary Email:</span>
+<span class="text-on-surface font-semibold">sarah.jenkins@folksart.io</span>
+</div>
+<div class="flex items-center justify-between text-xs font-medium">
+<span class="text-secondary">Direct Dial:</span>
+<span class="text-on-surface font-mono font-semibold">+62 811-0000-0001</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-3.5 rounded-lg space-y-2">
+<span class="text-xs font-medium text-secondary">Organizational Alignment</span>
+<div class="flex items-center justify-between text-xs">
+<span class="text-secondary">Department:</span>
+<span class="font-semibold text-on-surface">Core Infrastructure</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="text-secondary">Division:</span>
+<span class="font-semibold text-on-surface">Identity &amp; Access Mgmt</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="text-secondary">Reports To:</span>
+<span class="text-primary font-medium flex items-center gap-1 hover:underline cursor-pointer">
+                    Marcus Vance (VP Tech)
+                    <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+<!-- KYC & Document Verification Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-6 space-y-4">
+<div class="flex items-center justify-between pb-2">
+<div class="flex items-center gap-2.5">
+<span class="p-2 rounded-lg bg-emerald-50 text-emerald-700">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</span>
+<div>
+<h2 class="font-semibold text-base text-on-surface">KYC &amp; Verification</h2>
+<p class="text-xs text-secondary">Level 3 Government ID Match</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-100 text-emerald-800">
+                Approved
+              </span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-xs p-3 bg-surface-container-low rounded-lg">
+<span class="text-secondary">Government National ID:</span>
+<span class="font-mono font-bold tracking-wider text-on-surface">317123••••••••99</span>
+</div>
+<div class="flex items-center justify-between text-xs p-3 bg-surface-container-low rounded-lg">
+<span class="text-secondary">Verification Timestamp:</span>
+<span class="font-medium text-on-surface">2024-01-15 09:42:18 UTC</span>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg space-y-1">
+<span class="text-xs text-secondary font-medium">Reviewer Audit Note:</span>
+<p class="text-xs text-on-surface italic">"Biometric face comparison passed 99.4% similarity against Civil Registry e-KTP database. Verified by compliance officer #412."</p>
+</div>
+<!-- Masked Document Reference Preview -->
+<div class="w-full rounded-lg bg-surface-container p-3.5 flex items-center justify-between gap-3 min-w-0">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<div class="w-10 h-10 rounded bg-white flex items-center justify-center text-primary shadow-xs shrink-0">
+<span class="material-symbols-outlined text-[24px]">description</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-xs font-semibold text-on-surface truncate">ektp_scan_usr01_verified.enc</p>
+<p class="text-[10px] text-gray-500 font-mono truncate">s3://folksart-kyc-vault/asia/2024/</p>
+</div>
+</div>
+<div class="shrink-0 flex items-center gap-1">
+<button class="px-2.5 py-1.5 text-xs font-semibold text-blue-600 hover:bg-white rounded transition-colors whitespace-nowrap flex items-center gap-1" title="Audit Vault Download">
+<span class="">Verify URI</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column 2 & 3: Governance, Access & Sessions (8 cols) -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<!-- Role & Access Governance Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-6 space-y-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<span class="p-2 rounded-lg bg-surface-container text-primary">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+</span>
+<div>
+<h2 class="font-semibold text-base text-on-surface">Role &amp; Access Governance</h2>
+<p class="text-xs text-secondary">RBAC assignments and application permission grants</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded bg-surface-container text-secondary font-medium">
+<span class="material-symbols-outlined text-[16px]">key</span>
+                  48 Effective Permissions
+                </span>
+</div>
+</div>
+<!-- Role Chips & Organizations -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Roles box -->
+<div class="bg-surface-container-low p-4 rounded-xl space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-secondary uppercase tracking-wider">Assigned IAM Roles</span>
+<span class="text-xs font-mono text-primary font-medium">2 Active</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-semibold shadow-xs">
+<span class="material-symbols-outlined text-[16px]">shield_person</span>
+<span class="">Super Admin</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-secondary-container text-on-secondary-container text-xs font-semibold">
+<span class="material-symbols-outlined text-[16px]">public</span>
+<span class="">Global Access</span>
+</div>
+</div>
+<p class="text-[11px] text-secondary">Allows global bypass and schema updates across all enterprise namespaces.</p>
+</div>
+<!-- Tenant & App Bindings -->
+<div class="bg-surface-container-low p-4 rounded-xl space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-secondary uppercase tracking-wider">Tenant &amp; App Scope</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">domain</span>
+</div>
+<div class="space-y-1.5">
+<div class="flex items-center justify-between text-xs">
+<span class="text-secondary">Organization Affiliation:</span>
+<span class="font-semibold text-on-surface">Internal Global (Root Tenant)</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="text-secondary">Authorized App IDs:</span>
+<div class="flex flex-wrap items-center gap-1.5"><span class="font-mono text-xs bg-surface-container-highest px-2 py-0.5 rounded text-on-surface whitespace-nowrap">global</span><span class="font-mono text-xs bg-surface-container-highest px-2 py-0.5 rounded text-on-surface whitespace-nowrap">arthapay-app</span></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Permission Scope Visualization -->
+<div class="space-y-3">
+<div class="flex items-center justify-between text-xs">
+<span class="font-semibold text-secondary uppercase tracking-wider">Privilege Matrix Distribution</span>
+<span class="text-xs text-secondary font-mono">Policy v4.2.0-STABLE</span>
+</div>
+<!-- SVG Visual Chart of Permissions -->
+<div class="p-4 bg-surface-container-low rounded-xl">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-3 text-xs">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded bg-blue-600"></div>
+<div>
+<p class="font-semibold text-on-surface">Read / Write (28)</p>
+<p class="text-[10px] text-secondary">Full API lifecycle</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded bg-emerald-600"></div>
+<div>
+<p class="font-semibold text-on-surface">Identity Management (14)</p>
+<p class="text-[10px] text-secondary">User creation &amp; groups</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded bg-amber-500"></div>
+<div>
+<p class="font-semibold text-on-surface">Billing &amp; Audit (6)</p>
+<p class="text-[10px] text-secondary">Ledger log access</p>
+</div>
+</div>
+</div>
+<!-- Custom inline progress bar composition -->
+<div class="w-full h-2.5 rounded-full bg-surface-container flex overflow-hidden">
+<div class="bg-blue-600 h-full" style="width: 58%;" title="Read / Write: 58%"></div>
+<div class="bg-emerald-600 h-full" style="width: 29%;" title="Identity Management: 29%"></div>
+<div class="bg-amber-500 h-full" style="width: 13%;" title="Billing &amp; Audit: 13%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Security & Active Device Sessions Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-6 space-y-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2">
+<div class="flex items-center gap-2.5">
+<span class="p-2 rounded-lg bg-surface-container text-primary">
+<span class="material-symbols-outlined text-[20px]">security</span>
+</span>
+<div>
+<h2 class="font-semibold text-base text-on-surface">Security &amp; Active Device Sessions</h2>
+<p class="text-xs text-secondary">Managed in-memory Redis token sessions (Max: 5 per identity)</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 text-xs font-semibold text-error hover:bg-error-container rounded-lg transition-colors duration-150" id="revoke-all-btn">
+                  Revoke All Sessions
+                </button>
+</div>
+</div>
+<!-- Credentials & MFA Summary -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<div class="p-3.5 bg-surface-container-low rounded-lg space-y-1">
+<span class="text-xs font-medium text-secondary">Password Age</span>
+<p class="text-sm font-semibold text-on-surface">Updated 14 days ago</p>
+<p class="text-[10px] text-secondary">Next required rotation: in 76 days</p>
+</div>
+<div class="p-3.5 bg-surface-container-low rounded-lg space-y-1">
+<span class="text-xs font-medium text-secondary">MFA Status</span>
+<p class="text-sm font-semibold text-emerald-700 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+                  Enforced (FIDO2 WebAuthn)
+                </p>
+<p class="text-[10px] text-secondary">Yubikey 5C NFC paired</p>
+</div>
+<div class="p-3.5 bg-surface-container-low rounded-lg space-y-1">
+<span class="text-xs font-medium text-secondary">Federation</span>
+<p class="text-sm font-semibold text-on-surface">Google Workspace SSO</p>
+<p class="text-[10px] text-secondary">sub: 108394209481023912</p>
+</div>
+</div>
+<!-- Active Sessions List -->
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-secondary uppercase tracking-wider">Connected Endpoints (2 Active)</span>
+<span class="text-xs text-emerald-600 font-medium flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  Redis Sync Healthy
+                </span>
+</div>
+<!-- Session 1: Current Session -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-surface-container-low hover:bg-surface-container rounded-xl gap-4 transition-colors" id="session-1">
+<div class="flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">laptop_mac</span>
+</div>
+<div class="space-y-0.5">
+<div class="flex items-center gap-2">
+<p class="text-sm font-semibold text-on-surface">MacBook Pro 16" (M3 Max)</p>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800">
+                        Current Session
+                      </span>
+</div>
+<p class="text-xs text-secondary">Chrome 124.0.0.0 • macOS Sonoma (14.4.1)</p>
+<div class="flex items-center gap-3 text-[11px] text-secondary font-mono pt-1">
+<span class="">IP: 192.168.1.10</span>
+<span class="">•</span>
+<span class="">Jakarta, ID</span>
+<span class="">•</span>
+<span class="text-emerald-700 font-sans font-medium">Active Now</span>
+</div>
+</div>
+</div>
+<div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+<span class="text-[11px] font-mono text-outline">TTL: 05:42:19</span>
+<button class="px-3 py-1.5 text-xs font-semibold text-error hover:bg-error-container rounded-lg transition-colors" onclick="dismissSession('session-1')">
+                    Revoke Session
+                  </button>
+</div>
+</div>
+<!-- Session 2: Secondary Device -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-surface-container-low hover:bg-surface-container rounded-xl gap-4 transition-colors" id="session-2">
+<div class="flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-gray-100 text-gray-700 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">smartphone</span>
+</div>
+<div class="space-y-0.5">
+<div class="flex items-center gap-2">
+<p class="text-sm font-semibold text-on-surface">iPhone 15 Pro</p>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-surface-container-highest text-secondary">
+                        Mobile App
+                      </span>
+</div>
+<p class="text-xs text-secondary">Folksart Admin iOS v2.4.1 • iOS 17.4</p>
+<div class="flex items-center gap-3 text-[11px] text-secondary font-mono pt-1">
+<span class="">IP: 182.253.40.118</span>
+<span class="">•</span>
+<span class="">Jakarta, ID</span>
+<span class="">•</span>
+<span class="text-secondary font-sans">Last seen 2 hours ago</span>
+</div>
+</div>
+</div>
+<div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+<span class="text-[11px] font-mono text-outline">TTL: 21:18:04</span>
+<button class="px-3 py-1.5 text-xs font-semibold text-error hover:bg-error-container rounded-lg transition-colors" onclick="dismissSession('session-2')">
+                    Revoke Session
+                  </button>
+</div>
+</div>
+</div>
+<!-- Recent Authentication Log Teaser -->
+<div class="pt-2">
+<div class="bg-surface-container-low p-4 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[20px]">manage_history</span>
+<div>
+<p class="text-xs font-semibold text-on-surface">View Complete Login History</p>
+<p class="text-[11px] text-secondary">184 successful attempts, 0 failures in past 30 days</p>
+</div>
+</div>
+<button class="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline">
+<span class="">Open Audit Vault</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function dismissSession(sessionId) {
+    const el = document.getElementById(sessionId);
+    if (el) {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(-6px)';
+      el.style.transition = 'all 0.25s ease-out';
+      setTimeout(() => {
+        el.remove();
+      }, 250);
+    }
+  }
+
+  document.getElementById('revoke-all-btn')?.addEventListener('click', () => {
+    if (confirm('Revoke all 2 active device sessions for Sarah Jenkins (usr-admin-01)?')) {
+      dismissSession('session-1');
+      dismissSession('session-2');
+    }
+  });
+</script></main>
+
+
+
+
+
+
+</body></html>

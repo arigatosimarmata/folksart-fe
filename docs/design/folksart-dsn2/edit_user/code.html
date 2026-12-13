@@ -1,0 +1,611 @@
+<!DOCTYPE html><html lang="en" style="width: 1280px; height: 1804px; overflow: hidden; position: relative;"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Folksart IAM - User Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#38485d",
+                        "surface": "#f9f9ff",
+                        "outline-variant": "#c3c6d7",
+                        "surface-container-highest": "#dce2f7",
+                        "on-tertiary-container": "#eff0f1",
+                        "primary-fixed": "#dbe1ff",
+                        "error": "#ba1a1a",
+                        "on-surface": "#141b2b",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-tertiary-fixed": "#191c1d",
+                        "inverse-primary": "#b4c5ff",
+                        "tertiary-fixed-dim": "#c5c7c8",
+                        "secondary": "#505f76",
+                        "inverse-on-surface": "#edf0ff",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#525556",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "on-background": "#141b2b",
+                        "on-primary-fixed": "#00174b",
+                        "background": "#f9f9ff",
+                        "tertiary-fixed": "#e1e3e4",
+                        "on-secondary-container": "#54647a",
+                        "surface-variant": "#dce2f7",
+                        "on-surface-variant": "#434655",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#0053db",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#d0e1fb",
+                        "surface-dim": "#d3daef",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#737686",
+                        "surface-container": "#e9edff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#eeefff",
+                        "primary": "#004ac6",
+                        "inverse-surface": "#293040",
+                        "primary-container": "#2563eb",
+                        "surface-container-low": "#f1f3ff",
+                        "on-tertiary-fixed-variant": "#454748",
+                        "surface-container-high": "#e1e8fd",
+                        "on-secondary-fixed": "#0b1c30",
+                        "tertiary-container": "#6b6d6e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "xl": "80px",
+                        "gutter": "24px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "margin": "32px",
+                        "xs": "4px",
+                        "lg": "48px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["30px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-xl": ["36px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<meta content="web_dashboard" name="shell-type"></head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased flex min-h-screen">
+<!-- SideNavBar (from JSON) -->
+<aside class="hidden md:flex flex-col p-4 space-y-2 h-screen w-64 border-r sticky left-0 top-0 bg-white dark:bg-gray-900 border-gray-100 dark:border-gray-800 text-blue-600 dark:text-blue-400 font-['Inter'] antialiased text-sm">
+<!-- Header -->
+<div class="flex items-center space-x-3 px-2 pt-1 pb-2 mb-4">
+  <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-sm shadow-blue-500/20 shrink-0">
+    <span class="material-symbols-outlined text-[22px]">admin_panel_settings</span>
+  </div>
+  <div class="flex flex-col min-w-0">
+    <span class="text-base font-bold text-gray-900 dark:text-white tracking-tight leading-tight truncate">Folksart Admin</span>
+    <span class="text-xs text-gray-400 font-normal leading-normal">Enterprise Governance</span>
+  </div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 space-y-1"><a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+  <span class="material-symbols-outlined">dashboard</span>
+  <span class="">Dashboard</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 font-semibold rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+  <div class="flex items-center gap-3">
+    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+    <span class="">Identities</span>
+  </div>
+  <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-100 dark:bg-blue-800/60 text-blue-700 dark:text-blue-300">248</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+  <span class="material-symbols-outlined">lock_person</span>
+  <span class="">Access Control</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+  <span class="material-symbols-outlined">history_edu</span>
+  <span class="">Audit Logs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+  <span class="material-symbols-outlined">shield</span>
+  <span class="">Security Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#">
+  <span class="material-symbols-outlined">key</span>
+  <span class="">API Keys</span>
+</a></nav>
+<!-- CTA & Footer -->
+<div class="mt-auto space-y-4 pt-4 border-t border-gray-100 dark:border-gray-800">
+<div class="p-3.5 rounded-xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/50 space-y-2.5">
+  <div class="flex items-center gap-2">
+    <span class="material-symbols-outlined text-primary text-lg shrink-0">rocket_launch</span>
+    <span class="font-bold text-gray-900 dark:text-white text-xs leading-none">Pro Enterprise Tier</span>
+  </div>
+  <p class="text-xs text-gray-500 dark:text-gray-400 leading-snug">
+    Multi-region IAM clustering &amp; 90–day retention enabled.
+  </p>
+  <button type="button" class="w-full py-1.5 px-3 bg-white dark:bg-gray-800 border border-blue-200 dark:border-blue-800 hover:bg-gray-50 dark:hover:bg-gray-750 text-blue-600 dark:text-blue-400 rounded-lg text-xs font-semibold shadow-sm transition-colors text-center">
+    Manage Subscription
+  </button>
+</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#"><span class="material-symbols-outlined text-gray-500 dark:text-gray-400">help</span>
+<span class="text-xs font-medium text-gray-700 dark:text-gray-300">Help Center &amp; Docs</span></a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg hover:translate-x-1 transition-transform duration-150 ease-linear" href="#"><span class="material-symbols-outlined text-gray-500 dark:text-gray-400">logout</span>
+<span class="text-xs font-medium text-gray-700 dark:text-gray-300">Log Out</span></a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 min-w-0 bg-background"><div class="flex flex-col w-full">
+<!-- Toast Notification (Hidden by default, triggered on Save) -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 px-5 py-3.5 bg-on-surface text-surface rounded-xl shadow-xl" id="save-toast">
+<span class="material-symbols-outlined text-green-400" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-label-md font-medium">Changes propagated to Redis session store &amp; PostgreSQL.</span>
+</div>
+<!-- Main Content Body -->
+<div class="px-6 md:px-10 py-8 space-y-8 max-w-7xl mx-auto w-full">
+<!-- Top Bar: Breadcrumb & Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-2">
+<div class="space-y-2">
+<!-- Breadcrumb Navigation -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-label-sm text-secondary tracking-wide uppercase font-semibold">
+<a class="hover:text-primary transition-colors" href="#">Identities Directory</a>
+<span class="material-symbols-outlined text-xs text-outline">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Sarah Jenkins</a>
+<span class="material-symbols-outlined text-xs text-outline">chevron_right</span>
+<span class="text-on-surface">Edit Identity</span>
+</nav>
+<div class="flex items-center gap-3">
+<h1 class="text-headline-lg font-bold text-on-surface tracking-tight">Edit User: Sarah Jenkins</h1>
+<span class="px-2.5 py-0.5 rounded-full text-label-sm font-semibold bg-primary-fixed text-on-primary-fixed uppercase tracking-wider">
+            UID: USR-892401
+          </span>
+</div>
+<p class="text-body-md text-secondary max-w-2xl">
+          Modify identity profile, system roles, organization tenant context, and active credential policies across distributed nodes.
+        </p>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-3 shrink-0">
+<button class="px-5 py-2.5 rounded-xl text-label-md font-semibold text-secondary hover:text-on-surface hover:bg-surface-container transition-colors shadow-sm bg-surface-container-low" type="button">
+          Cancel
+        </button>
+<button class="flex items-center gap-2 px-6 py-2.5 rounded-xl text-label-md font-semibold bg-primary hover:bg-on-primary-fixed-variant text-on-primary shadow-md hover:shadow-lg transition-all active:scale-[0.98]" id="save-btn" type="button">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">check</span>
+<span class="">Save Changes</span>
+</button>
+</div>
+</div>
+<!-- Asymmetric Grid Form Layout -->
+<form class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start" id="edit-user-form" onsubmit="event.preventDefault();">
+<!-- Left Column: Core Identity Profile & Tenancy (8 Cols) -->
+<div class="lg:col-span-8 space-y-8">
+<!-- SECTION: Basic Profile Information -->
+<div class="bg-surface-container-lowest rounded-xl p-6 md:p-8 shadow-sm space-y-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">badge</span>
+</div>
+<div>
+<h2 class="text-headline-md font-bold text-on-surface">Basic Profile Information</h2>
+<p class="text-label-sm text-secondary">Synchronized with core <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-surface-container-high">user_profiles</code> entity</p>
+</div>
+</div>
+<!-- Identity Avatar Cardlet -->
+<div class="relative group">
+<img class="w-14 h-14 rounded-full object-cover shadow-sm ring-2 ring-surface-container" data-alt="Close up professional portrait of Sarah Jenkins, enterprise IT security specialist wearing a minimal dark navy collar shirt against a clean soft studio background with subtle cool daylight highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxKMUde84C6jLBZTHmgm4EDjpN5zKAhErQkqLJDaLGus-lK6snoq4kbSNjEiTqiN1uAOLlEOzX_poBw9joyyZoQZomcB_ojBU8pTAXBO9JXKAoy6JsXK6AjlJDr0IUHgBJMSXlk3W2xOfuo50-FvI5BaxHJmr_ga_fSHabxh6-Ir_-lWQfVoc1ZpZK6xCouH_gxYZjdLks-oZ4zW2w9o1uHMcsvSJM3WkMcSaNjIvvm35-6NGkaacD">
+<button class="absolute bottom-0 right-0 w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md hover:scale-110 transition-transform" title="Change Avatar" type="button">
+<span class="material-symbols-outlined text-[12px]">photo_camera</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+<!-- Full Name -->
+<div class="space-y-2">
+<label class="block text-label-md font-semibold text-on-surface" for="fullName">Full Name</label>
+<input class="w-full px-4 py-2.5 rounded-lg bg-surface-container-low text-on-surface focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary text-body-md transition-all placeholder:text-outline" id="fullName" type="text" value="Sarah Jenkins">
+<p class="text-label-sm text-secondary">Legal name used on audit trails and access receipts.</p>
+</div>
+<!-- Username -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="block text-label-md font-semibold text-on-surface" for="username">Username</label>
+<span class="text-label-sm font-semibold text-green-700 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">verified</span> Available
+                </span>
+</div>
+<div class="relative">
+<span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-secondary text-sm">@</span>
+<input class="w-full pl-8 pr-4 py-2.5 rounded-lg bg-surface-container-low text-on-surface focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary text-body-md font-mono transition-all" id="username" type="text" value="sysadmin">
+</div>
+<p class="text-label-sm text-secondary">Immutable primary handle across distributed SSO instances.</p>
+</div>
+<!-- Email Address -->
+<div class="space-y-2">
+<label class="block text-label-md font-semibold text-on-surface" for="email">Work Email</label>
+<div class="relative">
+<input class="w-full px-4 py-2.5 rounded-lg bg-surface-container-low text-on-surface focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary text-body-md transition-all" id="email" type="email" value="s.jenkins@folksart.io">
+</div>
+<div class="flex items-center gap-1.5 text-label-sm text-secondary">
+<span class="material-symbols-outlined text-sm text-primary">info</span>
+<span class="">Modifying will trigger an email verification challenge.</span>
+</div>
+</div>
+<!-- Phone Number -->
+<div class="space-y-2">
+<label class="block text-label-md font-semibold text-on-surface" for="phone">Phone Number (MFA SMS fallback)</label>
+<input class="w-full px-4 py-2.5 rounded-lg bg-surface-container-low text-on-surface focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary text-body-md font-mono transition-all" id="phone" type="tel" value="+628110000001">
+<p class="text-label-sm text-secondary">E.164 formatted telephone number for hardware token bypass.</p>
+</div>
+<!-- Department / Division -->
+<div class="md:col-span-2 space-y-2">
+<label class="block text-label-md font-semibold text-on-surface" for="department">Department / Division</label>
+<div class="relative"><select class="w-full appearance-none px-4 py-2.5 rounded-lg bg-surface-container-low text-on-surface focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary text-body-md transition-all pr-10" id="department" style="appearance: none; background-image: none !important;">
+<option selected="" value="eng-infra">Engineering — Cloud &amp; Infrastructure Security</option>
+<option value="eng-core">Engineering — Core Platform</option>
+<option value="fin-ops">Operations — Finance Settlement</option>
+<option value="risk-comp">Compliance — Enterprise Risk Management</option>
+<option value="cx-support">Operations — Tier 3 Support Escalations</option>
+</select>
+<svg class="w-5 h-5 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-gray-500 dark:text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"></path></svg></div>
+<p class="text-label-sm text-secondary">Determines corporate directory categorization and SCIM synchronization attributes.</p>
+</div>
+</div>
+</div>
+<!-- SECTION: Organization & Multi-Tenant Affiliation -->
+<div class="bg-surface-container-lowest rounded-xl p-6 md:p-8 shadow-sm space-y-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">domain</span>
+</div>
+<div>
+<h2 class="text-headline-md font-bold text-on-surface">Organization &amp; Multi-Tenant Affiliation</h2>
+<p class="text-label-sm text-secondary">Scoped isolation boundaries and multi-application routing policies</p>
+</div>
+</div>
+<div class="space-y-6">
+<!-- Organization Selector -->
+<div class="space-y-2">
+<label class="block text-label-md font-semibold text-on-surface" for="orgTenant">Target Organization / Tenant Scope</label>
+<div class="relative"><select class="w-full appearance-none px-4 py-2.5 rounded-lg bg-surface-container-low text-on-surface focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary text-body-md transition-all pr-10" id="orgTenant" style="appearance: none; background-image: none !important;">
+<option selected="" value="hq">Internal HQ (Root Tenant • ID: ORG-000)</option>
+<option value="mitra-artha">PT Mitra Artha Sejahtera [Merchant Partner • ID: TEN-9281]</option>
+<option value="artha-retail">ArthaPay Retail B2C Consumer Collective [ID: TEN-1104]</option>
+<option value="sandstone-corp">Sandstone Logistics International [Vendor • ID: TEN-4493]</option>
+</select>
+<svg class="w-5 h-5 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-gray-500 dark:text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"></path></svg></div>
+<p class="text-label-sm text-secondary">Root level assignment defines default JWT issuer claims and schema search path isolation.</p>
+</div>
+<!-- App Access Scope Checkboxes -->
+<div class="space-y-3">
+<span class="block text-label-md font-semibold text-on-surface">Authorized App Client Access Scopes</span>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<!-- Scope 1 -->
+<label class="relative flex items-start gap-3 p-4 rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors select-none">
+<input checked="" class="mt-1 w-4 h-4 rounded text-primary focus:ring-primary border-none bg-surface-container-highest" type="checkbox">
+<div class="space-y-1">
+<span class="text-label-md font-bold text-on-surface block">global</span>
+<span class="text-label-sm text-secondary block leading-relaxed">Cross-portal master administration rights</span>
+</div>
+</label>
+<!-- Scope 2 -->
+<label class="relative flex items-start gap-3 p-4 rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors select-none">
+<input checked="" class="mt-1 w-4 h-4 rounded text-primary focus:ring-primary border-none bg-surface-container-highest" type="checkbox">
+<div class="space-y-1">
+<span class="text-label-md font-bold text-on-surface block">arthapay-app</span>
+<span class="text-label-sm text-secondary block leading-relaxed">Consumer fintech mobile gateway client</span>
+</div>
+</label>
+<!-- Scope 3 -->
+<label class="relative flex items-start gap-3 p-4 rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors select-none">
+<input class="mt-1 w-4 h-4 rounded text-primary focus:ring-primary border-none bg-surface-container-highest" type="checkbox">
+<div class="space-y-1">
+<span class="text-label-md font-bold text-on-surface block">merchant-portal</span>
+<span class="text-label-sm text-secondary block leading-relaxed">B2B Settlement &amp; POS dashboard console</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION: Role & Permissions Assignment -->
+<div class="bg-surface-container-lowest rounded-xl p-6 md:p-8 shadow-sm space-y-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">security</span>
+</div>
+<div>
+<h2 class="text-headline-md font-bold text-on-surface">Role &amp; Permissions Assignment</h2>
+<p class="text-label-sm text-secondary">Maps to granular RBAC definitions in <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-surface-container-high">user_roles</code></p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full text-label-sm font-semibold bg-secondary-container text-on-secondary-container">
+              Inherited: 42 policies
+            </span>
+</div>
+<div class="space-y-4">
+<div class="space-y-2">
+<label class="block text-label-md font-semibold text-on-surface" for="primaryRole">Primary System Role</label>
+<div class="relative"><select class="w-full appearance-none px-4 py-2.5 rounded-lg bg-surface-container-low text-on-surface focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary text-body-md transition-all pr-10 font-medium" id="primaryRole" style="appearance: none; background-image: none !important;">
+<option selected="" value="super_admin">Super Admin — Full unrestricted system, IAM and tenant authority</option>
+<option value="merchant_admin">Merchant Admin — Scoped organization manager</option>
+<option value="auditor">Auditor — Read-only immutable access to log sinks &amp; trails</option>
+<option value="contractor">Contractor — Ephemeral time-bound sandbox role</option>
+<option value="retail_customer">Retail Customer — Standard consumer end-user privileges</option>
+</select>
+<svg class="w-5 h-5 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-gray-500 dark:text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"></path></svg></div>
+</div>
+<!-- Role Invalidation Notice Box -->
+<div class="p-4 rounded-xl bg-surface-container flex items-start gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary text-xl shrink-0 mt-0.5">sync_problem</span>
+<div class="text-label-md space-y-1">
+<p class="font-semibold text-on-surface">Automatic Cache Re-Evaluation Notice</p>
+<p class="text-secondary leading-relaxed">
+                  Modifying this role immediately invalidates cached user permission bitmaps in the Redis cluster. The updated policy matrix will take effect upon the user's subsequent token validation ping or next authentication cycle.
+                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Status, User Type & Danger Zone (4 Cols) -->
+<div class="lg:col-span-4 space-y-8">
+<!-- SECTION: Identity Status Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm space-y-6">
+<div class="flex items-center justify-between border-b pb-4 border-surface-container">
+<div>
+<h3 class="text-headline-md font-bold text-on-surface">Account Status</h3>
+<p class="text-label-sm text-secondary">Lifecycle stage state</p>
+</div>
+<!-- Live Status Pill -->
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-sm font-bold bg-green-100 text-green-800" id="current-status-pill">
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+              Active
+            </span>
+</div>
+<!-- Radio Selector List -->
+<div class="space-y-3">
+<!-- Active Option -->
+<label class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input checked="" class="mt-1 text-primary focus:ring-primary" name="account_status" type="radio" value="Active">
+<div>
+<span class="text-label-md font-bold text-on-surface block">Active</span>
+<span class="text-label-sm text-secondary block">Normal authentication permitted across endpoints</span>
+</div>
+</label>
+<!-- Suspended Option -->
+<label class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="mt-1 text-amber-600 focus:ring-amber-500" name="account_status" type="radio" value="Suspended">
+<div>
+<span class="text-label-md font-bold text-on-surface block">Suspended</span>
+<span class="text-label-sm text-secondary block">Temporarily held; authentication rejected via 403 Forbidden</span>
+</div>
+</label>
+<!-- Banned Option -->
+<label class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="mt-1 text-error focus:ring-error" name="account_status" type="radio" value="Banned">
+<div>
+<span class="text-label-md font-bold text-on-surface block">Banned</span>
+<span class="text-label-sm text-secondary block">Flagged for security infractions. Denies password resets</span>
+</div>
+</label>
+<!-- Deactivated Option -->
+<label class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="mt-1 text-secondary focus:ring-secondary" name="account_status" type="radio" value="Deactivated">
+<div>
+<span class="text-label-md font-bold text-on-surface block">Deactivated</span>
+<span class="text-label-sm text-secondary block">Archived identity. Retained for historical ledger compliance</span>
+</div>
+</label>
+</div>
+<!-- Informative Redis session revoke tip -->
+<div class="p-3.5 rounded-lg bg-surface-container text-label-sm text-secondary flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-base shrink-0 mt-0.5">bolt</span>
+<span class="">Switching to Suspended, Banned, or Deactivated will instantaneously trigger Redis session pipeline revocation.</span>
+</div>
+</div>
+<!-- SECTION: User Classification & Metadata -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm space-y-4">
+<h3 class="text-headline-md font-bold text-on-surface">User Classification</h3>
+<div class="space-y-4">
+<div>
+<label class="text-label-sm font-semibold text-secondary uppercase tracking-wider block mb-2">Identity Persona</label>
+<div class="inline-flex p-1 rounded-lg bg-gray-100 dark:bg-gray-800 w-full">
+<button class="flex-1 py-1.5 px-3 rounded-md bg-white dark:bg-gray-900 text-blue-700 dark:text-blue-400 font-semibold text-label-sm shadow-sm transition-all flex items-center justify-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-base text-blue-700 dark:text-blue-400">corporate_fare</span>
+                  INTERNAL
+                </button>
+<button class="flex-1 py-1.5 px-3 rounded-md text-secondary font-medium text-label-sm hover:text-on-surface transition-all flex items-center justify-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-base">storefront</span>
+                  EXTERNAL
+                </button>
+</div>
+<p class="text-label-sm text-secondary mt-2">Internal personnel receive intranet-only security policy constraints.</p>
+</div>
+<!-- Metadata List -->
+<div class="pt-4 border-t border-surface-container space-y-2.5 text-label-sm">
+<div class="flex justify-between items-center">
+<span class="text-secondary">Created Date</span>
+<span class="font-mono text-on-surface font-semibold">2023-04-12 09:14 UTC</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-secondary">Last Active Ping</span>
+<span class="font-mono text-on-surface font-semibold">12 mins ago (Jakarta, ID)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-secondary">MFA Provider</span>
+<span class="inline-flex items-center gap-1 text-green-700 font-semibold">
+<span class="material-symbols-outlined text-sm">lock</span> FIDO2 WebAuthn
+                </span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-secondary">Password Age</span>
+<span class="font-mono text-on-surface font-semibold">41 days</span>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION: Security & Danger Zone -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm space-y-6 border-l-4 border-error">
+<div class="space-y-1">
+<h3 class="text-headline-md font-bold text-error flex items-center gap-2">
+<span class="material-symbols-outlined text-error">warning</span>
+              Security &amp; Danger Zone
+            </h3>
+<p class="text-label-sm text-secondary">Irreversible &amp; disruptive identity controls</p>
+</div>
+<!-- Quick Flush Checkbox -->
+<label class="flex items-start gap-3 p-3.5 rounded-xl bg-error-container/30 cursor-pointer select-none">
+<input class="mt-1 w-4 h-4 rounded text-error focus:ring-error border-none bg-surface-container-highest" id="forceSignoutCheckbox" type="checkbox">
+<div class="space-y-1">
+<span class="text-label-md font-bold text-on-surface block">Force Session Flush</span>
+<span class="text-label-sm text-secondary block leading-snug">
+                Sign out on all active devices immediately by dropping matching prefix keys from Redis.
+              </span>
+</div>
+</label>
+<!-- Danger Action Box -->
+<div class="p-4 rounded-xl bg-error-container/20 space-y-3">
+<div class="space-y-1">
+<span class="text-label-md font-bold text-error block">Soft-Delete Account</span>
+<p class="text-label-sm text-secondary leading-relaxed">
+                Flags user record as de-provisioned per standard retention guidelines. Revokes API tokens, MFA bindings, and directory associations.
+              </p>
+</div>
+<button class="w-full py-2.5 px-4 rounded-lg bg-error hover:bg-on-error-container text-on-error text-label-md font-bold shadow-sm transition-all flex items-center justify-center gap-2" id="deactivate-btn" type="button">
+<span class="material-symbols-outlined text-lg">person_off</span>
+<span class="">Deactivate Account</span>
+</button>
+</div>
+</div>
+</div>
+</form>
+</div>
+</div>
+<script>
+  // Micro-interactions for form saving and status changes
+  (function() {
+    const saveBtn = document.getElementById('save-btn');
+    const toast = document.getElementById('save-toast');
+    const statusRadios = document.querySelectorAll('input[name="account_status"]');
+    const statusPill = document.getElementById('current-status-pill');
+
+    // Save action feedback
+    if (saveBtn && toast) {
+      saveBtn.addEventListener('click', () => {
+        const originalText = saveBtn.innerHTML;
+        saveBtn.disabled = true;
+        saveBtn.innerHTML = `
+          <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+          </svg>
+          Updating Redis...
+        `;
+
+        setTimeout(() => {
+          saveBtn.disabled = false;
+          saveBtn.innerHTML = originalText;
+          
+          // Show toast
+          toast.classList.remove('translate-y-16', 'opacity-0');
+          toast.classList.add('translate-y-0', 'opacity-100');
+
+          setTimeout(() => {
+            toast.classList.remove('translate-y-0', 'opacity-100');
+            toast.classList.add('translate-y-16', 'opacity-0');
+          }, 3500);
+        }, 800);
+      });
+    }
+
+    // Dynamic Account Status Pill update
+    statusRadios.forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        const val = e.target.value;
+        if (!statusPill) return;
+
+        if (val === 'Active') {
+          statusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-sm font-bold bg-green-100 text-green-800';
+          statusPill.innerHTML = '<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>Active';
+        } else if (val === 'Suspended') {
+          statusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-sm font-bold bg-amber-100 text-amber-800';
+          statusPill.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span>Suspended';
+        } else if (val === 'Banned') {
+          statusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-sm font-bold bg-red-100 text-red-800';
+          statusPill.innerHTML = '<span class="w-2 h-2 rounded-full bg-red-500"></span>Banned';
+        } else if (val === 'Deactivated') {
+          statusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-sm font-bold bg-gray-200 text-gray-700';
+          statusPill.innerHTML = '<span class="w-2 h-2 rounded-full bg-gray-500"></span>Deactivated';
+        }
+      });
+    });
+
+    // Deactivate Modal prompt simulation
+    const deactivateBtn = document.getElementById('deactivate-btn');
+    if (deactivateBtn) {
+      deactivateBtn.addEventListener('click', () => {
+        if (confirm("Are you sure you want to trigger soft-deletion for Sarah Jenkins (USR-892401)? This will instantly revoke all access.")) {
+          const deactivatedRadio = document.querySelector('input[name="account_status"][value="Deactivated"]');
+          if (deactivatedRadio) {
+            deactivatedRadio.checked = true;
+            deactivatedRadio.dispatchEvent(new Event('change'));
+          }
+          alert("Account flagged for deactivation. Click 'Save Changes' to commit to database.");
+        }
+      });
+    }
+  })();
+</script></main>
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="snapdom-sandbox" data-snapdom-sandbox="true" aria-hidden="true" style="position: absolute; left: -9999px; top: -9999px; width: 0px; height: 0px; overflow: hidden;"></div>
+
+</body></html>

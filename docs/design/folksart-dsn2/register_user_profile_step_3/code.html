@@ -1,0 +1,203 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Registration - Folksart IAM</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            font-feature-settings: 'liga';
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {},
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {},
+                    fontFamily: {
+                        "headline": ["Public Sans", "sans-serif"],
+                        "display": ["Public Sans", "sans-serif"],
+                        "body": ["Public Sans", "sans-serif"],
+                        "label": ["Public Sans", "sans-serif"]
+                    },
+                    fontSize: {}
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-body text-gray-900 bg-white min-h-screen flex selection:bg-blue-100 selection:text-blue-900">
+<!-- Split Screen Layout for Registration -->
+<div class="flex w-full h-screen">
+<!-- Left Panel: Brand & Imagery (Hidden on smaller screens) -->
+<div class="hidden lg:flex lg:w-5/12 xl:w-1/2 relative bg-gray-50 flex-col justify-between p-12 overflow-hidden border-r border-gray-100">
+<!-- Decorative Background Image -->
+<div class="absolute inset-0 z-0">
+<img alt="Office environment" class="w-full h-full object-cover opacity-60" data-alt="A clean, modern workspace scene bathed in natural, soft daylight, reflecting a 'Humane Governance' aesthetic. The composition features a minimalist wooden desk with a sleek laptop, a small potted green plant, and organized notebooks, all conveying a sense of order and professional calm. The color palette emphasizes pristine whites, warm light grays, and subtle hints of natural green and blue. The overall mood is welcoming, accessible, and securely professional, perfectly suited for an enterprise software onboarding experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdof_nItbt6wXw2hlZ_fNAHpeYFDUyRPqnXPpvivlMR4ybiYpJew6yEDZyXcdBXnxpt3h321Am4U_kQZTZYfoYR6EeI_l8xHKENdM-4YkAoIZqs1UlUpXKHKAfJTmjXKY8qvKZQIk57svtBnzgMVeRJHuWu0-B2GCb43RkiDqpiYVsMoaHPSaZUXs1gCcdN3amafgOqX6nFpYUMhtToFptySwSiwH-nQVz-r37QToJ7y6aEoKKqwYxEnHI0otFt2oV3cab42LGxzw">
+<div class="absolute inset-0 bg-gradient-to-b from-gray-50/80 via-gray-50/40 to-gray-50/90 mix-blend-multiply"></div>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 text-blue-600">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shield_person</span>
+<span class="text-2xl font-bold tracking-tight">Folksart IAM</span>
+</div>
+</div>
+<div class="relative z-10 max-w-md">
+<h1 class="text-4xl font-headline font-semibold leading-tight text-gray-900 mb-4">
+                    Humane Governance for Modern Teams.
+                </h1>
+<p class="text-lg text-gray-600 mb-8">
+                    Set up your identity profile to seamlessly access tools, manage permissions, and collaborate securely across the organization.
+                </p>
+<div class="flex items-center gap-4 text-sm text-gray-500 font-medium">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-green-500" style="font-size: 18px;">check_circle</span>
+                        Secure Infrastructure
+                    </div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-green-500" style="font-size: 18px;">check_circle</span>
+                        Privacy First
+                    </div>
+</div>
+</div>
+</div>
+<!-- Right Panel: Form (Active Area) -->
+<div class="w-full lg:w-7/12 xl:w-1/2 flex items-center justify-center p-6 sm:p-12 lg:p-16 xl:p-24 overflow-y-auto">
+<div class="w-full max-w-[440px]">
+<!-- Mobile Brand Header -->
+<div class="lg:hidden flex items-center gap-2 text-blue-600 mb-10">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shield_person</span>
+<span class="text-xl font-bold tracking-tight">Folksart IAM</span>
+</div>
+<!-- Stepper -->
+<nav aria-label="Progress" class="mb-10">
+<ol class="flex items-center" role="list">
+<!-- Step 1: Completed -->
+<li class="relative pr-8 sm:pr-20">
+<div aria-hidden="true" class="absolute inset-0 flex items-center">
+<div class="h-0.5 w-full bg-blue-600"></div>
+</div>
+<a class="relative flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 transition-colors" href="#">
+<span class="material-symbols-outlined text-white" style="font-size: 16px; font-variation-settings: 'FILL' 1;">check</span>
+<span class="sr-only">Step 1</span>
+</a>
+</li>
+<!-- Step 2: Completed -->
+<li class="relative pr-8 sm:pr-20">
+<div aria-hidden="true" class="absolute inset-0 flex items-center">
+<div class="h-0.5 w-full bg-blue-600"></div>
+</div>
+<a class="relative flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 transition-colors" href="#">
+<span class="material-symbols-outlined text-white" style="font-size: 16px; font-variation-settings: 'FILL' 1;">check</span>
+<span class="sr-only">Step 2</span>
+</a>
+</li>
+<!-- Step 3: Active -->
+<li class="relative">
+<a aria-current="step" class="relative flex h-8 w-8 items-center justify-center rounded-full border-2 border-blue-600 bg-white" href="#">
+<span class="text-sm font-semibold text-blue-600">3</span>
+<span class="sr-only">Step 3</span>
+</a>
+</li>
+</ol>
+<div class="flex justify-between mt-2 text-xs font-medium text-gray-500 w-full pr-[14px]">
+<span>Account</span>
+<span class="pl-2 sm:pl-8">Security</span>
+<span class="text-blue-600 pl-4 sm:pl-12">Profile</span>
+</div>
+</nav>
+<!-- Form Header -->
+<div class="mb-8">
+<h2 class="text-2xl font-headline font-semibold text-gray-900 mb-2">Complete your profile</h2>
+<p class="text-sm text-gray-500">Provide your professional details to personalize your experience and help your team identify you.</p>
+</div>
+<!-- Form -->
+<form action="#" class="space-y-6" method="POST">
+<!-- Avatar Upload (Optional nice-to-have for profile) -->
+<div class="flex items-center gap-4 pb-2">
+<div class="h-16 w-16 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center text-gray-400 overflow-hidden">
+<span class="material-symbols-outlined" style="font-size: 32px;">person</span>
+</div>
+<div>
+<button class="text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors" type="button">Upload photo</button>
+<p class="text-xs text-gray-500 mt-1">JPG, GIF or PNG. Max size of 2MB.</p>
+</div>
+</div>
+<!-- Full Name -->
+<div>
+<label class="block text-sm font-medium font-label text-gray-700 mb-1.5" for="fullName">Full Name</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+<span class="material-symbols-outlined" style="font-size: 20px;">badge</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2.5 sm:text-sm border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-gray-900 shadow-sm placeholder-gray-400" id="fullName" name="fullName" placeholder="Jane Doe" required="" type="text">
+</div>
+</div>
+<!-- Job Title / Role -->
+<div>
+<label class="block text-sm font-medium font-label text-gray-700 mb-1.5" for="jobTitle">Job Title / Role</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+<span class="material-symbols-outlined" style="font-size: 20px;">work</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2.5 sm:text-sm border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-gray-900 shadow-sm placeholder-gray-400" id="jobTitle" name="jobTitle" placeholder="e.g. Senior Product Designer" required="" type="text">
+</div>
+</div>
+<!-- Department -->
+<div>
+<label class="block text-sm font-medium font-label text-gray-700 mb-1.5" for="department">Department</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+<span class="material-symbols-outlined" style="font-size: 20px;">corporate_fare</span>
+</div>
+<select class="block w-full pl-10 pr-10 py-2.5 sm:text-sm border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-gray-900 shadow-sm appearance-none bg-white" id="department" name="department">
+<option disabled="" selected="" value="">Select your department</option>
+<option value="engineering">Engineering</option>
+<option value="design">Design</option>
+<option value="product">Product</option>
+<option value="marketing">Marketing</option>
+<option value="sales">Sales</option>
+<option value="hr">Human Resources</option>
+<option value="finance">Finance</option>
+<option value="other">Other</option>
+</select>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-gray-400">
+<span class="material-symbols-outlined" style="font-size: 20px;">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Submit Button -->
+<div class="pt-4">
+<button class="w-full flex justify-center items-center gap-2 py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-200" type="submit">
+                            Complete Registration
+                            <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</body></html>

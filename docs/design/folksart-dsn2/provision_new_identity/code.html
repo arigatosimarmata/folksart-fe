@@ -1,0 +1,627 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Folksart - User Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+        }
+    </style>
+<meta content="web_dashboard" name="shell-type"></head>
+<body class="bg-[#F8FAFC] text-slate-900 antialiased min-h-screen flex selection:bg-blue-100 selection:text-blue-700">
+<!-- Persistent Folksart Admin Sidebar -->
+<aside class="bg-white w-64 border-r border-slate-200/80 sticky left-0 top-0 h-screen flex flex-col justify-between shrink-0 select-none z-20 p-4">
+<div class="flex flex-col space-y-6">
+<!-- Brand Header -->
+<div class="flex items-center space-x-3 px-3 py-3 border-b border-slate-100">
+  <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-sm shadow-blue-500/20 shrink-0">
+    <span class="material-symbols-outlined text-[22px]">admin_panel_settings</span>
+  </div>
+  <div class="flex flex-col justify-center min-w-0">
+    <span class="text-base font-bold text-gray-900 tracking-tight leading-tight truncate">Folksart Admin</span>
+    <span class="text-xs text-gray-400 font-normal leading-normal truncate">Enterprise Governance</span>
+  </div>
+</div>
+<!-- Navigation Links -->
+<nav class="p-3 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-lg text-sm font-medium transition-all group" href="#">
+<span class="material-symbols-outlined text-[19px] text-slate-400 group-hover:text-slate-600 transition-colors">dashboard</span>
+<span class="">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-blue-50/80 text-blue-700 rounded-lg text-sm font-semibold transition-all shadow-[inset_0_0_0_1px_rgba(59,130,246,0.12)]" href="#">
+<span class="material-symbols-outlined text-[19px] text-blue-600 icon-fill">group</span>
+<span class="">Identities</span>
+<span class="ml-auto text-[11px] font-semibold bg-blue-100/80 text-blue-700 px-2 py-0.5 rounded-full">248</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-lg text-sm font-medium transition-all group" href="#">
+<span class="material-symbols-outlined text-[19px] text-slate-400 group-hover:text-slate-600 transition-colors">lock_person</span>
+<span class="">Access Control</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-lg text-sm font-medium transition-all group" href="#">
+<span class="material-symbols-outlined text-[19px] text-slate-400 group-hover:text-slate-600 transition-colors">history_edu</span>
+<span class="">Audit Logs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-lg text-sm font-medium transition-all group" href="#">
+<span class="material-symbols-outlined text-[19px] text-slate-400 group-hover:text-slate-600 transition-colors">shield</span>
+<span class="">Security Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-lg text-sm font-medium transition-all group" href="#">
+<span class="material-symbols-outlined text-[19px] text-slate-400 group-hover:text-slate-600 transition-colors">key</span>
+<span class="">API Keys</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="p-3 border-t border-slate-100 space-y-2">
+<div class="p-3 rounded-xl bg-gradient-to-br from-blue-50/70 to-indigo-50/50 border border-blue-100/70 flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[17px] text-blue-600">rocket_launch</span>
+<span class="text-xs font-semibold text-slate-800">Pro Enterprise Tier</span>
+</div>
+<p class="text-[11px] text-slate-500 leading-relaxed">Multi-region IAM clustering &amp; 90-day retention enabled.</p>
+<button class="w-full mt-1 flex items-center justify-center gap-1.5 py-1.5 px-2 bg-white border border-blue-200 hover:border-blue-300 text-blue-700 rounded-lg text-xs font-medium hover:bg-blue-50/50 transition-colors shadow-2xs">
+                Manage Subscription
+            </button>
+</div>
+<div class="pt-1 flex flex-col space-y-0.5">
+<a class="flex items-center gap-2.5 px-3 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-lg text-xs font-medium transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px] text-slate-400">help</span>
+<span class="">Help Center &amp; Docs</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 text-slate-600 hover:text-red-600 hover:bg-red-50/50 rounded-lg text-xs font-medium transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px] text-slate-400 hover:text-red-600">logout</span>
+<span class="">Log Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Workspace -->
+<main class="flex-1 max-w-[1440px] w-full mx-auto px-6 lg:px-8 py-8 flex flex-col space-y-6"><div class="flex flex-col w-full">
+<!-- Breadcrumb & Top Bar -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6">
+<div class="flex flex-col gap-1.5">
+<nav class="flex items-center gap-2 text-xs text-slate-500 font-medium">
+<a class="hover:text-slate-800 transition-colors" href="#">Governance</a>
+<span class="material-symbols-outlined text-[14px] text-slate-400">chevron_right</span>
+<a class="hover:text-slate-800 transition-colors" href="#">Identities Directory</a>
+<span class="material-symbols-outlined text-[14px] text-slate-400">chevron_right</span>
+<span class="text-blue-600 font-semibold">Provision New Identity</span>
+</nav>
+<div class="flex items-center gap-3">
+<h1 class="text-2xl font-bold tracking-tight text-slate-900">Provision New Identity</h1>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          Cluster v4.9 Active
+        </span>
+</div>
+<p class="text-xs text-slate-500">Create organizational credentials, assign tenant roles, and enforce security policies across distributed clusters.</p>
+</div>
+<!-- Quick State Shortcuts -->
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-600 bg-white hover:bg-slate-100 rounded-lg shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+        Bulk CSV Import
+      </button>
+<button class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-600 bg-white hover:bg-slate-100 rounded-lg shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">history</span>
+        Drafts (2)
+      </button>
+</div>
+</div>
+<!-- Main Provisioning 2-Column Workstation -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- LEFT COLUMN: Workflow Form Stepper -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<!-- SECTION 1: Identity Classification & Core Identifiers -->
+<div class="bg-white rounded-2xl shadow-sm p-6 sm:p-7 flex flex-col gap-6 relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-sm shadow-blue-500/20">
+              1
+            </div>
+<div>
+<h2 class="text-base font-bold text-slate-900 leading-tight">Classification &amp; Multi-Identifiers</h2>
+<p class="text-xs text-slate-400 mt-0.5">Determine IAM partition tier and register multi-credential identifiers.</p>
+</div>
+</div>
+<span class="px-2.5 py-1 text-[11px] font-semibold bg-blue-50 text-blue-700 rounded-md uppercase tracking-wider">Step 1 of 3</span>
+</div>
+<!-- Identity Classification Selector -->
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2.5">
+            Identity Classification <span class="text-rose-500">*</span>
+</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="classification-picker">
+<!-- Internal Option -->
+<label class="flex items-start gap-3 p-4 rounded-xl cursor-pointer bg-blue-50/50 shadow-xs transition-all relative">
+<input checked="" class="mt-1 text-blue-600 focus:ring-0" name="identity_classification" type="radio" value="INTERNAL">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                  Internal Identity
+                  <span class="material-symbols-outlined text-[15px] text-blue-600">verified_user</span>
+</span>
+<span class="text-xs text-slate-500 mt-0.5">Folksart core staff, root systems engineers, and operations delegates.</span>
+<div class="flex items-center gap-1.5 mt-2.5">
+<span class="px-2 py-0.5 text-[10px] font-medium bg-blue-100/70 text-blue-800 rounded">SSO / Okta Binding</span>
+<span class="px-2 py-0.5 text-[10px] font-medium bg-slate-200/70 text-slate-700 rounded">Privileged Access</span>
+</div>
+</div>
+</label>
+<!-- External Option -->
+<label class="flex items-start gap-3 p-4 rounded-xl cursor-pointer bg-slate-50/80 hover:bg-slate-100/60 transition-all relative">
+<input class="mt-1 text-blue-600 focus:ring-0" name="identity_classification" type="radio" value="EXTERNAL">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                  External Identity
+                  <span class="material-symbols-outlined text-[15px] text-amber-500">storefront</span>
+</span>
+<span class="text-xs text-slate-500 mt-0.5">Merchants, logistics vendors, external API partners, and retail consumers.</span>
+<div class="flex items-center gap-1.5 mt-2.5">
+<span class="px-2 py-0.5 text-[10px] font-medium bg-amber-100/70 text-amber-800 rounded">Tenant Scoped</span>
+<span class="px-2 py-0.5 text-[10px] font-medium bg-slate-200/70 text-slate-700 rounded">OAuth2 Client</span>
+</div>
+</div>
+</label>
+</div>
+</div>
+<!-- Identity Profile & Photo / Generator -->
+<div class="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-xl bg-slate-50">
+<div class="relative shrink-0">
+<div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white text-xl font-bold shadow-md shadow-blue-600/20" id="preview-avatar-bubble">
+              AN
+            </div>
+<button class="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-white shadow flex items-center justify-center text-slate-600 hover:text-blue-600 transition-colors" title="Regenerate Seed Avatar" type="button">
+<span class="material-symbols-outlined text-[14px]">refresh</span>
+</button>
+</div>
+<div class="flex flex-col gap-1 w-full text-center sm:text-left">
+<div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+<span class="text-xs font-semibold text-slate-800">Deterministic Seed Avatar</span>
+<span class="text-[11px] text-slate-400">UUID based hash (identicon system)</span>
+</div>
+<p class="text-[11px] text-slate-500">Visual seed hashes dynamically onto enterprise authorization audit screens.</p>
+<div class="flex items-center justify-center sm:justify-start gap-3 mt-1">
+<button class="text-xs font-semibold text-blue-600 hover:text-blue-700 underline" type="button">Upload Corporate Headshot</button>
+<span class="text-slate-300">•</span>
+<button class="text-xs font-medium text-slate-500 hover:text-slate-700" type="button">Clear Image</button>
+</div>
+</div>
+</div>
+<!-- Multi-Identifiers Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Full Name -->
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1.5" for="input-fullname">
+              Full Legal Name <span class="text-rose-500">*</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">badge</span>
+<input class="w-full bg-slate-50/70 focus:bg-white text-sm text-slate-900 pl-10 pr-3 py-2.5 rounded-xl border-none ring-1 ring-slate-200/80 focus:ring-2 focus:ring-blue-600 transition-all font-medium" id="input-fullname" placeholder="e.g. Aditya Nugraha" type="text" value="Aditya Nugraha">
+</div>
+</div>
+<!-- Canonical Username -->
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1.5" for="input-username">
+              Canonical Username <span class="text-rose-500">*</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">alternate_email</span>
+<input class="w-full bg-slate-50/70 focus:bg-white text-sm text-slate-900 pl-10 pr-3 py-2.5 rounded-xl border-none ring-1 ring-slate-200/80 focus:ring-2 focus:ring-blue-600 transition-all font-mono" id="input-username" placeholder="username" type="text" value="aditya.nugraha">
+</div>
+</div>
+<!-- Work Email -->
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1.5" for="input-email">
+              Primary Work Email <span class="text-rose-500">*</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">mail</span>
+<input class="w-full bg-slate-50/70 focus:bg-white text-sm text-slate-900 pl-10 pr-3 py-2.5 rounded-xl border-none ring-1 ring-slate-200/80 focus:ring-2 focus:ring-blue-600 transition-all font-medium" id="input-email" placeholder="aditya.n@folksart.io" type="email" value="aditya.n@folksart.io">
+</div>
+<p class="text-[11px] text-slate-400 mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-emerald-600">check_circle</span>
+              Domain matches registered organization cluster
+            </p>
+</div>
+<!-- Phone Number with Country Selector -->
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1.5" for="input-phone">
+              Security Phone (E.164) <span class="text-rose-500">*</span>
+</label>
+<div class="flex rounded-xl shadow-2xs ring-1 ring-slate-200/80 bg-slate-50/70 focus-within:ring-2 focus-within:ring-blue-600 focus-within:bg-white transition-all overflow-hidden">
+<select class="bg-transparent text-xs font-semibold text-slate-700 py-2.5 pl-3 pr-7 border-none focus:ring-0 cursor-pointer">
+<option value="+62">🇮🇩 +62</option>
+<option value="+65">🇸🇬 +65</option>
+<option value="+1">🇺🇸 +1</option>
+<option value="+44">🇬🇧 +44</option>
+<option value="+60">🇲🇾 +60</option>
+</select>
+<input class="w-full bg-transparent text-sm text-slate-900 py-2.5 px-3 border-none focus:ring-0 font-mono" id="input-phone" placeholder="812-3456-7890" type="tel" value="812-4491-0023">
+</div>
+<p class="text-[11px] text-slate-400 mt-1">Used for fallback SMS OTP and critical root-revocation tokens.</p>
+</div>
+</div>
+<!-- Optional KYC Pre-Bypass / Verification Policy -->
+<div class="p-4 rounded-xl bg-slate-50 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-600 text-[22px]">verified</span>
+<div>
+<p class="text-xs font-bold text-slate-800">KYC Verification State</p>
+<p class="text-[11px] text-slate-500">Enable instant internal pre-approval for certified corporate operators.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+</label>
+</div>
+</div>
+<!-- SECTION 2: Tenant & Role Mapping -->
+<div class="bg-white rounded-2xl shadow-sm p-6 sm:p-7 flex flex-col gap-6">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-sm shadow-blue-500/20">
+              2
+            </div>
+<div>
+<h2 class="text-base font-bold text-slate-900 leading-tight">Tenant &amp; Role Mapping</h2>
+<p class="text-xs text-slate-400 mt-0.5">Bind identity into multi-tenant cluster boundaries and privilege matrix.</p>
+</div>
+</div>
+<span class="px-2.5 py-1 text-[11px] font-semibold bg-blue-50 text-blue-700 rounded-md uppercase tracking-wider">Step 2 of 3</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Target Organization Dropdown -->
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1.5" for="select-tenant">
+              Tenant Organization <span class="text-rose-500">*</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">corporate_fare</span>
+<select class="w-full bg-slate-50/70 focus:bg-white text-sm text-slate-900 pl-10 pr-8 py-2.5 rounded-xl border-none ring-1 ring-slate-200/80 focus:ring-2 focus:ring-blue-600 font-medium cursor-pointer" id="select-tenant">
+<option selected="" value="global">Folksart Global Core (Internal Root)</option>
+<option value="mitra_artha">PT Mitra Artha Sejahtera [Merchant ID: M-8821]</option>
+<option value="logistik_cepat">CV Logistik Cepat [Vendor ID: V-4190]</option>
+<option value="arthapay_retail">ArthaPay Retail Division [Tenant ID: T-0102]</option>
+</select>
+</div>
+<p class="text-[11px] text-slate-400 mt-1">Tenant ID determines PostgreSQL row-level isolation &amp; KMS keys.</p>
+</div>
+<!-- Application ID Target -->
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1.5" for="select-appid">
+              Primary Client Application (App ID) <span class="text-rose-500">*</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">apps</span>
+<select class="w-full bg-slate-50/70 focus:bg-white text-sm text-slate-900 pl-10 pr-8 py-2.5 rounded-xl border-none ring-1 ring-slate-200/80 focus:ring-2 focus:ring-blue-600 font-medium cursor-pointer" id="select-appid">
+<option selected="" value="global_iam">folksart-iam-core (Global Console)</option>
+<option value="merchant_portal">merchant-ops-portal.folksart.io</option>
+<option value="arthapay_app">arthapay-mobile-prod (iOS / Android)</option>
+<option value="partner_gateway">api.partner-gateway.io</option>
+</select>
+</div>
+<p class="text-[11px] text-slate-400 mt-1">Issues scoped client credential tokens during session exchange.</p>
+</div>
+</div>
+<!-- Role Tier Selector Cards -->
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-3">
+            Assigned Role &amp; Permission Tier
+          </label>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<!-- Super Admin Card -->
+<label class="p-3.5 rounded-xl bg-slate-50 hover:bg-slate-100/70 cursor-pointer transition-all flex flex-col justify-between gap-3 relative">
+<div class="flex items-start justify-between">
+<span class="material-symbols-outlined text-purple-600 text-[22px]">admin_panel_settings</span>
+<input class="text-blue-600 focus:ring-0" name="assigned_role" type="radio" value="super_admin">
+</div>
+<div>
+<span class="text-xs font-bold text-slate-900 block">Super Administrator</span>
+<span class="text-[11px] text-slate-500 mt-0.5 leading-snug block">Root IAM controls, audit bypass, and security cluster management.</span>
+</div>
+<span class="text-[10px] font-semibold text-purple-700 bg-purple-100/80 px-2 py-0.5 rounded w-fit">Tier 0 (Root)</span>
+</label>
+<!-- Merchant Admin Card -->
+<label class="p-3.5 rounded-xl bg-blue-50/60 ring-2 ring-blue-600 cursor-pointer transition-all flex flex-col justify-between gap-3 relative">
+<div class="flex items-start justify-between">
+<span class="material-symbols-outlined text-blue-600 text-[22px]">manage_accounts</span>
+<input checked="" class="text-blue-600 focus:ring-0" name="assigned_role" type="radio" value="merchant_admin">
+</div>
+<div>
+<span class="text-xs font-bold text-slate-900 block">Organization Admin</span>
+<span class="text-[11px] text-slate-500 mt-0.5 leading-snug block">Full management of organization users, roles, settlement &amp; API keys.</span>
+</div>
+<span class="text-[10px] font-semibold text-blue-700 bg-blue-100/80 px-2 py-0.5 rounded w-fit">Tier 1 (Scoped)</span>
+</label>
+<!-- Analyst Card -->
+<label class="p-3.5 rounded-xl bg-slate-50 hover:bg-slate-100/70 cursor-pointer transition-all flex flex-col justify-between gap-3 relative">
+<div class="flex items-start justify-between">
+<span class="material-symbols-outlined text-slate-600 text-[22px]">analytics</span>
+<input class="text-blue-600 focus:ring-0" name="assigned_role" type="radio" value="financial_analyst">
+</div>
+<div>
+<span class="text-xs font-bold text-slate-900 block">Financial Analyst</span>
+<span class="text-[11px] text-slate-500 mt-0.5 leading-snug block">Read-only transaction ledgers, CSV export, reconciliation telemetry.</span>
+</div>
+<span class="text-[10px] font-semibold text-slate-700 bg-slate-200/80 px-2 py-0.5 rounded w-fit">Tier 2 (Read Only)</span>
+</label>
+</div>
+</div>
+<!-- Permission Matrix Preview Box -->
+<div class="p-4 rounded-xl bg-slate-50/80 flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-blue-600">tune</span>
+              Effective RBAC Permission Scopes Preview
+            </span>
+<span class="text-[11px] font-semibold text-slate-500">14 Granted Scopes</span>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-1 rounded-md text-[11px] font-mono font-medium bg-white text-slate-700 shadow-2xs">iam:users.read</span>
+<span class="px-2 py-1 rounded-md text-[11px] font-mono font-medium bg-white text-slate-700 shadow-2xs">iam:users.write</span>
+<span class="px-2 py-1 rounded-md text-[11px] font-mono font-medium bg-white text-slate-700 shadow-2xs">tenants:merchant.manage</span>
+<span class="px-2 py-1 rounded-md text-[11px] font-mono font-medium bg-white text-slate-700 shadow-2xs">billing:invoices.view</span>
+<span class="px-2 py-1 rounded-md text-[11px] font-mono font-medium bg-white text-slate-700 shadow-2xs">webhooks:dispatch</span>
+<span class="px-2 py-1 rounded-md text-[11px] font-mono font-medium bg-blue-100/80 text-blue-800 shadow-2xs">+9 more</span>
+</div>
+</div>
+</div>
+<!-- SECTION 3: Security & Session Policy -->
+<div class="bg-white rounded-2xl shadow-sm p-6 sm:p-7 flex flex-col gap-6">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-sm shadow-blue-500/20">
+              3
+            </div>
+<div>
+<h2 class="text-base font-bold text-slate-900 leading-tight">Security &amp; Session Rules</h2>
+<p class="text-xs text-slate-400 mt-0.5 leading-relaxed max-w-lg">Enforce hardware MFA tokens, concurrent device boundaries, and password resets.</p>
+</div>
+</div>
+<span class="px-2.5 py-1 text-[11px] font-semibold bg-blue-50 text-blue-700 rounded-md uppercase tracking-wider shrink-0">Step 3 of 3</span>
+</div>
+<!-- Initial Credential Mode -->
+<div class="flex flex-col gap-2.5">
+<label class="text-xs font-semibold uppercase tracking-wider text-slate-600">Initial Password Delivery Mode</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<label class="flex items-start gap-3 p-3.5 rounded-xl bg-blue-50/50 ring-1 ring-blue-500/30 cursor-pointer">
+<input checked="" class="mt-1 text-blue-600 focus:ring-0" name="credential_mode" type="radio" value="auto_temp">
+<div>
+<span class="text-xs font-bold text-slate-900 block">Generate 32-char Temporary Token</span>
+<span class="text-[11px] text-slate-500 leading-tight mt-0.5 block">Auto-dispatches encrypted activation link to registered email and SMS.</span>
+</div>
+</label>
+<label class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 hover:bg-slate-100 cursor-pointer">
+<input class="mt-1 text-blue-600 focus:ring-0" name="credential_mode" type="radio" value="manual">
+<div>
+<span class="text-xs font-bold text-slate-900 block">Manual Master Override</span>
+<span class="text-[11px] text-slate-500 leading-tight mt-0.5 block">Admin specifies initial passphrase manually (Requires air-gapped terminal).</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Toggles Grid: Force Password Reset & Mandatory 2FA -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Reset on First Login -->
+<div class="p-4 rounded-xl bg-slate-50 flex items-start justify-between gap-3">
+<div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-blue-600 text-[18px]">key_vertical</span>
+<span class="text-xs font-bold text-slate-900">Force Password Change</span>
+</div>
+<p class="text-[11px] text-slate-500 mt-1">Requires immediate secret regeneration on first authorized TLS session.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0 mt-0.5">
+<input checked="" class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+</label>
+</div>
+<!-- Mandatory MFA / FIDO2 -->
+<div class="p-4 rounded-xl bg-slate-50 flex items-start justify-between gap-3">
+<div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]">phonelink_lock</span>
+<span class="text-xs font-bold text-slate-900">Mandatory Multi-Factor (MFA)</span>
+</div>
+<p class="text-[11px] text-slate-500 mt-1">Requires WebAuthn FIDO2 / TOTP Authenticator app enrollment before API access.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0 mt-0.5">
+<input checked="" class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+</label>
+</div>
+</div>
+<!-- Max Active Devices Slider -->
+<div class="p-4 rounded-xl bg-slate-50 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div>
+<span class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[17px] text-blue-600">devices</span>
+                Concurrent Active Devices Quota
+              </span>
+<span class="text-[11px] text-slate-500">Exceeding quota revokes the oldest opaque refresh token session.</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-700" id="device-count-display">
+              5 Devices (Max)
+            </span>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-xs font-semibold text-slate-400">1</span>
+<input class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600" id="device-range" max="5" min="1" type="range" value="5">
+<span class="text-xs font-semibold text-slate-400">5</span>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Live Identity Card & Compliance Ledger -->
+<div class="lg:col-span-4 flex flex-col gap-6 sticky top-6">
+<!-- Live Identity Preview Card -->
+<div class="bg-white rounded-2xl shadow-sm p-6 flex flex-col gap-5 relative overflow-hidden">
+<!-- Subtle Top Accent Glow -->
+<div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-400"></div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold uppercase tracking-wider text-slate-400">Live Identity Manifest</span>
+<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-50 text-amber-700">Pre-Dispatch Stage</span>
+</div>
+<!-- Identity Avatar Header -->
+<div class="flex items-center gap-3.5">
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white text-lg font-bold shadow-md shadow-blue-500/25">
+            AN
+          </div>
+<div class="flex flex-col min-w-0">
+<h3 class="text-sm font-bold text-slate-900 truncate" id="card-fullname">Aditya Nugraha</h3>
+<span class="text-xs text-slate-500 font-mono truncate" id="card-email">aditya.n@folksart.io</span>
+<span class="text-[10px] font-mono text-slate-400 mt-0.5">usr_7b29a401c9</span>
+</div>
+</div>
+<!-- Attribute Tags Preview -->
+<div class="grid grid-cols-2 gap-2 pt-1">
+<div class="p-2.5 rounded-xl bg-slate-50 flex flex-col justify-between min-w-0">
+<span class="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">Classification</span>
+<span class="text-xs font-bold text-slate-800 mt-1 leading-snug break-words tracking-tight">INTERNAL_STAFF</span>
+</div>
+<div class="p-2.5 rounded-xl bg-slate-50 flex flex-col justify-between min-w-0">
+<span class="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">Access Tier</span>
+<span class="text-xs font-bold text-blue-600 mt-1 leading-snug break-words tracking-tight">Org Admin</span>
+</div>
+<div class="p-2.5 rounded-xl bg-slate-50 flex flex-col col-span-2 min-w-0">
+<span class="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">Partition Tenant</span>
+<span class="text-xs font-bold text-slate-800 mt-1 leading-snug break-words">Folksart Global Core (Internal Root)</span>
+</div>
+</div>
+<!-- Security Posture Metric Bar -->
+<div class="p-4 rounded-xl bg-slate-50/80 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-emerald-600">shield</span>
+              Posture Score
+            </span>
+<span class="text-xs font-bold text-emerald-700">96 / 100 (Hardened)</span>
+</div>
+<div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+<div class="h-full bg-emerald-500 rounded-full" style="width: 96%"></div>
+</div>
+<span class="text-[10px] text-slate-400">FIDO2 MFA + Temporary token entropy qualifies for ISO-27001 tier.</span>
+</div>
+<!-- Security & Compliance Checklist -->
+<div class="flex flex-col gap-2 pt-1">
+<span class="text-xs font-bold uppercase tracking-wider text-slate-500">Pre-Flight Checks</span>
+<div class="flex flex-col gap-2 text-xs">
+<div class="flex items-center gap-2 text-slate-700">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span>
+<span class="">Unique Multi-Identifier verified in partition</span>
+</div>
+<div class="flex items-center gap-2 text-slate-700">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span>
+<span class="">Tenant row-level isolation binding verified</span>
+</div>
+<div class="flex items-center gap-2 text-slate-700">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span>
+<span class="">Opaque token session limits initialized (5 dev)</span>
+</div>
+<div class="flex items-center gap-2 text-slate-700">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span>
+<span class="">Zero-Trust MFA challenge will be required</span>
+</div>
+</div>
+</div>
+<!-- Cryptographic Audit Notice -->
+<div class="p-3.5 rounded-xl bg-blue-50/60 flex items-start gap-3">
+<span class="material-symbols-outlined text-blue-600 text-[20px] shrink-0 mt-0.5">verified_user</span>
+<p class="text-[11px] text-slate-600 leading-relaxed">
+            Provisioning is signed with your sysadmin HSM token and recorded to the immutable ledger.
+          </p>
+</div>
+<!-- Primary Action CTA Buttons -->
+<div class="flex flex-col gap-2.5 pt-2">
+<button class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-semibold shadow-md shadow-blue-600/25 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">key</span>
+            Provision &amp; Dispatch Credentials
+          </button>
+<div class="grid grid-cols-2 gap-2">
+<button class="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition-colors" type="button">
+              Save Draft
+            </button>
+<button class="py-2.5 px-3 hover:bg-slate-100 text-slate-500 hover:text-slate-700 rounded-xl text-xs font-medium transition-colors" type="button">
+              Cancel
+            </button>
+</div>
+</div>
+</div>
+<!-- Quick Context Info Card -->
+<div class="bg-white rounded-2xl shadow-sm p-5 flex flex-col gap-3">
+<div class="flex items-center gap-2 text-slate-900 font-bold text-xs">
+<span class="material-symbols-outlined text-blue-600 text-[18px]">help_outline</span>
+          IAM Provisioning FAQ
+        </div>
+<p class="text-[11px] text-slate-500 leading-relaxed">
+          Need to link SAML/SCIM directory sync? Configure active LDAP connectors inside 
+          <a class="text-blue-600 font-semibold hover:underline" href="#">Security Settings &gt; Integrations</a>.
+        </p>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Simple reactive bindings for form interactivity
+  const nameInput = document.getElementById('input-fullname');
+  const emailInput = document.getElementById('input-email');
+  const previewName = document.getElementById('card-fullname');
+  const previewEmail = document.getElementById('card-email');
+  const avatarBubble = document.getElementById('preview-avatar-bubble');
+  const deviceRange = document.getElementById('device-range');
+  const deviceDisplay = document.getElementById('device-count-display');
+
+  if (nameInput && previewName) {
+    nameInput.addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      previewName.textContent = val || 'Unnamed Identity';
+      if (avatarBubble) {
+        const initials = val.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'ID';
+        avatarBubble.textContent = initials;
+      }
+    });
+  }
+
+  if (emailInput && previewEmail) {
+    emailInput.addEventListener('input', (e) => {
+      previewEmail.textContent = e.target.value.trim() || 'no-email-specified';
+    });
+  }
+
+  if (deviceRange && deviceDisplay) {
+    deviceRange.addEventListener('input', (e) => {
+      const count = e.target.value;
+      deviceDisplay.textContent = `${count} Device${count > 1 ? 's' : ''}${count == 5 ? ' (Max)' : ''}`;
+    });
+  }
+</script></main>
+
+
+
+
+
+
+
+
+
+
+</body></html>
