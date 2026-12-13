@@ -18,7 +18,17 @@ Frontend FolksArt (`folksart-fe`) menggunakan object storage Garage S3 yang sama
 
 ## Setup Profil Lokal (`garage-ai`)
 
-Tambahkan blok profil di `~/.aws/config`:
+Script [`scripts/garage-sync.sh`](../scripts/garage-sync.sh) otomatis mendeteksi direktori profil terisolasi di `$HOME/.config/garage-deploy-agent/` (setara `AWS_CONFIG_FILE` dan `AWS_SHARED_CREDENTIALS_FILE`) sebelum jatuh ke `~/.aws/`. Cara ini menjaga kredensial agen tetap terpisah dari konfigurasi AWS default pengguna:
+
+```sh
+umask 077
+mkdir -p "$HOME/.config/garage-deploy-agent"
+# Salin config & credentials profil garage-ai ke $HOME/.config/garage-deploy-agent/
+chmod 700 "$HOME/.config/garage-deploy-agent"
+chmod 600 "$HOME/.config/garage-deploy-agent/"{config,credentials}
+```
+
+Isi `$HOME/.config/garage-deploy-agent/config` (atau `~/.aws/config`):
 
 ```ini
 [profile garage-ai]
@@ -30,7 +40,7 @@ s3 =
   signature_version = s3v4
 ```
 
-Lalu isi access key Anda di `~/.aws/credentials`:
+Lalu isi access key Anda di `$HOME/.config/garage-deploy-agent/credentials` (atau `~/.aws/credentials`):
 
 ```ini
 [garage-ai]

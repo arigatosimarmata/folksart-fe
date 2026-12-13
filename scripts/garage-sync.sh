@@ -1,6 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+GARAGE_CONFIG_DIR="${GARAGE_CONFIG_DIR:-$HOME/.config/garage-deploy-agent}"
+if [[ -z "${AWS_CONFIG_FILE:-}" && -f "$GARAGE_CONFIG_DIR/config" ]]; then
+  export AWS_CONFIG_FILE="$GARAGE_CONFIG_DIR/config"
+fi
+if [[ -z "${AWS_SHARED_CREDENTIALS_FILE:-}" && -f "$GARAGE_CONFIG_DIR/credentials" ]]; then
+  export AWS_SHARED_CREDENTIALS_FILE="$GARAGE_CONFIG_DIR/credentials"
+fi
+
 GARAGE_PROFILE="${GARAGE_PROFILE:-garage-ai}"
 GARAGE_ENDPOINT="${GARAGE_ENDPOINT:-https://s3.portoari.my.id}"
 GARAGE_REGION="${GARAGE_REGION:-garage}"
