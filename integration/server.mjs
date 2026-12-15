@@ -19,15 +19,17 @@ const oidc = new Map();
 const sessionAge = 7 * 24 * 3600;
 const accessDeadline = data => Date.now() + Math.max(1, Number(data.expiresIn) || 60) * 1000;
 const allowed = {
-  GET: /^\/(health\/(ready|live)|auth\/(me|mfa\/methods)|sessions|roles(?:\/[\w-]+)?|permissions|policies|sod-rules(?:\/[\w-]+)?|tenants(?:\/[\w-]+(?:\/kill-switch)?)?|access-requests|access-reviews(?:\/[\w-]+)?|support\/recovery-requests(?:\/[\w-]+)?|users(?:\/[\w-]+(?:\/kyc)?)?|documents\/[\w-]+(?:\/content)?|account\/closure-eligibility|audit-logs|notifications|notification-rules|reports\/(access-summary|risk-score-trend))$/,
+  GET: /^\/(health\/(ready|live)|auth\/(me|mfa\/methods)|sessions|roles(?:\/[\w-]+)?|permissions|policies|sod-rules(?:\/[\w-]+)?|tenants(?:\/[\w-]+(?:\/kill-switch)?)?|access-requests|access-reviews(?:\/[\w-]+)?|support\/recovery-requests(?:\/[\w-]+)?|users(?:\/[\w-]+(?:\/kyc)?)?|kyc\/verifications|documents\/[\w-]+(?:\/content)?|account\/closure-eligibility|audit-logs|notifications|notification-rules|reports\/(access-summary|risk-score-trend))$/,
   POST: /^\/(auth\/(register(?:\/verify)?|login|logout|password\/(forgot|reset|change)|mfa\/(enroll|verify|recovery-codes|webauthn\/(register|authenticate)\/(begin|finish))|contact\/change\/(request|verify))|roles(?:\/assign\/[\w-]+)?|policies(?:\/evaluate|\/[\w-]+\/validate)?|sod-rules|tenants(?:\/[\w-]+\/kill-switch)?|access-requests(?:\/[\w-]+\/(approve|reject))?|access-reviews(?:\/[\w-]+\/certify)?|support\/recovery-requests(?:\/[\w-]+\/(approve|reject))?|users(?:\/[\w-]+\/kyc(?:\/upload-url|\/escalate|\/check)?)?|account\/close|audit-logs\/sign|notification-rules)$/,
   PATCH: /^\/(roles|policies|sod-rules|tenants|users)\/[\w-]+(?:\/kyc)?$|^\/access-requests\/[\w-]+\/delegate$|^\/notifications\/[\w-]+\/read$/,
-  PUT: /^\/tenants\/[\w-]+\/(security-policy|idp-configs|scim-config)$|^\/kyc\/quarantine-upload\/[\w.-]+$/,
+  PUT: /^\/tenants\/[\w-]+\/(security-policy|idp-configs|scim-config)$|^\/users\/[\w-]+\/kyc\/profile$|^\/kyc\/quarantine-upload\/[\w.-]+$/,
   DELETE: /^\/(sessions|roles|policies|sod-rules|tenants|users|auth\/mfa\/webauthn)\/[\w-]+$/,
 };
 const publicPath = /^\/(health\/(ready|live)|auth\/(register(?:\/verify)?|login|password\/(forgot|reset)))$/;
-const mime = { '.html': 'text/html', '.js': 'application/javascript', '.json': 'application/json',
-  '.wasm': 'application/wasm', '.png': 'image/png', '.svg': 'image/svg+xml', '.css': 'text/css' };
+const mime = { '.html': 'text/html', '.js': 'application/javascript', '.mjs': 'application/javascript',
+  '.json': 'application/json', '.wasm': 'application/wasm', '.png': 'image/png',
+  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
+  '.css': 'text/css', '.ttf': 'font/ttf', '.otf': 'font/otf', '.woff2': 'font/woff2' };
 
 setInterval(() => {
   for (const records of [sessions, limited, oidc]) {
@@ -233,8 +235,17 @@ async function handle(req, res) {
     if (!file.startsWith(webRoot + sep)) return failure(res, 404, 'NOT_FOUND', 'Page not found.');
     const info = await stat(file).catch(() => null);
     if (!info?.isFile()) return failure(res, 404, 'NOT_FOUND', 'Page not found.');
-    const staticHeaders = { 'Content-Type': mime[extname(file)] ?? 'application/octet-stream' };
-    if (dev) staticHeaders['Cache-Control'] = 'no-store, no-cache, must-revalidate';
+    const ext = extname(file);
+    const staticHeaders = { 'Content-Type': mime[ext] ?? 'application/octet-stream' };
+    if (dev) {
+      staticHeaders['Cache-Control'] = 'no-store, no-cache, must-revalidate';
+    } else if (['/', '/index.html', '/flutter_bootstrap.js', '/flutter_service_worker.js', '/manifest.json', '/version.json'].includes(url.pathname)) {
+      staticHeaders['Cache-Control'] = 'no-cache';
+    } else if (url.pathname.startsWith('/canvaskit/') || url.pathname.startsWith('/assets/') || url.pathname.startsWith('/icons/') || ['.wasm', '.ttf', '.otf', '.woff2', '.png', '.jpg', '.jpeg', '.svg', '.ico'].includes(ext)) {
+      staticHeaders['Cache-Control'] = 'public, max-age=86400, stale-while-revalidate=604800';
+    } else {
+      staticHeaders['Cache-Control'] = 'public, max-age=300, must-revalidate';
+    }
     res.writeHead(200, staticHeaders);
     if (method === 'HEAD') return res.end();
     createReadStream(file).on('error', () => res.destroy()).pipe(res);
