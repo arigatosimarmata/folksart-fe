@@ -13,7 +13,8 @@ data:
   FOLKSART_WEB_ROOT: "/app/build/web"
   # Upstream internal cluster mengarah ke APISIX Gateway di namespace folksart-be
   IAM_API_ORIGIN: "http://folksart-apisix.folksart-be.svc.cluster.local:80"
-  # Wajib HTTPS pada lingkungan non-localhost sesuai validasi integration/server.mjs
-  FOLKSART_ORIGIN: "https://app.REPLACE_WITH_DOMAIN"
+  # Origin HTTPS publik staging/produksi (saat ini terhubung via Cloudflare Tunnel).
+  # Non-localhost wajib HTTPS sesuai validasi integration/server.mjs dan cookie __Host-folksart_*.
+  FOLKSART_ORIGIN: "https://portoari.my.id"
   # Opsional: isi alias provider IdP default perusahaan bila memakai satu SSO workforce default
   IAM_OIDC_PROVIDER: ""

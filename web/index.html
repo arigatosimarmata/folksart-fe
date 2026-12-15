@@ -1,46 +1,213 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="description" content="FolksArt IAM — Identity &amp; Access Governance Platform">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="folksart">
+  <meta name="apple-mobile-web-app-title" content="FolksArt IAM">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>folksart</title>
+  <title>FolksArt IAM — Identity &amp; Access Governance</title>
   <link rel="manifest" href="manifest.json">
+
+  <style>
+    :root {
+      color-scheme: light;
+      --fa-bg: #f6f8fc;
+      --fa-card: #ffffff;
+      --fa-border: #e2e8f0;
+      --fa-primary: #1a56db;
+      --fa-primary-soft: #e8effd;
+      --fa-text: #0f172a;
+      --fa-muted: #475569;
+      --fa-error: #b91c1c;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: radial-gradient(circle at 20% 20%, #eef4ff 0%, var(--fa-bg) 55%, #f1f5f9 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--fa-text);
+    }
+
+    #folksart-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: inherit;
+      transition: opacity 0.22s ease;
+    }
+
+    #folksart-loader.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .fa-loader-card {
+      width: 100%;
+      max-width: 380px;
+      padding: 28px 24px;
+      background: var(--fa-card);
+      border: 1px solid var(--fa-border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    .fa-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--fa-primary-soft);
+      color: var(--fa-primary);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .fa-loader-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .fa-loader-status {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--fa-muted);
+    }
+
+    .fa-loader-status.is-error {
+      color: var(--fa-error);
+    }
+
+    .fa-spinner {
+      width: 28px;
+      height: 28px;
+      margin: 0 auto 12px;
+      border: 3px solid var(--fa-primary-soft);
+      border-top-color: var(--fa-primary);
+      border-radius: 50%;
+      animation: fa-spin 0.85s linear infinite;
+    }
+
+    @keyframes fa-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fa-spinner {
+        animation: none;
+      }
+      #folksart-loader {
+        transition: none;
+      }
+    }
+
+    #folksart-loader-actions {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .fa-reload-btn {
+      appearance: none;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 18px;
+      background: var(--fa-primary);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .fa-reload-btn:hover {
+      filter: brightness(0.95);
+    }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
+  <div id="folksart-loader" role="status" aria-live="polite">
+    <div class="fa-loader-card">
+      <div class="fa-brand-badge" aria-hidden="true">FA</div>
+      <h1 class="fa-loader-title">FolksArt IAM</h1>
+      <div id="folksart-spinner" class="fa-spinner" aria-hidden="true"></div>
+      <p id="folksart-loader-status" class="fa-loader-status">
+        Loading secure workspace...
+      </p>
+      <div id="folksart-loader-actions">
+        <button type="button" class="fa-reload-btn" onclick="window.location.reload()">
+          Reload page
+        </button>
+      </div>
+    </div>
+  </div>
 
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <script>
+    (function () {
+      var rendered = false;
+      var loader = document.getElementById('folksart-loader');
+      var statusEl = document.getElementById('folksart-loader-status');
+      var actionsEl = document.getElementById('folksart-loader-actions');
+      var spinnerEl = document.getElementById('folksart-spinner');
+
+      function showRetry(text, isError) {
+        if (rendered) return;
+        if (statusEl) {
+          statusEl.textContent = text;
+          if (isError) statusEl.classList.add('is-error');
+        }
+        if (spinnerEl && isError) spinnerEl.style.display = 'none';
+        if (actionsEl) actionsEl.style.display = 'block';
+      }
+
+      var slowTimer = window.setTimeout(function () {
+        showRetry('Still downloading WebAssembly engine — almost ready...', false);
+      }, 18000);
+
+      window.addEventListener('flutter-first-frame', function () {
+        rendered = true;
+        window.clearTimeout(slowTimer);
+        if (!loader) return;
+        loader.classList.add('is-hidden');
+        window.setTimeout(function () {
+          if (loader && loader.parentNode) loader.parentNode.removeChild(loader);
+        }, 260);
+      }, { once: true });
+
+      window.addEventListener('error', function () {
+        showRetry('Failed to initialize the application bundle. Please reload.', true);
+      });
+
+      window.addEventListener('unhandledrejection', function () {
+        showRetry('Unable to complete application startup. Please reload.', true);
+      });
+    })();
+  </script>
+
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

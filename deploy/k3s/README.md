@@ -29,24 +29,23 @@ kubectl -n folksart-fe create secret docker-registry ghcr-pull-secret \
 ## 2. Konfigurasi Domain, Upstream APISIX, & Kebijakan Lintas-Namespace
 
 1. **Perbarui [`configmap.yaml`](./configmap.yaml):**
-   - `FOLKSART_ORIGIN`: isi dengan origin HTTPS publik frontend (mis. `https://app.domainanda.com`) tanpa trailing slash. Non-localhost **wajib HTTPS** agar validasi startup BFF dan cookie `__Host-folksart_*` aktif.
-   - `IAM_API_ORIGIN`: default mengarah ke `http://folksart-apisix.folksart-be.svc.cluster.local:80`. Verifikasi nama service dan port di namespace `folksart-be`:
+   - `FOLKSART_ORIGIN`: default staging K3s terverifikasi memakai `https://portoari.my.id` (sesuaikan bila mengganti domain). Non-localhost **wajib HTTPS** agar validasi startup BFF dan cookie `__Host-folksart_*` aktif.
+   - `IAM_API_ORIGIN`: mengarah internal cluster ke `http://folksart-apisix.folksart-be.svc.cluster.local:80` (Service APISIX port `80` -> `targetPort: http` `9080`). Verifikasi dengan:
      ```bash
      kubectl -n folksart-be get svc folksart-apisix
      ```
    - `IAM_OIDC_PROVIDER`: isi jika ada provider SSO workforce default.
 
-2. **Selaraskan CORS di Backend (`folksart-be`):**
-   - Pastikan `CORS_ALLOWED_ORIGINS` pada `ConfigMap` backend (`/opt/app/folksart-be/deploy/k3s/configmap.yaml`) menyertakan nilai `FOLKSART_ORIGIN` frontend (atau sesuai origin gateway) apabila browser/OIDC memerlukannya.
+2. **Edge HTTPS (Cloudflare Tunnel atau Ingress Controller):**
+   - Di cluster `artech` saat ini, apex `https://portoari.my.id` (dan `www` redirect `308`) mengarah langsung via Cloudflare Tunnel ke `http://folksart-fe-web.folksart-fe.svc.cluster.local:80` sehingga [`ingress.yaml`](./ingress.yaml) bersifat opsional untuk cluster tanpa Tunnel.
+   - Pastikan rule cache edge **tidak** meng-cache `/bff/*` atau `/index.html` / `/flutter_bootstrap.js`; jika mengaktifkan cache untuk `/canvaskit/*.wasm`, lakukan purge saat merilis versi Flutter/CanvasKit baru.
 
-3. **Izinkan Traffic `folksart-fe` -> `folksart-apisix` di `NetworkPolicy`:**
+3. **Selaraskan CORS di Backend (`folksart-be`):**
+   - Pastikan `CORS_ALLOWED_ORIGINS` pada `ConfigMap` backend (`/opt/app/folksart-be/deploy/k3s/configmap.yaml`) menyertakan nilai `FOLKSART_ORIGIN` frontend apabila diperlukan lintas-origin/OIDC.
+
+4. **Izinkan Traffic `folksart-fe` -> `folksart-apisix` di `NetworkPolicy`:**
    - Secara default `folksart-apisix` di `folksart-be` membatasi ingress hanya dari namespace `folksart-be`.
-   - Verifikasi label pod dan `targetPort` APISIX terlebih dahulu:
-     ```bash
-     kubectl -n folksart-be get pods -o wide --show-labels | grep -i apisix
-     kubectl -n folksart-be describe svc folksart-apisix
-     ```
-   - Sesuaikan label/port di [`networkpolicy-apisix-ingress.yaml`](./networkpolicy-apisix-ingress.yaml) bila perlu, lalu terapkan:
+   - [`networkpolicy-apisix-ingress.yaml`](./networkpolicy-apisix-ingress.yaml) mengizinkan ingress TCP `9080` ke pod `app.kubernetes.io/name: folksart-apisix` dari pod `folksart-fe-web` di namespace `folksart-fe`:
      ```bash
      kubectl apply -f networkpolicy-apisix-ingress.yaml
      ```

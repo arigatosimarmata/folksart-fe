@@ -206,6 +206,151 @@ void main() {
   );
 
   testWidgets(
+    'IamKyc supports RC.3 KTP/NIK biodata upsert, 8 docTypes, and Workforce Reviewer Queue',
+    (tester) async {
+      tester.view.physicalSize = const Size(1280, 1800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+
+      Json? savedProfilePayload;
+      String? loadedQueueTarget;
+      IamApi.instance.setActorForTest({
+        'id': 'usr-cust',
+        'userType': 'customer',
+        'name': 'Budi Santoso',
+        'scopes': ['ciam:kyc:submit', 'ciam:profile:read'],
+      });
+      IamApi.instance.requestOverride =
+          (method, path, {body, key, shortRevoke = false, query}) async {
+            if (method == 'GET' && path == '/users/usr-cust/kyc') {
+              return {
+                'verificationId': 'ver-rc3-1',
+                'userId': 'usr-cust',
+                'kycStatus': 'Pending',
+                'hasIdentity': false,
+                'documents': [],
+              };
+            }
+            if (method == 'PUT' && path == '/users/usr-cust/kyc/profile') {
+              savedProfilePayload = object(body);
+              return {
+                'verificationId': 'ver-rc3-1',
+                'userId': 'usr-cust',
+                'kycStatus': 'Pending',
+                'hasIdentity': true,
+                'identity': {
+                  'nik': '3174010101900001',
+                  'fullName': 'Budi Santoso',
+                  'nationality': 'ID',
+                  'npwp': '092542943407000',
+                },
+                'documents': [],
+              };
+            }
+            return {};
+          };
+
+      await tester.pumpWidget(_wrap(const IamKyc(key: ValueKey('cust-rc3'))));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'NIK (16 digits)'),
+        '3174010101900001',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Full name (per KTP)'),
+        'Budi Santoso',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'NPWP (15 or 16 digits, optional)'),
+        '092542943407000',
+      );
+      final consentBox = find.byKey(const Key('kyc-consent-checkbox'));
+      await tester.ensureVisible(consentBox);
+      await tester.tap(consentBox);
+      await tester.pumpAndSettle();
+
+      final saveBtn = find.text('Save identity biodata');
+      await tester.ensureVisible(saveBtn);
+      await tester.tap(saveBtn);
+      await tester.pumpAndSettle();
+
+      expect(savedProfilePayload?['nik'], '3174010101900001');
+      expect(savedProfilePayload?['fullName'], 'Budi Santoso');
+      expect(savedProfilePayload?['npwp'], '092542943407000');
+      expect(savedProfilePayload?['acceptKycConsent'], isTrue);
+      expect(find.text('Verified Identity Biodata'), findsOneWidget);
+      expect(find.text('3174010101900001'), findsWidgets);
+
+      final docDropdown = find.text('KTP (National ID)').first;
+      await tester.ensureVisible(docDropdown);
+      await tester.tap(docDropdown);
+      await tester.pumpAndSettle();
+      for (final label in [
+        'KTP (National ID)',
+        'Passport',
+        'Selfie',
+        'Selfie with KTP',
+        'NPWP (Tax ID)',
+        'SIM (Driver License)',
+        'KK (Family Card)',
+        'Other Supporting Document',
+      ]) {
+        expect(find.text(label), findsWidgets);
+      }
+      await tester.tap(find.text('NPWP (Tax ID)').last);
+      await tester.pumpAndSettle();
+
+      IamApi.instance.setActorForTest({
+        'id': 'rev-1',
+        'userType': 'workforce',
+        'name': 'Reviewer RC3',
+        'scopes': ['kyc:verification:read', 'kyc:verification:decide_l1'],
+      });
+      IamApi.instance.requestOverride =
+          (method, path, {body, key, shortRevoke = false, query}) async {
+            if (method == 'GET' && path == '/kyc/verifications') {
+              return [
+                {
+                  'verificationId': 'ver-q-1',
+                  'userId': 'usr-queued',
+                  'kycStatus': 'Pending',
+                  'hasIdentity': true,
+                  'submittedAt': '2026-12-15 10:00:00',
+                },
+              ];
+            }
+            if (method == 'GET' && path == '/users/usr-queued/kyc') {
+              loadedQueueTarget = path;
+              return {
+                'verificationId': 'ver-q-1',
+                'userId': 'usr-queued',
+                'kycStatus': 'Pending',
+                'hasIdentity': true,
+                'submittedAt': '2026-12-15 10:00:00',
+                'identity': {
+                  'nik': '3174010101900002',
+                  'fullName': 'Siti Aminah',
+                },
+                'documents': [],
+              };
+            }
+            return {};
+          };
+
+      await tester.pumpWidget(_wrap(const IamKyc(key: ValueKey('rev-rc3'))));
+      await tester.pumpAndSettle();
+      expect(find.text('Verification Queue'), findsOneWidget);
+      expect(find.text('usr-queued'), findsOneWidget);
+
+      await tester.tap(find.text('usr-queued'));
+      await tester.pumpAndSettle();
+      expect(loadedQueueTarget, '/users/usr-queued/kyc');
+      expect(find.text('Siti Aminah'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
     'IamAccount renders Passkeys, Recovery Codes, and ArthaPay eligibility error -> retry -> eligible -> close',
     (tester) async {
       tester.view.physicalSize = const Size(1280, 1600);

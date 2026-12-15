@@ -7,7 +7,7 @@ import '../../../core/api/iam_api.dart';
 import '../../../core/platform/file_picker.dart';
 import '../../../core/platform/open_location.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/widgets/governance_widgets.dart';
+import '../../../core/widgets/folksart_ui.dart';
 import 'iam_widgets.dart';
 
 class IamKyc extends StatefulWidget {
@@ -20,17 +20,55 @@ class IamKyc extends StatefulWidget {
 }
 
 class _IamKycState extends State<IamKyc> with IamActions {
+  static const _docTypes = <(String, String)>[
+    ('KTP', 'KTP (National ID)'),
+    ('PASSPORT', 'Passport'),
+    ('SELFIE', 'Selfie'),
+    ('SELFIE_WITH_KTP', 'Selfie with KTP'),
+    ('NPWP', 'NPWP (Tax ID)'),
+    ('SIM', 'SIM (Driver License)'),
+    ('KK', 'KK (Family Card)'),
+    ('OTHER', 'Other Supporting Document'),
+  ];
+
+  static const _queueStatuses = <(String, String)>[
+    ('Pending', 'Pending'),
+    ('', 'All'),
+    ('Verified', 'Verified'),
+    ('Failed', 'Failed'),
+    ('Suspicious', 'Suspicious'),
+    ('Rejected_Infected', 'Rejected (AV)'),
+  ];
+
   final userId = TextEditingController();
   final note = TextEditingController();
   final checkerTotp = TextEditingController();
+  final nikCtrl = TextEditingController();
+  final fullNameCtrl = TextEditingController();
+  final birthPlaceCtrl = TextEditingController();
+  final birthDateCtrl = TextEditingController();
+  final addressCtrl = TextEditingController();
+  final nationalityCtrl = TextEditingController(text: 'ID');
+  final npwpCtrl = TextEditingController();
+  final occupationCtrl = TextEditingController();
+
   Json? current;
   String? loadedUserId;
   final documents = <({Json meta, Uint8List bytes})>[];
   String key = actionKey();
+  String profileKey = actionKey();
   String documentType = 'KTP';
   String decision = 'Verified';
+  String gender = '';
+  bool acceptKycConsent = false;
   String uploadPhase =
       ''; // '', 'uploading', 'scanning', 'clean', 'infected', 'failed'
+
+  List<Json> queue = const [];
+  bool queueLoading = false;
+  String? queueError;
+  String queueStatusFilter = 'Pending';
+  int queuePage = 1;
 
   bool get reviewing => api.workforce;
   String get id =>
@@ -44,8 +82,32 @@ class _IamKycState extends State<IamKyc> with IamActions {
     super.initState();
     userId.text = widget.target ?? '';
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && id.isNotEmpty) load();
+      if (!mounted) return;
+      if (id.isNotEmpty) load();
+      if (reviewing && hasScope('kyc:verification:read')) loadQueue();
     });
+  }
+
+  void _syncIdentityFromResponse(Json? data) {
+    final identity = object(data?['identity']);
+    if (identity.isEmpty) return;
+    void setIfPresent(TextEditingController ctrl, String field) {
+      final value = identity[field]?.toString().trim();
+      if (value != null && value.isNotEmpty) ctrl.text = value;
+    }
+
+    setIfPresent(nikCtrl, 'nik');
+    setIfPresent(fullNameCtrl, 'fullName');
+    setIfPresent(birthPlaceCtrl, 'birthPlace');
+    setIfPresent(birthDateCtrl, 'birthDate');
+    setIfPresent(addressCtrl, 'address');
+    setIfPresent(nationalityCtrl, 'nationality');
+    setIfPresent(npwpCtrl, 'npwp');
+    setIfPresent(occupationCtrl, 'occupation');
+    final rawGender = (identity['gender'] ?? '').toString().trim().toUpperCase();
+    if (const {'', 'M', 'F', 'OTHER'}.contains(rawGender)) {
+      gender = rawGender;
+    }
   }
 
   Future<void> load() => run(() async {
@@ -56,9 +118,129 @@ class _IamKycState extends State<IamKyc> with IamActions {
       setState(() {
         loadedUserId = requestedId;
         current = data;
+        _syncIdentityFromResponse(data);
       });
     }
   });
+
+  Future<void> loadQueue() async {
+    if (!reviewing || !hasScope('kyc:verification:read')) return;
+    setState(() {
+      queueLoading = true;
+      queueError = null;
+    });
+    try {
+      final res = await api.request(
+        'GET',
+        '/kyc/verifications',
+        query: {
+          if (queueStatusFilter.isNotEmpty) 'status': queueStatusFilter,
+          'page': queuePage,
+          'limit': 20,
+        },
+      );
+      if (!mounted) return;
+      setState(() {
+        queue = records(res);
+        queueLoading = false;
+      });
+    } on IamFailure catch (failure) {
+      if (!mounted) return;
+      setState(() {
+        queueError = failure.message;
+        queueLoading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        queueError = 'Failed to load KYC verification queue.';
+        queueLoading = false;
+      });
+    }
+  }
+
+  Future<void> saveIdentityProfile() async {
+    final cleanNik = nikCtrl.text.replaceAll(RegExp(r'\D'), '');
+    final fullName = fullNameCtrl.text.trim();
+    final birthDate = birthDateCtrl.text.trim();
+    final cleanNpwp = npwpCtrl.text.trim().isEmpty
+        ? ''
+        : npwpCtrl.text.replaceAll(RegExp(r'\D'), '');
+    if (cleanNik.length != 16) {
+      setState(() {
+        error = true;
+        message = 'NIK must contain exactly 16 digits.';
+      });
+      return;
+    }
+    if (fullName.length < 2 || fullName.length > 128) {
+      setState(() {
+        error = true;
+        message = 'Full name must be between 2 and 128 characters.';
+      });
+      return;
+    }
+    if (birthDate.isNotEmpty &&
+        !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(birthDate)) {
+      setState(() {
+        error = true;
+        message = 'Birth date must follow YYYY-MM-DD format.';
+      });
+      return;
+    }
+    if (cleanNpwp.isNotEmpty &&
+        cleanNpwp.length != 15 &&
+        cleanNpwp.length != 16) {
+      setState(() {
+        error = true;
+        message = 'NPWP must contain 15 or 16 digits.';
+      });
+      return;
+    }
+    if (!acceptKycConsent) {
+      setState(() {
+        error = true;
+        message = 'Confirm KYC data processing consent before saving.';
+      });
+      return;
+    }
+
+    await run(() async {
+      final data = object(
+        await api.request(
+          'PUT',
+          '$path/profile',
+          key: profileKey,
+          body: {
+            'nik': cleanNik,
+            'fullName': fullName,
+            if (birthPlaceCtrl.text.trim().isNotEmpty)
+              'birthPlace': birthPlaceCtrl.text.trim(),
+            if (birthDate.isNotEmpty) 'birthDate': birthDate,
+            if (addressCtrl.text.trim().isNotEmpty)
+              'address': addressCtrl.text.trim(),
+            if (gender.isNotEmpty) 'gender': gender,
+            if (nationalityCtrl.text.trim().isNotEmpty)
+              'nationality': nationalityCtrl.text.trim(),
+            if (cleanNpwp.isNotEmpty) 'npwp': cleanNpwp,
+            if (occupationCtrl.text.trim().isNotEmpty)
+              'occupation': occupationCtrl.text.trim(),
+            'acceptKycConsent': true,
+            'consentVersion': '2026-12',
+          },
+        ),
+      );
+      if (!mounted) return;
+      setState(() {
+        current = data;
+        loadedUserId = id;
+        profileKey = actionKey();
+        _syncIdentityFromResponse(data);
+        error = false;
+        message = 'Identity biodata saved and encrypted.';
+      });
+    });
+  }
 
   Future<void> choose() async {
     try {
@@ -262,6 +444,7 @@ class _IamKycState extends State<IamKyc> with IamActions {
               ? 'Escalated to high-risk 2nd checker.'
               : 'Decision recorded.';
         });
+        if (hasScope('kyc:verification:read')) loadQueue();
       }
     }
 
@@ -319,7 +502,98 @@ class _IamKycState extends State<IamKyc> with IamActions {
     userId.dispose();
     note.dispose();
     checkerTotp.dispose();
+    nikCtrl.dispose();
+    fullNameCtrl.dispose();
+    birthPlaceCtrl.dispose();
+    birthDateCtrl.dispose();
+    addressCtrl.dispose();
+    nationalityCtrl.dispose();
+    npwpCtrl.dispose();
+    occupationCtrl.dispose();
     super.dispose();
+  }
+
+  Widget _buildIdentitySummary(Json identity) {
+    final birth = [
+      identity['birthPlace']?.toString() ?? '',
+      identity['birthDate']?.toString() ?? '',
+    ].where((part) => part.isNotEmpty).join(', ');
+    final tiles = <Widget>[
+      if ((identity['nik'] ?? '').toString().isNotEmpty)
+        InfoFieldTile(
+          label: 'NIK',
+          value: identity['nik'].toString(),
+          icon: Icons.badge_outlined,
+        ),
+      if ((identity['fullName'] ?? '').toString().isNotEmpty)
+        InfoFieldTile(
+          label: 'Full Name',
+          value: identity['fullName'].toString(),
+          icon: Icons.person_outline,
+        ),
+      if (birth.isNotEmpty)
+        InfoFieldTile(
+          label: 'Birth Place & Date',
+          value: birth,
+          icon: Icons.cake_outlined,
+        ),
+      if ((identity['gender'] ?? '').toString().isNotEmpty)
+        InfoFieldTile(
+          label: 'Gender',
+          value: identity['gender'].toString(),
+          icon: Icons.wc_outlined,
+        ),
+      if ((identity['nationality'] ?? '').toString().isNotEmpty)
+        InfoFieldTile(
+          label: 'Nationality',
+          value: identity['nationality'].toString(),
+          icon: Icons.public_outlined,
+        ),
+      if ((identity['npwp'] ?? '').toString().isNotEmpty)
+        InfoFieldTile(
+          label: 'NPWP',
+          value: identity['npwp'].toString(),
+          icon: Icons.receipt_long_outlined,
+        ),
+      if ((identity['occupation'] ?? '').toString().isNotEmpty)
+        InfoFieldTile(
+          label: 'Occupation',
+          value: identity['occupation'].toString(),
+          icon: Icons.work_outline,
+        ),
+      if ((identity['address'] ?? '').toString().isNotEmpty)
+        InfoFieldTile(
+          label: 'Address',
+          value: identity['address'].toString(),
+          icon: Icons.home_outlined,
+        ),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: 16),
+        Row(
+          children: [
+            const Expanded(
+              child: Text(
+                'Verified Identity Biodata',
+                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+              ),
+            ),
+            StatusPill(
+              label: 'Encrypted',
+              color: AppColors.primary,
+              icon: Icons.lock_outline,
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        for (var i = 0; i < tiles.length; i++) ...[
+          tiles[i],
+          if (i + 1 < tiles.length) const SizedBox(height: 8),
+        ],
+      ],
+    );
   }
 
   @override
@@ -342,9 +616,13 @@ class _IamKycState extends State<IamKyc> with IamActions {
         status == 'Suspicious' ||
         (current?['rejectionReason'] ?? '').toString().isNotEmpty;
 
+    final hasIdentity =
+        current?['hasIdentity'] == true || object(current?['identity']).isNotEmpty;
+    final identityData = object(current?['identity']);
     final step1Done = true;
     final step2Done =
         docsList.any((d) => d['bucketStage'] == 'clean') ||
+        hasIdentity ||
         status == 'Verified';
     final step2Rejected = status == 'Rejected_Infected';
     final step3Approved = status == 'Verified';
@@ -358,7 +636,7 @@ class _IamKycState extends State<IamKyc> with IamActions {
         for (final (i, label, badge, done, failed) in [
           ('Account Registered', 'Approved', step1Done, false),
           (
-            'Document Upload & AV Scan',
+            'Biodata, Upload & AV Scan',
             step2Rejected
                 ? 'Rejected'
                 : step2Done
@@ -494,6 +772,7 @@ class _IamKycState extends State<IamKyc> with IamActions {
                 ],
               ),
             ),
+          if (identityData.isNotEmpty) _buildIdentitySummary(identityData),
         ],
       ],
     );
@@ -557,6 +836,135 @@ class _IamKycState extends State<IamKyc> with IamActions {
                   ? 'Finish scanning the pending files before recording a decision.'
                   : 'Select the same pending files again to resume the upload.',
             ),
+          ),
+        if (reviewing && hasScope('kyc:verification:read'))
+          FormSection(
+            title: 'Verification Queue',
+            subtitle:
+                'Filter tenant KYC submissions and select a customer to inspect.',
+            icon: Icons.queue_outlined,
+            children: [
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final item in _queueStatuses)
+                    FilterChip(
+                      label: Text(item.$2),
+                      selected: queueStatusFilter == item.$1,
+                      onSelected: queueLoading
+                          ? null
+                          : (_) {
+                              setState(() {
+                                queueStatusFilter = item.$1;
+                                queuePage = 1;
+                              });
+                              loadQueue();
+                            },
+                    ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  OutlinedButton.icon(
+                    onPressed: queueLoading ? null : loadQueue,
+                    icon: const Icon(Icons.refresh, size: 16),
+                    label: const Text('Refresh queue'),
+                  ),
+                  if (queueLoading) ...[
+                    const SizedBox(width: 12),
+                    const SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  ],
+                ],
+              ),
+              if (queueError != null) ...[
+                const SizedBox(height: 12),
+                IamMessage(queueError!, error: true),
+              ],
+              if (!queueLoading && queue.isEmpty && queueError == null) ...[
+                const SizedBox(height: 12),
+                const Text(
+                  'No KYC submissions match the selected filter.',
+                  style: TextStyle(fontSize: 13, color: AppColors.secondary),
+                ),
+              ],
+              for (final item in queue) ...[
+                const SizedBox(height: 10),
+                InkWell(
+                  borderRadius: BorderRadius.circular(10),
+                  onTap: busy
+                      ? null
+                      : () {
+                          final itemUid = item['userId']?.toString() ?? '';
+                          if (itemUid.isEmpty) return;
+                          setState(() {
+                            userId.text = itemUid;
+                            current = null;
+                            loadedUserId = null;
+                            note.clear();
+                          });
+                          load();
+                        },
+                  child: Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: AppColors.surfaceContainerLow,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: loadedUserId == item['userId']?.toString()
+                            ? AppColors.primary
+                            : AppColors.surfaceContainerHigh,
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                item['userId']?.toString() ?? 'Unknown user',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 13,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                [
+                                  'Status: ${item['kycStatus'] ?? 'Pending'}',
+                                  if (item['hasIdentity'] == true)
+                                    'Biodata provided',
+                                  if (item['isHighRisk'] == true) 'High Risk',
+                                  if ((item['submittedAt'] ?? '')
+                                      .toString()
+                                      .isNotEmpty)
+                                    'Submitted: ${item['submittedAt']}',
+                                ].join(' · '),
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: AppColors.secondary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Icon(
+                          Icons.chevron_right,
+                          size: 18,
+                          color: AppColors.secondary,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ],
           ),
         if (reviewing)
           FormSection(
@@ -669,6 +1077,110 @@ class _IamKycState extends State<IamKyc> with IamActions {
               ],
             ],
           ),
+        if (!reviewing && status != 'Verified')
+          FormSection(
+            title: 'Identity Biodata (KTP / NIK)',
+            subtitle:
+                'Encrypted at rest with your consent and checked for active duplicate NIKs.',
+            icon: Icons.fingerprint_outlined,
+            children: [
+              IamField(
+                'NIK (16 digits)',
+                nikCtrl,
+                keyboard: TextInputType.number,
+                enabled: !busy,
+              ),
+              IamField('Full name (per KTP)', fullNameCtrl, enabled: !busy),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final wide = constraints.maxWidth >= 520;
+                  final placeField = IamField(
+                    'Birth place',
+                    birthPlaceCtrl,
+                    required: false,
+                    enabled: !busy,
+                  );
+                  final dateField = IamField(
+                    'Birth date (YYYY-MM-DD)',
+                    birthDateCtrl,
+                    required: false,
+                    enabled: !busy,
+                  );
+                  if (!wide) {
+                    return Column(children: [placeField, dateField]);
+                  }
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(child: placeField),
+                      const SizedBox(width: 12),
+                      Expanded(child: dateField),
+                    ],
+                  );
+                },
+              ),
+              DropdownButtonFormField<String>(
+                initialValue: gender,
+                isExpanded: true,
+                decoration: const InputDecoration(labelText: 'Gender'),
+                items: const [
+                  DropdownMenuItem(value: '', child: Text('Select gender')),
+                  DropdownMenuItem(value: 'M', child: Text('Male (M)')),
+                  DropdownMenuItem(value: 'F', child: Text('Female (F)')),
+                  DropdownMenuItem(value: 'OTHER', child: Text('Other')),
+                ],
+                onChanged: busy
+                    ? null
+                    : (value) => setState(() => gender = value ?? ''),
+              ),
+              const SizedBox(height: 16),
+              IamField(
+                'Nationality',
+                nationalityCtrl,
+                required: false,
+                enabled: !busy,
+              ),
+              IamField(
+                'NPWP (15 or 16 digits, optional)',
+                npwpCtrl,
+                required: false,
+                keyboard: TextInputType.number,
+                enabled: !busy,
+              ),
+              IamField(
+                'Occupation (optional)',
+                occupationCtrl,
+                required: false,
+                enabled: !busy,
+              ),
+              IamField(
+                'Residential address',
+                addressCtrl,
+                required: false,
+                enabled: !busy,
+              ),
+              CheckboxListTile(
+                key: const Key('kyc-consent-checkbox'),
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
+                value: acceptKycConsent,
+                onChanged: busy
+                    ? null
+                    : (value) =>
+                          setState(() => acceptKycConsent = value ?? false),
+                title: const Text(
+                  'I consent to encrypted processing of my KTP/NIK and KYC documents.',
+                  style: TextStyle(fontSize: 13),
+                ),
+              ),
+              const SizedBox(height: 12),
+              FilledButton.icon(
+                onPressed: busy ? null : saveIdentityProfile,
+                icon: const Icon(Icons.lock_outline, size: 18),
+                label: const Text('Save identity biodata'),
+              ),
+            ],
+          ),
         if (!reviewing &&
             status != 'Verified' &&
             !(submitted &&
@@ -684,10 +1196,12 @@ class _IamKycState extends State<IamKyc> with IamActions {
                 initialValue: documentType,
                 isExpanded: true,
                 decoration: const InputDecoration(labelText: 'Document type'),
-                items: const [
-                  DropdownMenuItem(value: 'KTP', child: Text('KTP')),
-                  DropdownMenuItem(value: 'PASSPORT', child: Text('Passport')),
-                  DropdownMenuItem(value: 'SELFIE', child: Text('Selfie')),
+                items: [
+                  for (final entry in _docTypes)
+                    DropdownMenuItem(
+                      value: entry.$1,
+                      child: Text(entry.$2),
+                    ),
                 ],
                 onChanged: busy
                     ? null

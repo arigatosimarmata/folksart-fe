@@ -39,6 +39,10 @@ test('BFF keeps SSO browser-bound and honors the KYC upload limit', async t => {
     } else if (url.pathname.includes('/kyc/quarantine-upload/')) {
       for await (const chunk of req) uploadBytes += chunk.length;
       data = { scanStatus: 'clean' };
+    } else if (req.method === 'PUT' && url.pathname === '/api/v1/users/usr-1/kyc/profile') {
+      data = { userId: 'usr-1', kycStatus: 'Pending', hasIdentity: true };
+    } else if (req.method === 'GET' && url.pathname === '/api/v1/kyc/verifications') {
+      data = [{ userId: 'usr-1', kycStatus: 'Pending', hasIdentity: true }];
     } else if (url.pathname.includes('/auth/mfa/webauthn/')) {
       status = req.headers.origin === origin ? 200 : 403;
     } else {
@@ -106,4 +110,20 @@ test('BFF keeps SSO browser-bound and honors the KYC upload limit', async t => {
   assert.equal((await upload(twoMiB)).status, 200);
   assert.equal((await upload(10 * 1024 * 1024 + 1)).status, 413);
   assert.equal(uploadBytes, twoMiB);
+
+  const kycProfile = await request('/bff/v1/users/usr-1/kyc/profile', {
+    method: 'PUT',
+    headers: { Origin: origin, Cookie: browserCookies, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ nik: '3174010101900001', fullName: 'Budi Santoso', acceptKycConsent: true }),
+  });
+  assert.equal(kycProfile.status, 200);
+  assert.equal((await kycProfile.json()).data.hasIdentity, true);
+
+  const kycQueue = await request('/bff/v1/kyc/verifications?status=Pending&page=1&limit=20', {
+    headers: { Cookie: browserCookies },
+  });
+  assert.equal(kycQueue.status, 200);
+  const queueJson = await kycQueue.json();
+  assert.equal(Array.isArray(queueJson.data), true);
+  assert.equal(queueJson.data.length, 1);
 });
