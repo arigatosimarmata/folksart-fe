@@ -48,7 +48,7 @@ test('BFF keeps SSO browser-bound and honors the KYC upload limit', async t => {
     } else {
       status = 404;
     }
-    res.writeHead(status, { 'Content-Type': 'application/json' }).end(JSON.stringify({ data }));
+    res.writeHead(status, { 'Content-Type': 'application/json', 'X-Request-Id': 'req-trace-123' }).end(JSON.stringify({ data }));
   });
   const upstreamPort = await listen(upstream);
   t.after(() => upstream.close());
@@ -107,7 +107,9 @@ test('BFF keeps SSO browser-bound and honors the KYC upload limit', async t => {
     body: Buffer.alloc(bytes),
   });
   const twoMiB = 2 * 1024 * 1024;
-  assert.equal((await upload(twoMiB)).status, 200);
+  const uploadOk = await upload(twoMiB);
+  assert.equal(uploadOk.status, 200);
+  assert.equal(uploadOk.headers.get('x-request-id'), 'req-trace-123');
   assert.equal((await upload(10 * 1024 * 1024 + 1)).status, 413);
   assert.equal(uploadBytes, twoMiB);
 
@@ -117,12 +119,14 @@ test('BFF keeps SSO browser-bound and honors the KYC upload limit', async t => {
     body: JSON.stringify({ nik: '3174010101900001', fullName: 'Budi Santoso', acceptKycConsent: true }),
   });
   assert.equal(kycProfile.status, 200);
+  assert.equal(kycProfile.headers.get('x-request-id'), 'req-trace-123');
   assert.equal((await kycProfile.json()).data.hasIdentity, true);
 
   const kycQueue = await request('/bff/v1/kyc/verifications?status=Pending&page=1&limit=20', {
     headers: { Cookie: browserCookies },
   });
   assert.equal(kycQueue.status, 200);
+  assert.equal(kycQueue.headers.get('x-request-id'), 'req-trace-123');
   const queueJson = await kycQueue.json();
   assert.equal(Array.isArray(queueJson.data), true);
   assert.equal(queueJson.data.length, 1);

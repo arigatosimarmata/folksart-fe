@@ -47,9 +47,10 @@ function setCookie(res, name, value, age, crossSite = false) {
   res.setHeader('Set-Cookie', [...current, `${name}=${value}; Path=/; HttpOnly; SameSite=${crossSite ? 'None' : 'Lax'}; Max-Age=${age}${dev && !crossSite ? '' : '; Secure'}`]);
 }
 
-function respond(res, status, body, retryAfter, idempotencyReplayed) {
+function respond(res, status, body, retryAfter, idempotencyReplayed, requestId) {
   if (retryAfter) res.setHeader('Retry-After', retryAfter);
   if (idempotencyReplayed) res.setHeader('X-Idempotency-Replayed', idempotencyReplayed);
+  if (requestId) res.setHeader('X-Request-Id', requestId);
   res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
   res.end(JSON.stringify(body));
 }
@@ -99,10 +100,11 @@ async function call(path, method, device, { body, token, idempotency, attestatio
   });
   const retryAfter = response.headers.get('Retry-After');
   const idempotencyReplayed = response.headers.get('X-Idempotency-Replayed');
+  const requestId = response.headers.get('X-Request-Id');
   let envelope;
   try { envelope = await response.json(); }
   catch { envelope = { code: 'HTTP_' + response.status, message: 'The IAM API did not return a JSON response.' }; }
-  return { status: response.status, envelope, retryAfter, idempotencyReplayed };
+  return { status: response.status, envelope, retryAfter, idempotencyReplayed, requestId };
 }
 
 function saveSession(res, existing, device, data, attestation) {
@@ -174,6 +176,7 @@ async function handleSso(req, res, url, device, sessionId) {
     setCookie(res, ssoCookie, '', 0, isSaml);
     const query = new URLSearchParams({ tenant: pending.tenant });
     const result = await call(`/auth/sso/${pending.provider}/callback?${query}`, 'POST', pending.device, { body });
+    if (result.requestId) res.setHeader('X-Request-Id', result.requestId);
     if (result.status !== 200) return ssoRedirect('failed', pending.provider);
     if (device !== pending.device) setCookie(res, deviceCookie, pending.device, 365 * 24 * 3600);
     saveSession(res, pending.sessionId, pending.device, result.envelope.data);
@@ -187,6 +190,7 @@ async function handleSso(req, res, url, device, sessionId) {
   }
   const query = new URLSearchParams({ tenant, redirect_uri: redirectUri, saml_acs_url: samlACS });
   const result = await call(`/auth/sso/${provider}/authorize?${query}`, 'GET', device);
+  if (result.requestId) res.setHeader('X-Request-Id', result.requestId);
   const data = result.envelope.data;
   if (result.status === 404 || result.status === 503) {
     return ssoRedirect('not_configured', provider);
@@ -291,7 +295,7 @@ async function handle(req, res) {
     let envelope;
     try { envelope = await up.json(); }
     catch { envelope = { code: 'HTTP_' + up.status, message: 'The IAM API did not return a JSON response.' }; }
-    return respond(res, up.status, envelope, up.headers.get('Retry-After'));
+    return respond(res, up.status, envelope, up.headers.get('Retry-After'), null, up.headers.get('X-Request-Id'));
   }
   if (method === 'GET' && /^\/documents\/[\w-]+\/content$/.test(path)) {
     const down = await fetch(new URL('/api/v1' + path + url.search, upstream), {
@@ -304,15 +308,18 @@ async function handle(req, res) {
       let envelope;
       try { envelope = await down.json(); }
       catch { envelope = { code: 'HTTP_' + down.status, message: 'Download failed.' }; }
-      return respond(res, down.status, envelope, down.headers.get('Retry-After'));
+      return respond(res, down.status, envelope, down.headers.get('Retry-After'), null, down.headers.get('X-Request-Id'));
     }
     const bytes = Buffer.from(await down.arrayBuffer());
-    res.writeHead(200, {
+    const downHeaders = {
       'Content-Type': down.headers.get('Content-Type') ?? 'application/octet-stream',
       'Content-Disposition': down.headers.get('Content-Disposition') ?? 'attachment',
       'Cache-Control': 'no-store',
       'X-Content-Type-Options': 'nosniff',
-    });
+    };
+    const downRequestId = down.headers.get('X-Request-Id');
+    if (downRequestId) downHeaders['X-Request-Id'] = downRequestId;
+    res.writeHead(200, downHeaders);
     res.end(bytes);
     return;
   }
@@ -333,7 +340,7 @@ async function handle(req, res) {
       endSession(res, id);
       failure(res, 401, 'SESSION_EXPIRED', 'Your session ended. Sign in again.');
     } else if (outcome !== true) {
-      respond(res, outcome.status, outcome.envelope, outcome.retryAfter);
+      respond(res, outcome.status, outcome.envelope, outcome.retryAfter, outcome.idempotencyReplayed, outcome.requestId);
     }
     return outcome === true;
   };
@@ -376,7 +383,7 @@ async function handle(req, res) {
   } else if (path === '/auth/logout' && result.status === 401) {
     endSession(res, id);
   }
-  respond(res, result.status, envelope, result.retryAfter, result.idempotencyReplayed);
+  respond(res, result.status, envelope, result.retryAfter, result.idempotencyReplayed, result.requestId);
 }
 
 createServer((req, res) => {
