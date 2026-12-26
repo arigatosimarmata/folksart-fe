@@ -7,6 +7,7 @@ import '../../../core/api/iam_api.dart';
 import '../../../core/platform/file_picker.dart';
 import '../../../core/platform/open_location.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_motion.dart';
 import '../../../core/widgets/folksart_ui.dart';
 import 'iam_widgets.dart';
 
@@ -661,13 +662,20 @@ class _IamKycState extends State<IamKyc> with IamActions {
             children: [
               Column(
                 children: [
-                  CircleAvatar(
-                    radius: 16,
-                    backgroundColor: done
-                        ? AppColors.primaryContainer
-                        : failed
-                        ? AppColors.error
-                        : AppColors.surfaceContainerHigh,
+                  AnimatedContainer(
+                    duration: AppMotion.duration(context, AppMotion.micro),
+                    curve: AppMotion.standardCurve,
+                    width: 32,
+                    height: 32,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: done
+                          ? AppColors.primaryContainer
+                          : failed
+                          ? AppColors.error
+                          : AppColors.surfaceContainerHigh,
+                    ),
+                    alignment: Alignment.center,
                     child: Icon(
                       done
                           ? Icons.check
@@ -780,54 +788,58 @@ class _IamKycState extends State<IamKyc> with IamActions {
     final mainColumn = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (showAlert)
-          Container(
-            padding: const EdgeInsets.all(20),
-            margin: const EdgeInsets.only(bottom: 24),
-            decoration: BoxDecoration(
-              color: AppColors.errorContainer.withValues(alpha: .55),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Icon(
-                  Icons.warning_amber_outlined,
-                  color: AppColors.error,
-                  size: 22,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
+        SmoothExpand(
+          visible: showAlert,
+          child: showAlert
+              ? Container(
+                  padding: const EdgeInsets.all(20),
+                  margin: const EdgeInsets.only(bottom: 24),
+                  decoration: BoxDecoration(
+                    color: AppColors.errorContainer.withValues(alpha: .55),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        status == 'Rejected_Infected'
-                            ? 'Document Rejected During Scan'
-                            : 'Verification Attention Required',
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.onErrorContainer,
-                        ),
+                      const Icon(
+                        Icons.warning_amber_outlined,
+                        color: AppColors.error,
+                        size: 22,
                       ),
-                      const SizedBox(height: 6),
-                      Text(
-                        status == 'Rejected_Infected'
-                            ? 'Malware scan failed. Remove affected files and upload a clean document.'
-                            : 'Review the status note and submit updated verification documents.',
-                        style: const TextStyle(
-                          fontSize: 13,
-                          color: AppColors.onErrorContainer,
-                          height: 1.5,
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              status == 'Rejected_Infected'
+                                  ? 'Document Rejected During Scan'
+                                  : 'Verification Attention Required',
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.onErrorContainer,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              status == 'Rejected_Infected'
+                                  ? 'Malware scan failed. Remove affected files and upload a clean document.'
+                                  : 'Review the status note and submit updated verification documents.',
+                              style: const TextStyle(
+                                fontSize: 13,
+                                color: AppColors.onErrorContainer,
+                                height: 1.5,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],
                   ),
-                ),
-              ],
-            ),
-          ),
+                )
+              : const SizedBox.shrink(),
+        ),
         if (pendingUpload && status == 'Pending')
           Padding(
             padding: const EdgeInsets.only(bottom: 16),
@@ -893,77 +905,82 @@ class _IamKycState extends State<IamKyc> with IamActions {
                   style: TextStyle(fontSize: 13, color: AppColors.secondary),
                 ),
               ],
-              for (final item in queue) ...[
-                const SizedBox(height: 10),
-                InkWell(
-                  borderRadius: BorderRadius.circular(10),
-                  onTap: busy
-                      ? null
-                      : () {
-                          final itemUid = item['userId']?.toString() ?? '';
-                          if (itemUid.isEmpty) return;
-                          setState(() {
-                            userId.text = itemUid;
-                            current = null;
-                            loadedUserId = null;
-                            note.clear();
-                          });
-                          load();
-                        },
-                  child: Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: AppColors.surfaceContainerLow,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                        color: loadedUserId == item['userId']?.toString()
-                            ? AppColors.primary
-                            : AppColors.surfaceContainerHigh,
+              AnimatedOpacity(
+                duration: AppMotion.duration(context, AppMotion.micro),
+                curve: AppMotion.standardCurve,
+                opacity: queueLoading ? 0.55 : 1.0,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final item in queue) ...[
+                      const SizedBox(height: 10),
+                      InteractiveSurface(
+                        borderRadius: BorderRadius.circular(10),
+                        padding: const EdgeInsets.all(12),
+                        color: AppColors.surfaceContainerLow,
+                        selected: loadedUserId == item['userId']?.toString(),
+                        hoverLift: false,
+                        onTap: busy
+                            ? null
+                            : () {
+                                final itemUid =
+                                    item['userId']?.toString() ?? '';
+                                if (itemUid.isEmpty) return;
+                                setState(() {
+                                  userId.text = itemUid;
+                                  current = null;
+                                  loadedUserId = null;
+                                  note.clear();
+                                });
+                                load();
+                              },
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    item['userId']?.toString() ??
+                                        'Unknown user',
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 13,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    [
+                                      'Status: ${item['kycStatus'] ?? 'Pending'}',
+                                      if (item['hasIdentity'] == true)
+                                        'Biodata provided',
+                                      if (item['isHighRisk'] == true)
+                                        'High Risk',
+                                      if ((item['submittedAt'] ?? '')
+                                          .toString()
+                                          .isNotEmpty)
+                                        'Submitted: ${item['submittedAt']}',
+                                    ].join(' · '),
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      color: AppColors.secondary,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const Icon(
+                              Icons.chevron_right,
+                              size: 18,
+                              color: AppColors.secondary,
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                item['userId']?.toString() ?? 'Unknown user',
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 13,
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                [
-                                  'Status: ${item['kycStatus'] ?? 'Pending'}',
-                                  if (item['hasIdentity'] == true)
-                                    'Biodata provided',
-                                  if (item['isHighRisk'] == true) 'High Risk',
-                                  if ((item['submittedAt'] ?? '')
-                                      .toString()
-                                      .isNotEmpty)
-                                    'Submitted: ${item['submittedAt']}',
-                                ].join(' · '),
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  color: AppColors.secondary,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const Icon(
-                          Icons.chevron_right,
-                          size: 18,
-                          color: AppColors.secondary,
-                        ),
-                      ],
-                    ),
-                  ),
+                    ],
+                  ],
                 ),
-              ],
+              ),
             ],
           ),
         if (reviewing)
@@ -1176,7 +1193,16 @@ class _IamKycState extends State<IamKyc> with IamActions {
               const SizedBox(height: 12),
               FilledButton.icon(
                 onPressed: busy ? null : saveIdentityProfile,
-                icon: const Icon(Icons.lock_outline, size: 18),
+                icon: busy
+                    ? const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : const Icon(Icons.lock_outline, size: 18),
                 label: const Text('Save identity biodata'),
               ),
             ],

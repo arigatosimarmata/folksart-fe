@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/api/iam_api.dart';
-import '../../../core/widgets/governance_widgets.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/folksart_ui.dart';
 
 class IamField extends StatelessWidget {
   const IamField(
@@ -166,9 +167,29 @@ mixin IamActions<T extends StatefulWidget> on State<T> {
   Widget feedback() => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      if (message != null) IamMessage(message!, error: error),
-      if (retryIn > 0) IamMessage('Try again in ${retryIn}s.'),
-      if (busy) const LinearProgressIndicator(),
+      SmoothExpand(
+        visible: message != null,
+        child: message == null
+            ? const SizedBox.shrink()
+            : IamMessage(message!, error: error),
+      ),
+      SmoothExpand(
+        visible: retryIn > 0,
+        child: retryIn > 0
+            ? IamMessage('Try again in ${retryIn}s.')
+            : const SizedBox.shrink(),
+      ),
+      if (busy)
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: const LinearProgressIndicator(
+              minHeight: 3,
+              backgroundColor: AppColors.surfaceContainerHigh,
+            ),
+          ),
+        ),
     ],
   );
 

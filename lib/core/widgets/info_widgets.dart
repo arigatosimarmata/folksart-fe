@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_motion.dart';
 
 class StatusPill extends StatelessWidget {
   const StatusPill({
@@ -44,7 +45,7 @@ class StatusPill extends StatelessWidget {
   }
 }
 
-class InfoFieldTile extends StatelessWidget {
+class InfoFieldTile extends StatefulWidget {
   const InfoFieldTile({
     super.key,
     required this.label,
@@ -69,13 +70,30 @@ class InfoFieldTile extends StatelessWidget {
   final String? editTooltip;
 
   @override
+  State<InfoFieldTile> createState() => _InfoFieldTileState();
+}
+
+class _InfoFieldTileState extends State<InfoFieldTile> {
+  bool _hovered = false;
+
+  @override
   Widget build(BuildContext context) {
-    return Container(
+    final editable = widget.onEdit != null;
+    final activeHover = _hovered && editable;
+    final tile = AnimatedContainer(
+      duration: AppMotion.duration(context, AppMotion.hover),
+      curve: AppMotion.standardCurve,
       padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
       decoration: BoxDecoration(
-        color: AppColors.surfaceMuted,
+        color: activeHover
+            ? AppColors.surfaceContainerLow.withValues(alpha: 0.45)
+            : AppColors.surfaceMuted,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.outlineSubtle),
+        border: Border.all(
+          color: activeHover
+              ? widget.accentColor.withValues(alpha: 0.35)
+              : AppColors.outlineSubtle,
+        ),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -84,11 +102,13 @@ class InfoFieldTile extends StatelessWidget {
             width: 34,
             height: 34,
             decoration: BoxDecoration(
-              color: accentColor.withValues(alpha: 0.10),
+              color: widget.accentColor.withValues(alpha: 0.10),
               borderRadius: BorderRadius.circular(9),
-              border: Border.all(color: accentColor.withValues(alpha: 0.18)),
+              border: Border.all(
+                color: widget.accentColor.withValues(alpha: 0.18),
+              ),
             ),
-            child: Icon(icon, size: 17, color: accentColor),
+            child: Icon(widget.icon, size: 17, color: widget.accentColor),
           ),
           const SizedBox(width: 11),
           Expanded(
@@ -99,7 +119,7 @@ class InfoFieldTile extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        label.toUpperCase(),
+                        widget.label.toUpperCase(),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
@@ -110,16 +130,19 @@ class InfoFieldTile extends StatelessWidget {
                         ),
                       ),
                     ),
-                    if (badge != null) ...[const SizedBox(width: 6), badge!],
-                    if (onEdit != null) ...[
+                    if (widget.badge != null) ...[
+                      const SizedBox(width: 6),
+                      widget.badge!,
+                    ],
+                    if (editable) ...[
                       const SizedBox(width: 4),
                       Tooltip(
-                        message: editTooltip ?? 'Edit',
+                        message: widget.editTooltip ?? 'Edit',
                         child: InkWell(
                           borderRadius: BorderRadius.circular(6),
-                          onTap: onEdit,
+                          onTap: widget.onEdit,
                           child: const Padding(
-                            padding: EdgeInsets.all(2),
+                            padding: EdgeInsets.all(4),
                             child: Icon(
                               Icons.edit_outlined,
                               size: 14,
@@ -133,27 +156,27 @@ class InfoFieldTile extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  value,
+                  widget.value,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 14.5,
                     height: 1.25,
-                    fontWeight: isPlaceholder
+                    fontWeight: widget.isPlaceholder
                         ? FontWeight.w500
                         : FontWeight.w700,
-                    fontStyle: isPlaceholder
+                    fontStyle: widget.isPlaceholder
                         ? FontStyle.italic
                         : FontStyle.normal,
-                    color: isPlaceholder
+                    color: widget.isPlaceholder
                         ? AppColors.outline
                         : AppColors.onSurface,
                   ),
                 ),
-                if (meta != null && meta!.isNotEmpty) ...[
+                if (widget.meta != null && widget.meta!.isNotEmpty) ...[
                   const SizedBox(height: 3),
                   Text(
-                    meta!,
+                    widget.meta!,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -167,6 +190,12 @@ class InfoFieldTile extends StatelessWidget {
           ),
         ],
       ),
+    );
+    if (!editable) return tile;
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: tile,
     );
   }
 }

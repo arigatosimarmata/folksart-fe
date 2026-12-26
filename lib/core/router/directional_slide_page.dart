@@ -193,14 +193,38 @@ class DirectionalSlidePage extends CustomTransitionPage<void> {
                ? const Offset(-1.0, 0.0)
                : const Offset(1.0, 0.0);
            final enterSlide = animation
-               .drive(
-                 CurveTween(curve: Curves.easeOutCubic),
-               )
+               .drive(CurveTween(curve: Curves.easeOutCubic))
                .drive(Tween<Offset>(begin: beginOffset, end: Offset.zero));
 
            final primaryChild = SlideTransition(
              position: enterSlide,
-             child: ColoredBox(color: AppColors.background, child: child),
+             child: AnimatedBuilder(
+               animation: animation,
+               child: ColoredBox(color: AppColors.background, child: child),
+               builder: (context, inner) {
+                 final p = animation.value;
+                 if (p <= 0 || p >= 1) return inner!;
+                 final curved = Curves.easeOutCubic.transform(p);
+                 final edgeX = reverseOnEnter ? 8.0 : -8.0;
+                 return DecoratedBox(
+                   decoration: BoxDecoration(
+                     boxShadow: [
+                       BoxShadow(
+                         color: AppColors.onSurface.withValues(
+                           alpha: 0.08 * (1.0 - curved),
+                         ),
+                         blurRadius: 18,
+                         offset: Offset(edgeX, 0),
+                       ),
+                     ],
+                   ),
+                   child: Opacity(
+                     opacity: 0.96 + 0.04 * curved,
+                     child: inner,
+                   ),
+                 );
+               },
+             ),
            );
 
            return ClipRect(
@@ -226,7 +250,10 @@ class DirectionalSlidePage extends CustomTransitionPage<void> {
 
                  return FractionalTranslation(
                    translation: dx,
-                   child: Opacity(opacity: 1.0 - 0.12 * t, child: builtChild),
+                   child: Opacity(
+                     opacity: 1.0 - 0.08 * curved,
+                     child: builtChild,
+                   ),
                  );
                },
              ),

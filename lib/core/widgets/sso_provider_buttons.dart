@@ -3,8 +3,9 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_motion.dart';
 
-class SsoProviderButton extends StatelessWidget {
+class SsoProviderButton extends StatefulWidget {
   const SsoProviderButton({
     super.key,
     required this.badge,
@@ -19,56 +20,125 @@ class SsoProviderButton extends StatelessWidget {
   final VoidCallback? onPressed;
 
   @override
+  State<SsoProviderButton> createState() => _SsoProviderButtonState();
+}
+
+class _SsoProviderButtonState extends State<SsoProviderButton> {
+  bool _hovered = false;
+
+  @override
   Widget build(BuildContext context) {
-    return OutlinedButton(
-      onPressed: onPressed,
-      style: OutlinedButton.styleFrom(
-        backgroundColor: AppColors.surfaceContainerLowest,
-        foregroundColor: AppColors.onSurface,
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-        minimumSize: const Size.fromHeight(56),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        side: const BorderSide(color: AppColors.outlineSubtle),
-      ),
-      child: Row(
-        children: [
-          badge,
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.onSurface,
+    final enabled = widget.onPressed != null;
+    final activeHover = _hovered && enabled;
+    final duration = AppMotion.duration(context, AppMotion.hover);
+    final radius = BorderRadius.circular(12);
+
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      child: MouseRegion(
+        cursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
+        onEnter: (_) => setState(() => _hovered = true),
+        onExit: (_) => setState(() => _hovered = false),
+        child: AnimatedContainer(
+          duration: duration,
+          curve: AppMotion.standardCurve,
+          constraints: const BoxConstraints(minHeight: 56),
+          decoration: BoxDecoration(
+            color: activeHover
+                ? AppColors.surfaceContainerLow.withValues(alpha: 0.48)
+                : AppColors.surfaceContainerLowest,
+            borderRadius: radius,
+            border: Border.all(
+              color: activeHover
+                  ? AppColors.primary.withValues(alpha: 0.38)
+                  : AppColors.outlineSubtle,
+            ),
+            boxShadow: activeHover
+                ? [
+                    BoxShadow(
+                      color: AppColors.primary.withValues(alpha: 0.08),
+                      blurRadius: 12,
+                      offset: const Offset(0, 3),
+                    ),
+                  ]
+                : [
+                    BoxShadow(
+                      color: AppColors.onSurface.withValues(alpha: 0.0),
+                      blurRadius: 0,
+                      offset: Offset.zero,
+                    ),
+                  ],
+          ),
+          child: Material(
+            color: Colors.transparent,
+            borderRadius: radius,
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              borderRadius: radius,
+              hoverColor: Colors.transparent,
+              splashColor: AppColors.primary.withValues(alpha: 0.08),
+              highlightColor: AppColors.primary.withValues(alpha: 0.04),
+              onTap: widget.onPressed,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 11,
+                ),
+                child: Opacity(
+                  opacity: enabled ? 1.0 : 0.55,
+                  child: Row(
+                    children: [
+                      widget.badge,
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              widget.title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.onSurface,
+                              ),
+                            ),
+                            const SizedBox(height: 1),
+                            Text(
+                              widget.subtitle,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 11.5,
+                                color: AppColors.secondary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      AnimatedPadding(
+                        duration: duration,
+                        curve: AppMotion.standardCurve,
+                        padding: EdgeInsets.only(left: activeHover ? 2 : 0),
+                        child: Icon(
+                          Icons.chevron_right_rounded,
+                          size: 18,
+                          color: activeHover
+                              ? AppColors.primary
+                              : AppColors.outline,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 1),
-                Text(
-                  subtitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 11.5,
-                    color: AppColors.secondary,
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
-          const SizedBox(width: 8),
-          const Icon(
-            Icons.chevron_right_rounded,
-            size: 18,
-            color: AppColors.outline,
-          ),
-        ],
+        ),
       ),
     );
   }

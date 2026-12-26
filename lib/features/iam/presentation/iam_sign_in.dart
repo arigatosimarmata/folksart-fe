@@ -158,31 +158,24 @@ class _IamSignInState extends State<IamSignIn> with IamActions {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 440),
-          child: Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+    body: Stack(
+      children: [
+        const FolksartMeshBackground(),
+        Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 440),
+              child: Column(
                 children: [
-                  const Icon(
-                    Icons.shield_outlined,
-                    size: 32,
-                    color: AppColors.primary,
+                  const FolksartBrandMark(
+                    label: 'Folksart',
+                    icon: Icons.shield_outlined,
+                    iconSize: 22,
+                    fontSize: 28,
+                    centered: true,
                   ),
-                  const SizedBox(width: 8),
-                  Text(
-                    'Folksart',
-                    style: Theme.of(
-                      context,
-                    ).textTheme.displayLarge?.copyWith(fontSize: 32),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
+                  const SizedBox(height: 8),
               Text(
                 'Sign in to your account',
                 style: Theme.of(
@@ -241,19 +234,35 @@ class _IamSignInState extends State<IamSignIn> with IamActions {
                                 : null,
                           ),
                           const SizedBox(height: 20),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                'Password',
-                                style: Theme.of(context).textTheme.labelLarge,
-                              ),
-                              TextButton(
-                                onPressed: () =>
-                                    context.go('/forgot-password'),
-                                child: const Text('Forgot password?'),
-                              ),
-                            ],
+                          SizedBox(
+                            width: double.infinity,
+                            child: Wrap(
+                              alignment: WrapAlignment.spaceBetween,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              spacing: 8,
+                              runSpacing: 4,
+                              children: [
+                                Text(
+                                  'Password',
+                                  style: Theme.of(context).textTheme.labelLarge,
+                                ),
+                                TextButton(
+                                  style: TextButton.styleFrom(
+                                    visualDensity: VisualDensity.compact,
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 4,
+                                    ),
+                                    minimumSize: const Size(0, 30),
+                                    tapTargetSize:
+                                        MaterialTapTargetSize.shrinkWrap,
+                                  ),
+                                  onPressed: () =>
+                                      context.go('/forgot-password'),
+                                  child: const Text('Forgot password?'),
+                                ),
+                              ],
+                            ),
                           ),
                           const SizedBox(height: 8),
                           TextFormField(
@@ -281,29 +290,52 @@ class _IamSignInState extends State<IamSignIn> with IamActions {
                                 ? 'Enter your password'
                                 : null,
                           ),
-                          if (challenge) ...[
-                            const SizedBox(height: 20),
-                            if (!useRecovery)
-                              IamField(
-                                'Authenticator code',
-                                totp,
-                                keyboard: TextInputType.number,
-                              )
-                            else
-                              IamField('Recovery code (XXXX-XXXX)', recovery),
-                            Align(
-                              alignment: Alignment.centerLeft,
-                              child: TextButton(
-                                onPressed: () =>
-                                    setState(() => useRecovery = !useRecovery),
-                                child: Text(
-                                  useRecovery
-                                      ? 'Use authenticator code instead'
-                                      : 'Use a recovery code instead',
-                                ),
-                              ),
-                            ),
-                          ],
+                          SmoothExpand(
+                            visible: challenge,
+                            child: challenge
+                                ? Padding(
+                                    padding: const EdgeInsets.only(top: 20),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        SmoothSwitcher(
+                                          child: !useRecovery
+                                              ? IamField(
+                                                  'Authenticator code',
+                                                  totp,
+                                                  key: const ValueKey(
+                                                    'mfa-totp',
+                                                  ),
+                                                  keyboard:
+                                                      TextInputType.number,
+                                                )
+                                              : IamField(
+                                                  'Recovery code (XXXX-XXXX)',
+                                                  recovery,
+                                                  key: const ValueKey(
+                                                    'mfa-recovery',
+                                                  ),
+                                                ),
+                                        ),
+                                        Align(
+                                          alignment: Alignment.centerLeft,
+                                          child: TextButton(
+                                            onPressed: () => setState(
+                                              () => useRecovery = !useRecovery,
+                                            ),
+                                            child: Text(
+                                              useRecovery
+                                                  ? 'Use authenticator code instead'
+                                                  : 'Use a recovery code instead',
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  )
+                                : const SizedBox.shrink(),
+                          ),
                         ],
                       ),
                     ),
@@ -314,12 +346,25 @@ class _IamSignInState extends State<IamSignIn> with IamActions {
                       style: ElevatedButton.styleFrom(
                         minimumSize: const Size.fromHeight(48),
                       ),
-                      child: const Row(
+                      child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text('Sign In'),
-                          SizedBox(width: 8),
-                          Icon(Icons.arrow_forward, size: 18),
+                          if (busy) ...[
+                            const SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Colors.white,
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                          ],
+                          const Text('Sign In'),
+                          if (!busy) ...[
+                            const SizedBox(width: 8),
+                            const Icon(Icons.arrow_forward, size: 18),
+                          ],
                         ],
                       ),
                     ),
@@ -343,19 +388,24 @@ class _IamSignInState extends State<IamSignIn> with IamActions {
                       ],
                     ),
                     const SizedBox(height: 20),
-                    if (widget.ssoStatus != null && !dismissSsoBanner) ...[
-                      _SsoStatusBanner(
-                        status: widget.ssoStatus!,
-                        provider: widget.ssoProvider,
-                        onDismiss: () {
-                          setState(() => dismissSsoBanner = true);
-                          if (GoRouter.maybeOf(context) != null) {
-                            context.go('/login');
-                          }
-                        },
-                      ),
-                      const SizedBox(height: 16),
-                    ],
+                    SmoothExpand(
+                      visible: widget.ssoStatus != null && !dismissSsoBanner,
+                      child: (widget.ssoStatus != null && !dismissSsoBanner)
+                          ? Padding(
+                              padding: const EdgeInsets.only(bottom: 16),
+                              child: _SsoStatusBanner(
+                                status: widget.ssoStatus!,
+                                provider: widget.ssoProvider,
+                                onDismiss: () {
+                                  setState(() => dismissSsoBanner = true);
+                                  if (GoRouter.maybeOf(context) != null) {
+                                    context.go('/login');
+                                  }
+                                },
+                              ),
+                            )
+                          : const SizedBox.shrink(),
+                    ),
                     SsoProviderButton(
                       badge: const GoogleBrandBadge(),
                       title: 'Continue with Google',
@@ -401,20 +451,26 @@ class _IamSignInState extends State<IamSignIn> with IamActions {
                     ),
                   ),
                   InkWell(
+                    borderRadius: BorderRadius.circular(6),
                     onTap: () => context.go('/register'),
-                    child: const Text(
-                      'Create an account',
-                      style: TextStyle(
-                        color: AppColors.primary,
-                        fontWeight: FontWeight.bold,
+                    child: const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+                      child: Text(
+                        'Create an account',
+                        style: TextStyle(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+              Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 4,
                 children: [
                   TextButton(
                     onPressed: () => context.go('/'),
@@ -434,6 +490,8 @@ class _IamSignInState extends State<IamSignIn> with IamActions {
           ),
         ),
       ),
+    ),
+      ],
     ),
   );
 }

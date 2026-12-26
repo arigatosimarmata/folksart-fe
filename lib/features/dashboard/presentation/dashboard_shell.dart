@@ -71,9 +71,11 @@ class _DashboardShellState extends State<DashboardShell> {
                   key: const ValueKey('sidebar-toggle'),
                   tooltip: _isCollapsed ? 'Expand sidebar' : 'Collapse sidebar',
                   onPressed: () => setState(() => _isCollapsed = !_isCollapsed),
-                  icon: Icon(
-                    _isCollapsed ? Icons.chevron_right : Icons.chevron_left,
-                    size: 16,
+                  icon: AnimatedRotation(
+                    turns: _isCollapsed ? 0.5 : 0.0,
+                    duration: duration,
+                    curve: AppMotion.shellCurve,
+                    child: const Icon(Icons.chevron_left, size: 16),
                   ),
                   style: IconButton.styleFrom(
                     fixedSize: const Size(28, 28),
@@ -304,32 +306,37 @@ class _SideNavHeader extends StatelessWidget {
                   size: 20,
                 ),
               ),
-              if (!isCollapsed) ...[
-                const SizedBox(width: 12),
+              if (!isCollapsed)
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        connected ? 'Folksart IAM' : 'Folksart Admin',
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14,
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          connected ? 'Folksart IAM' : 'Folksart Admin',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                          ),
                         ),
-                      ),
-                      Text(
-                        !connected || workforce
-                            ? 'Enterprise Governance'
-                            : 'Customer Portal',
-                        style: const TextStyle(
-                          color: AppColors.onSurfaceVariant,
-                          fontSize: 10,
+                        Text(
+                          !connected || workforce
+                              ? 'Enterprise Governance'
+                              : 'Customer Portal',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: AppColors.onSurfaceVariant,
+                            fontSize: 10,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ],
             ],
           ),
         ],
@@ -338,7 +345,7 @@ class _SideNavHeader extends StatelessWidget {
   }
 }
 
-class _NavTile extends StatelessWidget {
+class _NavTile extends StatefulWidget {
   final IconData icon;
   final String label;
   final VoidCallback onTap;
@@ -356,66 +363,114 @@ class _NavTile extends StatelessWidget {
   });
 
   @override
+  State<_NavTile> createState() => _NavTileState();
+}
+
+class _NavTileState extends State<_NavTile> {
+  bool _hovered = false;
+
+  @override
   Widget build(BuildContext context) {
+    final duration = AppMotion.duration(context, AppMotion.micro);
     void navigate() {
       Scaffold.maybeOf(context)?.closeDrawer();
-      onTap();
+      widget.onTap();
     }
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 4),
-      decoration: BoxDecoration(
-        color: isActive ? AppColors.surfaceContainerLow : Colors.transparent,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: isCollapsed
-          ? Tooltip(
-              message: label,
-              child: IconButton(
-                onPressed: navigate,
-                tooltip: null,
-                isSelected: isActive,
-                style: IconButton.styleFrom(
-                  minimumSize: const Size(48, 44),
-                  foregroundColor: isActive
-                      ? AppColors.primary
-                      : AppColors.onSurfaceVariant,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                ),
-                icon: Icon(icon, semanticLabel: label),
-              ),
-            )
-          : ListTile(
-              onTap: navigate,
-              dense: true,
-              visualDensity: const VisualDensity(vertical: -2),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-              minLeadingWidth: 20,
-              horizontalTitleGap: 12,
-              trailing: trailing,
-              leading: Icon(
-                icon,
-                size: 19,
-                color: isActive
-                    ? AppColors.primary
-                    : AppColors.onSurfaceVariant,
-              ),
-              title: Text(
-                label,
-                style: TextStyle(
-                  color: isActive
-                      ? AppColors.primary
-                      : AppColors.onSurfaceVariant,
-                  fontWeight: isActive ? FontWeight.w600 : FontWeight.normal,
-                  fontSize: 13,
-                ),
-              ),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
+    final bgColor = widget.isActive
+        ? AppColors.surfaceContainerLow
+        : (_hovered
+              ? AppColors.surfaceContainerLow.withValues(alpha: 0.55)
+              : Colors.transparent);
+
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: AnimatedContainer(
+        duration: duration,
+        curve: AppMotion.standardCurve,
+        margin: const EdgeInsets.only(bottom: 4),
+        decoration: BoxDecoration(
+          color: bgColor,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Stack(
+          alignment: Alignment.centerLeft,
+          children: [
+            AnimatedContainer(
+              duration: duration,
+              curve: AppMotion.standardCurve,
+              width: 3,
+              height: widget.isActive && !widget.isCollapsed ? 20 : 0,
+              decoration: BoxDecoration(
+                color: AppColors.primary,
+                borderRadius: BorderRadius.circular(2),
               ),
             ),
+            AnimatedSwitcher(
+              duration: duration,
+              switchInCurve: AppMotion.standardCurve,
+              switchOutCurve: AppMotion.standardCurve,
+              child: widget.isCollapsed
+                  ? Tooltip(
+                      key: const ValueKey('nav-collapsed'),
+                      message: widget.label,
+                      child: IconButton(
+                        onPressed: navigate,
+                        tooltip: null,
+                        isSelected: widget.isActive,
+                        style: IconButton.styleFrom(
+                          minimumSize: const Size(48, 44),
+                          foregroundColor: widget.isActive
+                              ? AppColors.primary
+                              : AppColors.onSurfaceVariant,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                        ),
+                        icon: Icon(widget.icon, semanticLabel: widget.label),
+                      ),
+                    )
+                  : ListTile(
+                      key: const ValueKey('nav-expanded'),
+                      onTap: navigate,
+                      dense: true,
+                      visualDensity: const VisualDensity(vertical: -2),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                      ),
+                      minLeadingWidth: 20,
+                      horizontalTitleGap: 12,
+                      trailing: widget.trailing,
+                      leading: Icon(
+                        widget.icon,
+                        size: 19,
+                        color: widget.isActive
+                            ? AppColors.primary
+                            : AppColors.onSurfaceVariant,
+                      ),
+                      title: Text(
+                        widget.label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: widget.isActive
+                              ? AppColors.primary
+                              : AppColors.onSurfaceVariant,
+                          fontWeight: widget.isActive
+                              ? FontWeight.w600
+                              : FontWeight.normal,
+                          fontSize: 13,
+                        ),
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

@@ -607,225 +607,290 @@ class _IamAccountState extends State<IamAccount> with IamActions {
                 );
               },
             ),
-            if (contactSuccess != null) ...[
-              const SizedBox(height: 14),
-              InlineAlertBanner(
-                title: contactSuccess!,
-                color: AppColors.success,
-                icon: Icons.check_circle_outline,
-                onDismiss: () => setState(() => contactSuccess = null),
-              ),
-            ],
-            if (!api.workforce && editingContact) ...[
-              const SizedBox(height: 16),
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: AppColors.surfaceContainerLow,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: AppColors.primary.withValues(alpha: 0.25),
-                  ),
-                ),
-                child: Form(
-                  key: contactFormKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Wrap(
-                        spacing: 12,
-                        runSpacing: 10,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        alignment: WrapAlignment.spaceBetween,
-                        children: [
-                          const Text(
-                            'Update Contact',
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.onSurface,
-                            ),
+            SmoothExpand(
+              visible: contactSuccess != null,
+              child: contactSuccess == null
+                  ? const SizedBox.shrink()
+                  : Padding(
+                      padding: const EdgeInsets.only(top: 14),
+                      child: InlineAlertBanner(
+                        title: contactSuccess!,
+                        color: AppColors.success,
+                        icon: Icons.check_circle_outline,
+                        onDismiss: () => setState(() => contactSuccess = null),
+                      ),
+                    ),
+            ),
+            SmoothExpand(
+              visible: !api.workforce && editingContact,
+              child: (!api.workforce && editingContact)
+                  ? Padding(
+                      padding: const EdgeInsets.only(top: 16),
+                      child: Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: AppColors.surfaceContainerLow,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: AppColors.primary.withValues(alpha: 0.25),
                           ),
-                          SegmentedButton<String>(
-                            segments: const [
-                              ButtonSegment(
-                                value: 'email',
-                                icon: Icon(Icons.mail_outline, size: 16),
-                                label: Text('Email'),
+                        ),
+                        child: Form(
+                          key: contactFormKey,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Wrap(
+                                spacing: 12,
+                                runSpacing: 10,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                alignment: WrapAlignment.spaceBetween,
+                                children: [
+                                  const Text(
+                                    'Update Contact',
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w700,
+                                      color: AppColors.onSurface,
+                                    ),
+                                  ),
+                                  SegmentedButton<String>(
+                                    segments: const [
+                                      ButtonSegment(
+                                        value: 'email',
+                                        icon: Icon(
+                                          Icons.mail_outline,
+                                          size: 16,
+                                        ),
+                                        label: Text('Email'),
+                                      ),
+                                      ButtonSegment(
+                                        value: 'phone',
+                                        icon: Icon(
+                                          Icons.phone_outlined,
+                                          size: 16,
+                                        ),
+                                        label: Text('Phone'),
+                                      ),
+                                    ],
+                                    selected: {contactChannel},
+                                    onSelectionChanged:
+                                        awaitingContactOtp || busy
+                                        ? null
+                                        : (selected) {
+                                            setState(() {
+                                              contactChannel = selected.first;
+                                              contactValueCtrl.clear();
+                                            });
+                                          },
+                                  ),
+                                ],
                               ),
-                              ButtonSegment(
-                                value: 'phone',
-                                icon: Icon(Icons.phone_outlined, size: 16),
-                                label: Text('Phone'),
+                              const SizedBox(height: 12),
+                              SmoothSwitcher(
+                                alignment: Alignment.topLeft,
+                                child: !awaitingContactOtp
+                                    ? Column(
+                                        key: const ValueKey(
+                                          'contact-step-request',
+                                        ),
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            contactChannel == 'email'
+                                                ? 'Current email: ${email.isEmpty ? 'Not set' : email}'
+                                                : 'Current phone: ${phone.isEmpty ? 'Not added yet' : phone}',
+                                            style: const TextStyle(
+                                              fontSize: 12,
+                                              color: AppColors.secondary,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 10),
+                                          TextFormField(
+                                            controller: contactValueCtrl,
+                                            enabled: !busy,
+                                            keyboardType:
+                                                contactChannel == 'email'
+                                                ? TextInputType.emailAddress
+                                                : TextInputType.phone,
+                                            decoration: InputDecoration(
+                                              labelText:
+                                                  contactChannel == 'email'
+                                                  ? 'New email'
+                                                  : 'New phone (E.164)',
+                                              hintText:
+                                                  contactChannel == 'email'
+                                                  ? 'name@example.com'
+                                                  : '+628123456789',
+                                              filled: true,
+                                              fillColor: Colors.white,
+                                            ),
+                                            validator: (v) =>
+                                                _validateContactValue(
+                                                  contactChannel,
+                                                  v,
+                                                ),
+                                          ),
+                                          const SizedBox(height: 12),
+                                          TextFormField(
+                                            controller: contactPasswordCtrl,
+                                            enabled: !busy,
+                                            obscureText: obscureContactPassword,
+                                            decoration: InputDecoration(
+                                              labelText: 'Current password',
+                                              filled: true,
+                                              fillColor: Colors.white,
+                                              suffixIcon: IconButton(
+                                                tooltip: obscureContactPassword
+                                                    ? 'Show password'
+                                                    : 'Hide password',
+                                                onPressed: () => setState(
+                                                  () => obscureContactPassword =
+                                                      !obscureContactPassword,
+                                                ),
+                                                icon: Icon(
+                                                  obscureContactPassword
+                                                      ? Icons
+                                                            .visibility_outlined
+                                                      : Icons
+                                                            .visibility_off_outlined,
+                                                ),
+                                              ),
+                                            ),
+                                            validator: (v) => (v ?? '').isEmpty
+                                                ? 'Enter current password'
+                                                : null,
+                                          ),
+                                          if (mfaEnabled) ...[
+                                            const SizedBox(height: 12),
+                                            TextFormField(
+                                              controller: contactTotpCtrl,
+                                              enabled: !busy,
+                                              keyboardType:
+                                                  TextInputType.number,
+                                              decoration: const InputDecoration(
+                                                labelText:
+                                                    'Authenticator code (TOTP)',
+                                                hintText: '6-digit code',
+                                                filled: true,
+                                                fillColor: Colors.white,
+                                              ),
+                                              validator: (v) =>
+                                                  (v ?? '').trim().isEmpty
+                                                  ? 'Enter authenticator code'
+                                                  : null,
+                                            ),
+                                          ],
+                                          const SizedBox(height: 10),
+                                          const Text(
+                                            'A 6-digit verification code will be sent to your new contact. Completing the update starts a 24-hour security cooling-off period.',
+                                            style: TextStyle(
+                                              fontSize: 12,
+                                              color: AppColors.secondary,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 12),
+                                          Wrap(
+                                            spacing: 10,
+                                            runSpacing: 8,
+                                            children: [
+                                              FilledButton.icon(
+                                                onPressed: busy || retryIn > 0
+                                                    ? null
+                                                    : () =>
+                                                          _requestContactChange(
+                                                            mfaEnabled,
+                                                          ),
+                                                icon: const Icon(
+                                                  Icons.send_outlined,
+                                                  size: 16,
+                                                ),
+                                                label: const Text(
+                                                  'Send Verification Code',
+                                                ),
+                                              ),
+                                              TextButton(
+                                                onPressed: busy
+                                                    ? null
+                                                    : _closeContactEditor,
+                                                child: const Text('Cancel'),
+                                              ),
+                                            ],
+                                          ),
+                                        ],
+                                      )
+                                    : Column(
+                                        key: const ValueKey(
+                                          'contact-step-verify',
+                                        ),
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          IamMessage(
+                                            'Enter the 6-digit verification code sent to ${contactValueCtrl.text.trim()}.',
+                                          ),
+                                          TextFormField(
+                                            controller: contactOtpCtrl,
+                                            enabled: !busy,
+                                            keyboardType: TextInputType.number,
+                                            decoration: const InputDecoration(
+                                              labelText:
+                                                  'Verification code (OTP)',
+                                              hintText: '123456',
+                                              filled: true,
+                                              fillColor: Colors.white,
+                                            ),
+                                            validator: (v) =>
+                                                (v ?? '').trim().isEmpty
+                                                ? 'Enter verification code'
+                                                : null,
+                                          ),
+                                          const SizedBox(height: 12),
+                                          Wrap(
+                                            spacing: 10,
+                                            runSpacing: 8,
+                                            children: [
+                                              FilledButton.icon(
+                                                onPressed: busy || retryIn > 0
+                                                    ? null
+                                                    : _verifyContactChange,
+                                                icon: const Icon(
+                                                  Icons.verified_outlined,
+                                                  size: 16,
+                                                ),
+                                                label: const Text(
+                                                  'Verify & Update',
+                                                ),
+                                              ),
+                                              OutlinedButton(
+                                                onPressed: busy
+                                                    ? null
+                                                    : () => setState(
+                                                        () =>
+                                                            awaitingContactOtp =
+                                                                false,
+                                                      ),
+                                                child: const Text('Back'),
+                                              ),
+                                              TextButton(
+                                                onPressed: busy
+                                                    ? null
+                                                    : _closeContactEditor,
+                                                child: const Text('Cancel'),
+                                              ),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
                               ),
                             ],
-                            selected: {contactChannel},
-                            onSelectionChanged: awaitingContactOtp || busy
-                                ? null
-                                : (selected) {
-                                    setState(() {
-                                      contactChannel = selected.first;
-                                      contactValueCtrl.clear();
-                                    });
-                                  },
                           ),
-                        ],
+                        ),
                       ),
-                      const SizedBox(height: 12),
-                      if (!awaitingContactOtp) ...[
-                        Text(
-                          contactChannel == 'email'
-                              ? 'Current email: ${email.isEmpty ? 'Not set' : email}'
-                              : 'Current phone: ${phone.isEmpty ? 'Not added yet' : phone}',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: AppColors.secondary,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        TextFormField(
-                          controller: contactValueCtrl,
-                          enabled: !busy,
-                          keyboardType: contactChannel == 'email'
-                              ? TextInputType.emailAddress
-                              : TextInputType.phone,
-                          decoration: InputDecoration(
-                            labelText: contactChannel == 'email'
-                                ? 'New email'
-                                : 'New phone (E.164)',
-                            hintText: contactChannel == 'email'
-                                ? 'name@example.com'
-                                : '+628123456789',
-                            filled: true,
-                            fillColor: Colors.white,
-                          ),
-                          validator: (v) =>
-                              _validateContactValue(contactChannel, v),
-                        ),
-                        const SizedBox(height: 12),
-                        TextFormField(
-                          controller: contactPasswordCtrl,
-                          enabled: !busy,
-                          obscureText: obscureContactPassword,
-                          decoration: InputDecoration(
-                            labelText: 'Current password',
-                            filled: true,
-                            fillColor: Colors.white,
-                            suffixIcon: IconButton(
-                              tooltip: obscureContactPassword
-                                  ? 'Show password'
-                                  : 'Hide password',
-                              onPressed: () => setState(
-                                () => obscureContactPassword =
-                                    !obscureContactPassword,
-                              ),
-                              icon: Icon(
-                                obscureContactPassword
-                                    ? Icons.visibility_outlined
-                                    : Icons.visibility_off_outlined,
-                              ),
-                            ),
-                          ),
-                          validator: (v) => (v ?? '').isEmpty
-                              ? 'Enter current password'
-                              : null,
-                        ),
-                        if (mfaEnabled) ...[
-                          const SizedBox(height: 12),
-                          TextFormField(
-                            controller: contactTotpCtrl,
-                            enabled: !busy,
-                            keyboardType: TextInputType.number,
-                            decoration: const InputDecoration(
-                              labelText: 'Authenticator code (TOTP)',
-                              hintText: '6-digit code',
-                              filled: true,
-                              fillColor: Colors.white,
-                            ),
-                            validator: (v) => (v ?? '').trim().isEmpty
-                                ? 'Enter authenticator code'
-                                : null,
-                          ),
-                        ],
-                        const SizedBox(height: 10),
-                        const Text(
-                          'A 6-digit verification code will be sent to your new contact. Completing the update starts a 24-hour security cooling-off period.',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: AppColors.secondary,
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Wrap(
-                          spacing: 10,
-                          runSpacing: 8,
-                          children: [
-                            FilledButton.icon(
-                              onPressed: busy || retryIn > 0
-                                  ? null
-                                  : () => _requestContactChange(mfaEnabled),
-                              icon: const Icon(Icons.send_outlined, size: 16),
-                              label: const Text('Send Verification Code'),
-                            ),
-                            TextButton(
-                              onPressed: busy ? null : _closeContactEditor,
-                              child: const Text('Cancel'),
-                            ),
-                          ],
-                        ),
-                      ] else ...[
-                        IamMessage(
-                          'Enter the 6-digit verification code sent to ${contactValueCtrl.text.trim()}.',
-                        ),
-                        TextFormField(
-                          controller: contactOtpCtrl,
-                          enabled: !busy,
-                          keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
-                            labelText: 'Verification code (OTP)',
-                            hintText: '123456',
-                            filled: true,
-                            fillColor: Colors.white,
-                          ),
-                          validator: (v) => (v ?? '').trim().isEmpty
-                              ? 'Enter verification code'
-                              : null,
-                        ),
-                        const SizedBox(height: 12),
-                        Wrap(
-                          spacing: 10,
-                          runSpacing: 8,
-                          children: [
-                            FilledButton.icon(
-                              onPressed: busy || retryIn > 0
-                                  ? null
-                                  : _verifyContactChange,
-                              icon: const Icon(
-                                Icons.verified_outlined,
-                                size: 16,
-                              ),
-                              label: const Text('Verify & Update'),
-                            ),
-                            OutlinedButton(
-                              onPressed: busy
-                                  ? null
-                                  : () => setState(
-                                      () => awaitingContactOtp = false,
-                                    ),
-                              child: const Text('Back'),
-                            ),
-                            TextButton(
-                              onPressed: busy ? null : _closeContactEditor,
-                              child: const Text('Cancel'),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-              ),
-            ],
+                    )
+                  : const SizedBox.shrink(),
+            ),
           ],
         ),
       ),
@@ -967,21 +1032,29 @@ class _IamAccountState extends State<IamAccount> with IamActions {
                   child: const Text('Remove'),
                 ),
               ),
-            if (newRecoveryCodes != null) ...[
-              const SizedBox(height: 8),
-              const IamMessage(
-                'Store these single-use recovery codes safely. They will not be shown again:',
-              ),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: AppColors.surfaceContainerLow,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: SelectableText(newRecoveryCodes!.join('\n')),
-              ),
-            ],
+            SmoothExpand(
+              visible: newRecoveryCodes != null,
+              child: newRecoveryCodes == null
+                  ? const SizedBox.shrink()
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: 8),
+                        const IamMessage(
+                          'Store these single-use recovery codes safely. They will not be shown again:',
+                        ),
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: AppColors.surfaceContainerLow,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: SelectableText(newRecoveryCodes!.join('\n')),
+                        ),
+                      ],
+                    ),
+            ),
             const Divider(height: 18),
             if (!mfaEnabled)
               const Padding(
@@ -1374,7 +1447,12 @@ class _IamAccountState extends State<IamAccount> with IamActions {
               ),
               const SizedBox(height: 10),
               const Divider(height: 1, color: AppColors.surfaceContainerHigh),
-              if (avatarNotice != null) IamMessage(avatarNotice!),
+              SmoothExpand(
+                visible: avatarNotice != null,
+                child: avatarNotice == null
+                    ? const SizedBox.shrink()
+                    : IamMessage(avatarNotice!),
+              ),
               if (cooling)
                 IamMessage('Security restrictions are active until $until.'),
               feedback(),

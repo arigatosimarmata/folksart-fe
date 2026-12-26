@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_motion.dart';
 import '../../../core/widgets/folksart_ui.dart';
 
 enum PublicInfoSection { product, solutions, developers, pricing }
@@ -41,8 +42,8 @@ class PublicTopNavBar extends StatelessWidget {
           constraints: const BoxConstraints(maxWidth: 1120),
           child: Row(
             children: [
-              FolksartBrandMark(onTap: () => context.go('/')),
-              if (wide)
+              if (wide) ...[
+                FolksartBrandMark(onTap: () => context.go('/')),
                 Expanded(
                   child: Center(
                     child: SingleChildScrollView(
@@ -55,31 +56,42 @@ class PublicTopNavBar extends StatelessWidget {
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 2,
                               ),
-                              child: TextButton(
-                                onPressed: () => context.go(item.$1),
-                                style: TextButton.styleFrom(
-                                  foregroundColor: currentPath == item.$1
-                                      ? AppColors.primary
-                                      : AppColors.onSurfaceVariant,
-                                  backgroundColor: currentPath == item.$1
+                              child: AnimatedContainer(
+                                duration: AppMotion.duration(
+                                  context,
+                                  AppMotion.micro,
+                                ),
+                                curve: AppMotion.standardCurve,
+                                decoration: BoxDecoration(
+                                  color: currentPath == item.$1
                                       ? AppColors.primary.withValues(
                                           alpha: 0.08,
                                         )
                                       : Colors.transparent,
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                    vertical: 8,
-                                  ),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
+                                  borderRadius: BorderRadius.circular(8),
                                 ),
-                                child: Text(
-                                  item.$2,
-                                  style: TextStyle(
-                                    fontWeight: currentPath == item.$1
-                                        ? FontWeight.w700
-                                        : FontWeight.w500,
+                                child: TextButton(
+                                  onPressed: () => context.go(item.$1),
+                                  style: TextButton.styleFrom(
+                                    foregroundColor: currentPath == item.$1
+                                        ? AppColors.primary
+                                        : AppColors.onSurfaceVariant,
+                                    backgroundColor: Colors.transparent,
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 10,
+                                      vertical: 8,
+                                    ),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                  ),
+                                  child: Text(
+                                    item.$2,
+                                    style: TextStyle(
+                                      fontWeight: currentPath == item.$1
+                                          ? FontWeight.w700
+                                          : FontWeight.w500,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -88,9 +100,18 @@ class PublicTopNavBar extends StatelessWidget {
                       ),
                     ),
                   ),
-                )
-              else
-                const Spacer(),
+                ),
+              ] else
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: FolksartBrandMark(onTap: () => context.go('/')),
+                    ),
+                  ),
+                ),
               TextButton(
                 onPressed: () => context.go('/login'),
                 child: const Text('Sign In'),

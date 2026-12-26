@@ -3,7 +3,8 @@ import 'package:go_router/go_router.dart';
 import '../../../core/api/iam_api.dart';
 import '../../iam/presentation/iam_widgets.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/widgets/governance_widgets.dart';
+import '../../../core/theme/app_motion.dart';
+import '../../../core/widgets/folksart_ui.dart';
 
 final _e164PhonePattern = RegExp(r'^\+[1-9][0-9]{1,14}$');
 
@@ -135,38 +136,26 @@ class _RegisterPageState extends State<RegisterPage> with IamActions {
   );
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1000),
-            child: Column(
-              children: [
-                const SizedBox(height: 24),
-                const Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+    body: Stack(
+      children: [
+        const FolksartMeshBackground(),
+        SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 1000),
+                child: Column(
                   children: [
-                    Icon(
-                      Icons.shield_outlined,
-                      color: AppColors.primary,
-                      size: 32,
+                    const SizedBox(height: 24),
+                    const FolksartBrandMark(
+                      label: 'Folksart IAM',
+                      icon: Icons.shield_outlined,
+                      iconSize: 22,
+                      fontSize: 24,
+                      centered: true,
                     ),
-                    SizedBox(width: 12),
-                    Flexible(
-                      child: Text(
-                        'Folksart IAM',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 28,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 32),
+                    const SizedBox(height: 32),
                 GovernanceCard(
                   padding: EdgeInsets.zero,
                   child: LayoutBuilder(
@@ -177,77 +166,147 @@ class _RegisterPageState extends State<RegisterPage> with IamActions {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Row(
-                              children: List.generate(
-                                3,
-                                (i) => Expanded(
-                                  child: Column(
-                                    children: [
-                                      CircleAvatar(
-                                        radius: 16,
-                                        backgroundColor: i <= step
-                                            ? AppColors.primaryContainer
-                                            : AppColors.surfaceContainer,
-                                        child: i < step
-                                            ? const Icon(
-                                                Icons.check,
-                                                size: 16,
-                                                color: Colors.white,
-                                              )
-                                            : Text(
-                                                '${i + 1}',
-                                                style: TextStyle(
-                                                  color: i == step
-                                                      ? Colors.white
-                                                      : AppColors.secondary,
-                                                  fontSize: 14,
-                                                ),
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                for (var i = 0; i < 3; i++) ...[
+                                  Expanded(
+                                    child: Column(
+                                      children: [
+                                        Row(
+                                          children: [
+                                            Expanded(
+                                              child: i == 0
+                                                  ? const SizedBox.shrink()
+                                                  : AnimatedContainer(
+                                                      duration:
+                                                          AppMotion.duration(
+                                                            context,
+                                                            AppMotion.micro,
+                                                          ),
+                                                      height: 2,
+                                                      color: i <= step
+                                                          ? AppColors
+                                                                .primaryContainer
+                                                          : AppColors
+                                                                .surfaceContainerHigh,
+                                                    ),
+                                            ),
+                                            AnimatedContainer(
+                                              duration: AppMotion.duration(
+                                                context,
+                                                AppMotion.micro,
                                               ),
-                                      ),
-                                      const SizedBox(height: 8),
-                                      Text(
-                                        ['Account', 'Security', 'Profile'][i],
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          color: i <= step
-                                              ? AppColors.primary
-                                              : AppColors.secondary,
+                                              curve: AppMotion.standardCurve,
+                                              width: 32,
+                                              height: 32,
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: i <= step
+                                                    ? AppColors.primaryContainer
+                                                    : AppColors
+                                                          .surfaceContainer,
+                                              ),
+                                              alignment: Alignment.center,
+                                              child: i < step
+                                                  ? const Icon(
+                                                      Icons.check,
+                                                      size: 16,
+                                                      color: Colors.white,
+                                                    )
+                                                  : Text(
+                                                      '${i + 1}',
+                                                      style: TextStyle(
+                                                        color: i == step
+                                                            ? Colors.white
+                                                            : AppColors
+                                                                  .secondary,
+                                                        fontSize: 14,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                      ),
+                                                    ),
+                                            ),
+                                            Expanded(
+                                              child: i == 2
+                                                  ? const SizedBox.shrink()
+                                                  : AnimatedContainer(
+                                                      duration:
+                                                          AppMotion.duration(
+                                                            context,
+                                                            AppMotion.micro,
+                                                          ),
+                                                      height: 2,
+                                                      color: i < step
+                                                          ? AppColors
+                                                                .primaryContainer
+                                                          : AppColors
+                                                                .surfaceContainerHigh,
+                                                    ),
+                                            ),
+                                          ],
                                         ),
-                                      ),
-                                    ],
+                                        const SizedBox(height: 8),
+                                        Text(
+                                          ['Account', 'Security', 'Profile'][i],
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            fontWeight: i == step
+                                                ? FontWeight.w600
+                                                : FontWeight.w400,
+                                            color: i <= step
+                                                ? AppColors.primary
+                                                : AppColors.secondary,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                              ),
+                                ],
+                              ],
                             ),
                             const SizedBox(height: 32),
-                            Text(
-                              [
-                                'Create your account',
-                                'Setup Credentials',
-                                'Complete your profile',
-                              ][step],
-                              style: Theme.of(context).textTheme.displaySmall,
-                            ),
-                            const SizedBox(height: 12),
-                            Text(
-                              [
-                                live
-                                    ? 'Enter the email you want to use for your FolksArt account.'
-                                    : 'Start with your work email and a unique username.',
-                                'Choose a password and your verification preferences.',
-                                'Tell your team a little about yourself.',
-                              ][step],
-                              style: const TextStyle(
-                                fontSize: 14,
-                                color: AppColors.secondary,
-                                height: 1.6,
+                            SmoothSwitcher(
+                              alignment: Alignment.topLeft,
+                              child: Column(
+                                key: ValueKey('register-header-$step'),
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    [
+                                      'Create your account',
+                                      'Setup Credentials',
+                                      'Complete your profile',
+                                    ][step],
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.displaySmall,
+                                  ),
+                                  const SizedBox(height: 12),
+                                  Text(
+                                    [
+                                      live
+                                          ? 'Enter the email you want to use for your FolksArt account.'
+                                          : 'Start with your work email and a unique username.',
+                                      'Choose a password and your verification preferences.',
+                                      'Tell your team a little about yourself.',
+                                    ][step],
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      color: AppColors.secondary,
+                                      height: 1.6,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                             const SizedBox(height: 24),
                             if (!live) const DemoNotice(),
                             Form(
                               key: formKey,
-                              child: Column(
-                                children: step == 0
+                              child: SmoothSwitcher(
+                                child: Column(
+                                  key: ValueKey('register-step-$step'),
+                                  children: step == 0
                                     ? [
                                         field(
                                           live ? 'Email' : 'Work Email',
@@ -387,6 +446,7 @@ class _RegisterPageState extends State<RegisterPage> with IamActions {
                                                 setState(() => department = v!),
                                           ),
                                       ],
+                                ),
                               ),
                             ),
                             const SizedBox(height: 28),
@@ -501,6 +561,8 @@ class _RegisterPageState extends State<RegisterPage> with IamActions {
           ),
         ),
       ),
+    ),
+      ],
     ),
   );
 }

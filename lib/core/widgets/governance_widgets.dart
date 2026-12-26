@@ -110,7 +110,9 @@ class StatusBadge extends StatelessWidget {
       'deactivated' => AppColors.secondary,
       _ => AppColors.info,
     };
-    return Container(
+    return AnimatedContainer(
+      duration: AppMotion.duration(context, AppMotion.micro),
+      curve: AppMotion.standardCurve,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
         color: color.withValues(alpha: .08),
